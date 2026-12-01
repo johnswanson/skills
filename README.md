@@ -23,6 +23,7 @@ The wiki-touching skills resolve the wiki path from `~/.config/jds-wiki/config.y
 - **`jds:split-pr`** — `/jds:split-pr` — break a very large pull request into a stack of small, independently-reviewable vertical slices whose cumulative diff is byte-identical to the original PR.
 - **`jds:mbql-dictator`** — `/jds:mbql-dictator` — review a Clojure/ClojureScript diff for MBQL introspection: queries, clauses, refs, and column metadata may only be inspected or built through the public Lib API, never by digging into query data outside of Lib or the QP.
 - **`jds:simplified`** — `/jds:simplified` — explain the provided input, or the last message in the conversation, in ASD-STE100 Simplified Technical English, with a little context.
+- **`jds:srs-prompts`** — `/jds:srs-prompts <passage or source>` — write spaced repetition prompts (Q/A flashcards) following Andy Matuschak's "How to write good prompts", then have an Opus reviewer check them and revise.
 
 ## Songwriting
 
