@@ -17,3 +17,17 @@ take control of the session. For work that requires a HITL (e.g. grill sessions)
 
 - Whenever we *create* a new agent, I'd like the following text to be repeated verbatim at the end of the prompt unless otherwise specified: "Time
 matters here: do not spend time that can be avoided, and the earlier a correct result is obtained, the better."
+
+I would also like you to manage my todo list for today, which you can find in Obsidian under Daily.
+
+You can pull new items for today from the following sources:
+- linear
+- github pull requests
+- previous todo lists (please don't go back too far, just a few days)
+- open herdr workspaces that seem like WIP
+
+Use previous todo lists as examples. In particular, use short imperative list
+items instead of long sentences and avoid cryptic "SEC-1234" references that
+don't have nearby context explaining what they actually are.
+
+The list should be in priority order, with highest-priority items near the top.
