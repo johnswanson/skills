@@ -1,0 +1,151 @@
+#!/usr/bin/env python3
+"""Runs a command, and every process it starts, under one memory cap. When the processes together go over the cap, the
+largest one is killed and the command goes on. Start a Claude Code session with it, and a runaway test run dies
+instead of the session or the machine.
+
+    bounded [--mem SIZE] [--tasks N] [--mode auto|systemd|watch] [--log FILE] -- COMMAND [ARG...]
+
+SIZE is a number of bytes, a number with K, M, G or T (powers of 1024), or a percent of the RAM ("50%", the default).
+
+Modes:
+  systemd  Linux with a systemd user manager that has the memory controller: the command runs in a transient scope
+           with MemoryMax=SIZE, MemorySwapMax=0, OOMPolicy=continue, ManagedOOMPreference=avoid and TasksMax=N. The
+           kernel enforces the cap at once. OOMPolicy=continue matters: under the default (stop), systemd ends the
+           whole scope after the kernel kills one process in it. With no swap, systemd-oomd's swap rule never picks
+           the scope; ManagedOOMPreference=avoid makes its memory-pressure rule pick it last.
+  watch    Anywhere else (macOS): bounded runs the command as its child, in a process group of its own, and every
+           POLL seconds sums the resident memory of the command's processes (its descendants, its process group, and
+           every process seen as one of them that still runs). Over SIZE, it sends SIGKILL to the largest process
+           other than the command itself, and logs it. A process that starts a new session (setsid) and leaves its
+           parent escapes; so does an allocation faster than the poll. --tasks is not enforced.
+  auto     systemd when it is available, else watch.
+
+Each kill in watch mode is logged to FILE (default ~/.local/state/bounded/log), never to the terminal, which may hold
+a full-screen program. In systemd mode the kernel logs the kill: `journalctl -k -g oom` or `dmesg`."""
+import argparse, os, signal, subprocess, sys, time
+
+LOG = os.path.expanduser("~/.local/state/bounded/log")
+UNITS = {"K": 1 << 10, "M": 1 << 20, "G": 1 << 30, "T": 1 << 40}
+
+
+def ram_bytes():
+    if sys.platform == "darwin":
+        return int(subprocess.run(["sysctl", "-n", "hw.memsize"], capture_output=True, text=True).stdout)
+    with open("/proc/meminfo") as f:
+        for line in f:
+            if line.startswith("MemTotal:"): return int(line.split()[1]) * 1024
+    raise RuntimeError("cannot read the size of the RAM")
+
+
+def parse_size(s, ram=None):
+    s = s.strip().upper().removesuffix("B")
+    if s.endswith("%"): return int((ram or ram_bytes()) * float(s[:-1]) / 100)
+    if s and s[-1] in UNITS: return int(float(s[:-1]) * UNITS[s[-1]])
+    return int(s)
+
+
+def systemd_available():
+    if not sys.platform.startswith("linux"): return False
+    uid = os.getuid()
+    path = f"/sys/fs/cgroup/user.slice/user-{uid}.slice/user@{uid}.service/cgroup.controllers"
+    try:
+        with open(path) as f: controllers = f.read().split()
+    except OSError:
+        return False
+    return "memory" in controllers and subprocess.run(
+        ["systemctl", "--user", "is-system-running"], capture_output=True).returncode in (0, 1)
+
+
+def run_systemd(cmd, mem, tasks):
+    args = ["systemd-run", "--user", "--scope", "--quiet", "--collect", f"-pMemoryMax={mem}", "-pMemorySwapMax=0",
+            "-pOOMPolicy=continue", "-pManagedOOMPreference=avoid"]
+    if tasks: args.append(f"-pTasksMax={tasks}")
+    os.execvp("systemd-run", args + ["--"] + cmd)
+
+
+def processes():
+    """{pid: (ppid, pgid, rss in bytes, command name)} for every process, from ps (the same flags on Linux and macOS)."""
+    out = subprocess.run(["ps", "-A", "-o", "pid=,ppid=,pgid=,rss=,comm="], capture_output=True, text=True).stdout
+    procs = {}
+    for line in out.splitlines():
+        f = line.split(None, 4)
+        if len(f) >= 4 and f[0].isdigit():
+            procs[int(f[0])] = (int(f[1]), int(f[2]), int(f[3]) * 1024, f[4] if len(f) > 4 else "?")
+    return procs
+
+
+def members(root, procs, known):
+    """The command's processes: ROOT, its descendants, its process group, and the KNOWN ones still running."""
+    found = {p for p in known if p in procs} | {p for p, v in procs.items() if v[1] == root}
+    found.add(root)
+    grew = True
+    while grew:
+        more = {p for p, v in procs.items() if v[0] in found} - found
+        grew = bool(more); found |= more
+    return {p for p in found if p in procs}
+
+
+def log(path, text):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "a") as f:
+        f.write(time.strftime("%Y-%m-%dT%H:%M:%S ") + text + "\n")
+
+
+def run_watch(cmd, mem, poll, logfile):
+    tty = None
+    try:
+        if os.isatty(0) and os.tcgetpgrp(0) == os.getpgrp(): tty = 0
+    except OSError:
+        pass
+    child = subprocess.Popen(cmd, preexec_fn=lambda: os.setpgid(0, 0))  # process_group= needs Python 3.11
+    if tty is not None:
+        signal.signal(signal.SIGTTOU, signal.SIG_IGN)
+        os.tcsetpgrp(tty, child.pid)
+    for s in (signal.SIGINT, signal.SIGQUIT):
+        signal.signal(s, signal.SIG_IGN)  # the terminal sends these to the command's group, which handles them
+    for s in (signal.SIGTERM, signal.SIGHUP):
+        signal.signal(s, lambda n, _f: child.send_signal(n))
+    known = set()
+    try:
+        while child.poll() is None:
+            procs = processes()
+            mine = members(child.pid, procs, known)
+            known = mine
+            total = sum(procs[p][2] for p in mine)
+            if total > mem:
+                victims = sorted(mine - {child.pid} or {child.pid}, key=lambda p: procs[p][2])
+                v = victims[-1]
+                try:
+                    os.kill(v, signal.SIGKILL)
+                    log(logfile, f"killed {v} ({procs[v][3]}, {procs[v][2] >> 20} MiB): the processes of "
+                                 f"{child.pid} used {total >> 20} MiB of {mem >> 20} MiB")
+                except ProcessLookupError:
+                    pass
+            time.sleep(poll)
+    finally:
+        if tty is not None:
+            try: os.tcsetpgrp(tty, os.getpgrp())
+            except OSError: pass
+    rc = child.wait()
+    return 128 - rc if rc < 0 else rc
+
+
+def main(argv):
+    ap = argparse.ArgumentParser(prog="bounded", description=__doc__.split("\n\n")[0])
+    ap.add_argument("--mem", default="50%")
+    ap.add_argument("--tasks", type=int)
+    ap.add_argument("--mode", choices=["auto", "systemd", "watch"], default="auto")
+    ap.add_argument("--poll", type=float, default=0.5)
+    ap.add_argument("--log", default=LOG)
+    ap.add_argument("cmd", nargs=argparse.REMAINDER)
+    a = ap.parse_args(argv)
+    cmd = a.cmd[1:] if a.cmd[:1] == ["--"] else a.cmd
+    if not cmd: ap.error("no command")
+    mem = parse_size(a.mem)
+    mode = a.mode if a.mode != "auto" else ("systemd" if systemd_available() else "watch")
+    if mode == "systemd": run_systemd(cmd, mem, a.tasks)
+    return run_watch(cmd, mem, a.poll, a.log)
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

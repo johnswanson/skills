@@ -37,10 +37,20 @@ Copied from [galdre/skillz](https://github.com/galdre/skillz) by Timothy Dean, u
 
 - **`jds:galdre-code-review`** — multi-agent review of a PR, branch or commit; findings proven or disproven by tests, rated on five axes, rendered as one tabbed page.
 - **`jds:chokepoint-audit`** — answer "is X impossible in this code?" by tracing every primitive that can break the property to the one place no path bypasses.
-- **`jds:legacy-refactoring`** — refactor existing code safely, move by move, with verification.
-- **`jds:abstraction-discovery`** — find the abstractions hiding in a codebase.
+- **`jds:galdre-self-review`** — the same review for your own branch before you share it; no checkpoints, ratings set without asking.
+- **`jds:chokepoint-audit`** — answer "is X impossible in this code?" by tracing every primitive that can break the property to the one place no path bypasses.
+- **`jds:legacy-refactoring`** — improve tangled code through small behavior-preserving moves, each verified mechanically and committed alone.
+- **`jds:abstraction-discovery`** — find code that is the same algorithm with different details (by anti-unification) or the same job in different code.
+- **`jds:writing-tests`** — write tests whose result means something: a test proves a claim only if it could have come out the other way.
+- **`jds:docstrings`** — rules for docstrings (the caller's contract) and comments (a local "why").
+- **`jds:clojure-nrepl`** — start, use and tear down your own nREPL; run clojure.test there; know how a warm REPL misleads.
+- **`jds:machine-resources`** — cap memory-heavy processes and how many run at once, so a runaway job dies and the session survives.
+- **`jds:diagrams`** — draw box-and-line diagrams in reladraw, with mermaid as the fallback.
+- **`jds:design-doc`** — write a design, review or report: the design first, then choices with one recommendation each, then reasons and evidence.
 - **`jds:interpreting-instructions`** — decide what a superior's words require: what binds, what advises, when to act, ask or stop.
 - **`jds:clear-communication`** — write prose a reader cannot misread, and repair prose that can be.
+- **`jds:concise-prose`** — write new, concise prose with no meta-commentary for anything that outlives the session.
+- **`jds:precis`** — condense an existing text, such as a subagent's report, to about a third of its length, keeping its logic and emphasis.
 
 ## Bootstrap on a new machine
 
