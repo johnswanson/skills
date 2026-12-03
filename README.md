@@ -31,6 +31,17 @@ The wiki-touching skills resolve the wiki path from `~/.config/jds-wiki/config.y
 - **`jds:suno-style`** — `/jds:suno-style` — write a Suno style prompt for the song in the conversation, describing references in place of artist names.
 - **`jds:writers-room`** — `/jds:writers-room <song>` — run a writers' room for one song: about ten subagents draft lyrics and a Suno style from one brief, an editor critiques every line, and the best five are rewritten and polished into ranked finals.
 
+## From galdre/skillz
+
+Copied from [galdre/skillz](https://github.com/galdre/skillz) by Timothy Dean, under the MIT license. Each of these folders carries a copy of that `LICENSE`.
+
+- **`jds:galdre-code-review`** — multi-agent review of a PR, branch or commit; findings proven or disproven by tests, rated on five axes, rendered as one tabbed page.
+- **`jds:chokepoint-audit`** — answer "is X impossible in this code?" by tracing every primitive that can break the property to the one place no path bypasses.
+- **`jds:legacy-refactoring`** — refactor existing code safely, move by move, with verification.
+- **`jds:abstraction-discovery`** — find the abstractions hiding in a codebase.
+- **`jds:interpreting-instructions`** — decide what a superior's words require: what binds, what advises, when to act, ask or stop.
+- **`jds:clear-communication`** — write prose a reader cannot misread, and repair prose that can be.
+
 ## Bootstrap on a new machine
 
 ```bash
