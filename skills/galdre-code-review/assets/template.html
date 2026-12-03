@@ -1,0 +1,3104 @@
+<title>{{PAGE_TITLE}}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Serif:wght@500;600&display=swap">
+<style>
+:root {
+  --bg: #f4f6f9;
+  --surface: #ffffff;
+  --surface-2: #eef1f6;
+  --ink: #17202c;
+  --muted: #5a6575;
+  --line: #dbe0e8;
+  --accent: #2553c9;
+  --accent-soft: #e6edfc;
+  --req: #a83f17;
+  --req-bg: #fbebe3;
+  --req-line: #ecc2ad;
+  --opt: #476581;
+  --opt-bg: #e8eff6;
+  --opt-line: #c3d2e1;
+  --nit: #5f6670;
+  --nit-bg: #eceef1;
+  --nit-line: #cfd4db;
+  --eye: #7a3ab0;
+  --eye-bg: #f3e8fb;
+  --eye-line: #d8bfee;
+  --mo: #0f6b6b;
+  --mo-bg: #dff3f1;
+  --mo-line: #a9d6d2;
+  --code-bg: #edf0f5;
+  --flash: #fff3c4;
+  --shadow: 0 1px 2px rgba(23, 32, 44, 0.06);
+  --bad: #c42b1c;
+  --bad-bg: #fdecea;
+  --rqd: #b3261e;
+  --rqd-bg: #fbe4e2;
+  --rqd-line: #eab0aa;
+  --good: #1b7f3b;
+  --good-bg: #e4f4e8;
+  --grade-fixed: #17692f;
+  --grade-fixed-bg: #e3f3e7;
+  --grade-fixed-line: #a9d8b5;
+  --grade-open: #2553c9;
+  --grade-open-bg: #e6edfc;
+  --grade-open-line: #b7c8f2;
+  --grade-grey: #5a6575;
+  --grade-grey-bg: #eceef1;
+  --grade-grey-line: #cfd4db;
+  --hl-kw: #8a3ffc;
+  --hl-str: #1a7f37;
+  --hl-com: #6b7685;
+  --hl-num: #b35900;
+  --hl-sym: #0b6bcb;
+  --hl-title: #a8336a;
+  --hl-add-bg: #e3f4e6;
+  --hl-del-bg: #fbe6e6;
+  --font-sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: "IBM Plex Serif", Georgia, "Times New Roman", serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0f1319;
+    --surface: #161c25;
+    --surface-2: #1c2330;
+    --ink: #e4e9f0;
+    --muted: #98a3b3;
+    --line: #2a3240;
+    --accent: #8aa8ff;
+    --accent-soft: #1f2b47;
+    --req: #ff9a6b;
+    --req-bg: #3a2219;
+    --req-line: #5c3626;
+    --opt: #a3bbd4;
+    --opt-bg: #1d2937;
+    --opt-line: #33465a;
+    --nit: #a9b1bc;
+    --nit-bg: #232a34;
+    --nit-line: #3a4350;
+    --eye: #cba6f7;
+    --eye-bg: #2c2140;
+    --eye-line: #4a3868;
+    --mo: #7fd6cf;
+    --mo-bg: #16302f;
+    --mo-line: #2c5552;
+    --code-bg: #1d2430;
+    --flash: #4a4220;
+    --shadow: none;
+    --bad: #ff7a6b;
+    --bad-bg: #3a1e1c;
+    --rqd: #ff8a80;
+    --rqd-bg: #401c1a;
+    --rqd-line: #6a2c28;
+    --good: #6fd08a;
+    --good-bg: #183324;
+    --grade-fixed: #6fd08a;
+    --grade-fixed-bg: #183324;
+    --grade-fixed-line: #2d5a3c;
+    --grade-open: #8aa8ff;
+    --grade-open-bg: #1f2b47;
+    --grade-open-line: #34487a;
+    --grade-grey: #a9b1bc;
+    --grade-grey-bg: #232a34;
+    --grade-grey-line: #3a4350;
+    --hl-kw: #c5a3ff;
+    --hl-str: #8fd19e;
+    --hl-com: #7f8a99;
+    --hl-num: #f5b06b;
+    --hl-sym: #84b9ff;
+    --hl-title: #f08bbf;
+    --hl-add-bg: #1d3324;
+    --hl-del-bg: #3b2023;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bad: #ff7a6b;
+  --bad-bg: #3a1e1c;
+  --rqd: #ff8a80;
+  --rqd-bg: #401c1a;
+  --rqd-line: #6a2c28;
+  --good: #6fd08a;
+  --good-bg: #183324;
+  --grade-fixed: #6fd08a;
+  --grade-fixed-bg: #183324;
+  --grade-fixed-line: #2d5a3c;
+  --grade-open: #8aa8ff;
+  --grade-open-bg: #1f2b47;
+  --grade-open-line: #34487a;
+  --grade-grey: #a9b1bc;
+  --grade-grey-bg: #232a34;
+  --grade-grey-line: #3a4350;
+  --hl-kw: #c5a3ff;
+  --hl-str: #8fd19e;
+  --hl-com: #7f8a99;
+  --hl-num: #f5b06b;
+  --hl-sym: #84b9ff;
+  --hl-title: #f08bbf;
+  --hl-add-bg: #1d3324;
+  --hl-del-bg: #3b2023;
+  --bg: #0f1319;
+  --surface: #161c25;
+  --surface-2: #1c2330;
+  --ink: #e4e9f0;
+  --muted: #98a3b3;
+  --line: #2a3240;
+  --accent: #8aa8ff;
+  --accent-soft: #1f2b47;
+  --req: #ff9a6b;
+  --req-bg: #3a2219;
+  --req-line: #5c3626;
+  --opt: #a3bbd4;
+  --opt-bg: #1d2937;
+  --opt-line: #33465a;
+  --nit: #a9b1bc;
+  --nit-bg: #232a34;
+  --nit-line: #3a4350;
+    --eye: #cba6f7;
+    --eye-bg: #2c2140;
+    --eye-line: #4a3868;
+  --mo: #7fd6cf;
+  --mo-bg: #16302f;
+  --mo-line: #2c5552;
+  --code-bg: #1d2430;
+  --flash: #4a4220;
+  --shadow: none;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-padding-top: calc(118px + env(safe-area-inset-top, 0px)); }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+a:focus-visible, button:focus-visible, select:focus-visible, summary:focus-visible {
+  outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px;
+}
+
+.masthead {
+  padding-inline: 16px;
+  padding-block: 28px 18px;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+.masthead-inner { max-width: 1180px; margin: 0 auto; display: grid; gap: 6px; }
+.eyebrow {
+  font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.04em; color: var(--muted);
+  display: flex; flex-wrap: wrap; gap: 4px 14px;
+}
+.masthead h1 {
+  font-family: var(--font-serif); font-weight: 600; font-size: clamp(24px, 4vw, 32px);
+  line-height: 1.2; margin: 0; text-wrap: balance;
+}
+.masthead p { margin: 0; color: var(--muted); max-width: 70ch; }
+.tally { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.tally span {
+  font-size: 13px; padding: 2px 10px; border-radius: 999px; border: 1px solid var(--line);
+  background: var(--surface-2); font-variant-numeric: tabular-nums;
+}
+.tally .t-req { color: var(--req); background: var(--req-bg); border-color: var(--req-line); }
+.tally .t-opt { color: var(--opt); background: var(--opt-bg); border-color: var(--opt-line); }
+.tally .t-nit { color: var(--nit); background: var(--nit-bg); border-color: var(--nit-line); }
+.tally .t-eye { color: var(--eye); background: var(--eye-bg); border-color: var(--eye-line); }
+
+.tabbar {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20;
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--line);
+  padding-inline: 16px;
+}
+.tabbar-inner { max-width: 1180px; margin: 0 auto; display: flex; gap: 2px; overflow-x: auto; }
+.tab {
+  appearance: none; border: 0; background: none; color: var(--muted); cursor: pointer;
+  font: 500 14px/1 var(--font-sans); padding: 16px 14px 14px; border-bottom: 2px solid transparent;
+  white-space: nowrap;
+}
+.tab:hover { color: var(--ink); }
+.tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); }
+.tab .count { font-family: var(--font-mono); font-size: 12px; color: var(--muted); margin-left: 4px; }
+
+.shell {
+  max-width: 1180px; margin: 0 auto; padding-inline: 16px; padding-block: 24px 64px;
+  display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 36px; align-items: start;
+}
+.side {
+  position: sticky; top: calc(56px + env(safe-area-inset-top, 0px));
+  max-height: calc(100vh - 72px); overflow: auto; padding-bottom: 16px;
+}
+.side details > summary { display: none; }
+.side h2 {
+  font: 600 11px/1.4 var(--font-sans); text-transform: uppercase; letter-spacing: 0.08em;
+  color: var(--muted); margin: 0 0 8px;
+}
+.toc, .doclist { list-style: none; margin: 0; padding: 0; display: grid; gap: 1px; }
+.toc a, .doclist a {
+  display: grid; grid-template-columns: auto 1fr; gap: 8px; align-items: baseline;
+  color: var(--ink); text-decoration: none; font-size: 13px; line-height: 1.35;
+  padding: 5px 8px; border-radius: 6px;
+}
+.toc a:hover, .doclist a:hover { background: var(--surface-2); }
+.toc a.active, .doclist a.active { background: var(--accent-soft); }
+.toc .grp { margin-top: 8px; display: grid; grid-template-columns: 22px minmax(0, 1fr); align-items: baseline; }
+.toc .grp > a { font-weight: 600; }
+.toc .grp > ul { grid-column: 2 / -1; }
+.toc [hidden] { display: none !important; }
+.toc-tog {
+  font: 600 12px/1 var(--font-mono); color: var(--muted); background: none; border: 1px solid transparent;
+  border-radius: 4px; width: 20px; height: 20px; padding: 0; cursor: pointer;
+}
+.toc-tog:hover { color: var(--ink); border-color: var(--line); }
+.toc-ctrls { display: flex; gap: 6px; margin: 0 0 4px; }
+.toc-ctrls .fold-btn { font-size: 12px; padding: 2px 8px; }
+.toc .num, .doclist .num { font-family: var(--font-mono); font-size: 11.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.toc .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 6px; vertical-align: 1px; }
+.dot.req { background: var(--req); }
+.dot.opt { background: var(--opt); }
+.dot.nit { background: var(--nit); }
+.dot.eye { background: var(--eye); }
+.dot.none { background: transparent; border: 1px solid var(--muted); }
+
+main { min-width: 0; }
+.view[hidden] { display: none !important; }
+
+.panel {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+  padding: 18px 20px; box-shadow: var(--shadow);
+}
+.ste { display: grid; gap: 8px; max-width: 72ch; }
+.ste h2 { font: 600 16px/1.3 var(--font-sans); margin: 0; }
+.ste p { margin: 0; }
+.ste .ste-tag {
+  font-family: var(--font-mono); font-size: 11px; color: var(--muted); letter-spacing: 0.04em;
+}
+
+.glance { margin-top: 20px; }
+.glance h2 { font-family: var(--font-serif); font-weight: 600; font-size: 20px; margin: 0 0 10px; }
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+th, td { text-align: left; vertical-align: top; padding: 8px 12px; border-bottom: 1px solid var(--line); }
+th { font-weight: 600; font-size: 12px; color: var(--muted); background: var(--surface-2); }
+tr:last-child td { border-bottom: 0; }
+td.num, td .num { font-family: var(--font-mono); font-size: 12.5px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+.toolbar {
+  display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+  margin: 28px 0 8px; padding-bottom: 10px; border-bottom: 1px solid var(--line);
+}
+.toolbar .lbl { font-size: 13px; color: var(--muted); }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--surface); }
+.seg button {
+  appearance: none; border: 0; background: none; padding: 6px 12px; cursor: pointer;
+  font: 500 13px/1.2 var(--font-sans); color: var(--muted);
+}
+.seg button + button { border-left: 1px solid var(--line); }
+.seg button[aria-pressed="true"] { background: var(--accent-soft); color: var(--ink); }
+/* .seg clips its overflow, so an outer ring shows only its left and right edges. */
+.seg button:focus-visible { outline-offset: -2px; border-radius: 0; }
+
+.doc { max-width: 78ch; }
+.doc h1 { font-family: var(--font-serif); font-weight: 600; font-size: 26px; line-height: 1.25; margin: 8px 0 12px; text-wrap: balance; }
+.doc h2 { font-family: var(--font-serif); font-weight: 600; font-size: 21px; line-height: 1.3; margin: 40px 0 10px; text-wrap: balance; }
+.doc h3 { font-size: 16.5px; font-weight: 600; line-height: 1.4; margin: 30px 0 8px; text-wrap: balance; }
+.doc h4 { font-size: 15px; font-weight: 600; margin: 22px 0 6px; }
+.doc p, .doc ul, .doc ol { margin: 0 0 12px; }
+.doc ul, .doc ol { padding-left: 22px; }
+.doc li { margin: 3px 0; }
+.doc li > ul, .doc li > ol { margin: 4px 0; }
+.doc hr { border: 0; border-top: 1px solid var(--line); margin: 28px 0; }
+.doc code {
+  font-family: var(--font-mono); font-size: 0.86em; background: var(--code-bg);
+  padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere;
+}
+.doc pre {
+  background: var(--code-bg); border: 1px solid var(--line); border-radius: 8px;
+  padding: 12px 14px; overflow-x: auto; font-size: 12.5px; line-height: 1.5; margin: 0 0 14px;
+}
+.doc pre code { background: none; padding: 0; font-size: inherit; overflow-wrap: normal; white-space: pre; }
+.doc table { margin: 0 0 16px; }
+.doc .table-wrap { margin: 0 0 16px; }
+.doc .table-wrap table { margin: 0; }
+.doc blockquote { margin: 0 0 12px; padding-left: 14px; border-left: 3px solid var(--line); color: var(--muted); }
+
+.finding { scroll-margin-top: 118px; }
+.doc h2[data-num], .doc h3[data-num] { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: baseline; }
+.finding[hidden], .grp-head[hidden] { display: none !important; }
+.secnum { font-family: var(--font-mono); font-size: 0.82em; color: var(--muted); font-weight: 500; }
+
+.label {
+  display: inline-block; font: 600 11px/1 var(--font-sans); letter-spacing: 0.06em; text-transform: uppercase;
+  padding: 4px 8px; border-radius: 999px; border: 1px solid; vertical-align: 2px; white-space: nowrap;
+}
+.label.req { color: var(--req); background: var(--req-bg); border-color: var(--req-line); }
+.label.opt { color: var(--opt); background: var(--opt-bg); border-color: var(--opt-line); }
+.label.nit { color: var(--nit); background: var(--nit-bg); border-color: var(--nit-line); }
+.label.eye { color: var(--eye); background: var(--eye-bg); border-color: var(--eye-line); }
+/* A follow-up round's grade of a finding: a square badge, apart from the round label chips. */
+.grade {
+  display: inline-block; font: 600 12px/1 var(--font-sans); padding: 4px 7px; border-radius: 4px; border: 1px solid;
+  vertical-align: 2px; white-space: nowrap;
+}
+.grade.g-fixed, .tally .t-g-fixed { color: var(--grade-fixed); background: var(--grade-fixed-bg); border-color: var(--grade-fixed-line); }
+.grade.g-open, .tally .t-g-open { color: var(--grade-open); background: var(--grade-open-bg); border-color: var(--grade-open-line); }
+.grade.g-changed, .grade.g-refuted, .grade.g-unverifiable, .grade.g-dismissed,
+.tally .t-g-changed, .tally .t-g-refuted, .tally .t-g-unverifiable, .tally .t-g-dismissed {
+  color: var(--grade-grey); background: var(--grade-grey-bg); border-color: var(--grade-grey-line);
+}
+.grade.g-refuted { text-decoration: line-through; }
+.grade.g-dismissed, .tally .t-g-dismissed { opacity: 0.75; }
+.grade.g-unverifiable, .tally .t-g-unverifiable { border-style: dashed; }
+.grade-at { font-family: var(--font-mono); font-size: 11.5px; color: var(--muted); margin-left: 4px; }
+.grp-grades { font: 500 13px/1.3 var(--font-sans); color: var(--muted); }
+/* A stack review's PR of a finding: the primary PR in bold, the PRs that hold a necessary part lighter. */
+.prchip { display: inline-block; font: 500 11.5px/1 var(--font-mono); padding: 3px 6px; border-radius: 4px;
+  border: 1px solid var(--line); color: var(--muted); margin-left: 4px; vertical-align: 2px; white-space: nowrap; }
+.prchip.primary { font-weight: 700; color: var(--ink); border-color: var(--muted); }
+.prchip.also { opacity: 0.75; }
+.sev { font-size: 12.5px; white-space: nowrap; }
+.sev.high { color: var(--req); font-weight: 600; }
+
+.doc-intro { margin-bottom: 18px; }
+.backrefs { margin-top: 12px; }
+.backrefs h3 { font: 600 13px/1.3 var(--font-sans); margin: 0 0 6px; }
+.backrefs ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; }
+.backrefs li { font-size: 13.5px; display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline; }
+.backrefs .status { color: var(--muted); font-size: 12.5px; }
+
+a.testlink { text-decoration: none; }
+a.testlink code { color: var(--accent); }
+a.testlink:hover code { text-decoration: underline; }
+
+.flash { animation: flash 2.2s ease-out; border-radius: 4px; }
+@keyframes flash { 0%, 40% { background: var(--flash); } 100% { background: transparent; } }
+@media (prefers-reduced-motion: reduce) { .flash { animation: none; outline: 2px solid var(--accent); } }
+
+.view-head { margin-bottom: 18px; }
+.vhead { grid-column: 1 / -1; }
+.shell { row-gap: 24px; }
+.vhead .view-head { margin-bottom: 0; }
+.vhead .ste { max-width: none; }
+.view-head > #howto { margin-bottom: 18px; }
+#view-report > .ste { max-width: none; }
+.eyebrow a { color: inherit; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+.eyebrow a:hover { color: var(--accent); text-decoration-color: currentColor; }
+.tally a { text-decoration: none; color: inherit; }
+.tally a:hover span { border-color: var(--accent); }
+.tabbar-inner { align-items: center; }
+.mast-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 10px 24px; }
+.mast-head h1 { flex: 1 1 28ch; }
+.mast-actions { display: grid; justify-items: end; gap: 6px; margin-left: auto; }
+.mast-row { display: flex; align-items: center; gap: 6px; }
+.copyall {
+  appearance: none; border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+  font: 500 13px/1 var(--font-sans); padding: 8px 12px; border-radius: 8px; cursor: pointer; white-space: nowrap;
+}
+.copyall:hover { border-color: var(--accent); }
+.copyall + .copyall { margin-left: 0; }
+.copyopts > summary {
+  list-style: none; cursor: pointer; border: 1px solid var(--line); background: var(--surface);
+  color: var(--ink); font: 500 13px/1 var(--font-sans); padding: 8px 10px; border-radius: 8px; white-space: nowrap;
+}
+.copyopts > summary::-webkit-details-marker { display: none; }
+.copyopts > summary:hover { border-color: var(--accent); }
+.copyopts { position: relative; }
+.copymenu {
+  position: absolute; top: calc(100% + 6px); right: 0; z-index: 40; display: grid; gap: 7px; min-width: 230px; padding: 12px 14px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 6px 24px rgba(0, 0, 0, 0.2);
+}
+.copymenu label { display: flex; gap: 8px; align-items: center; font-size: 13.5px; cursor: pointer; white-space: nowrap; }
+.copymenu input { margin: 0; accent-color: var(--accent); }
+.copymenu .hint { font-size: 12px; color: var(--muted); max-width: 26ch; line-height: 1.4; }
+.toast {
+  position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%);
+  background: var(--ink); color: var(--bg); padding: 10px 16px; border-radius: 8px; font-size: 13.5px; z-index: 50;
+}
+.copybox { position: fixed; inset: 0; z-index: 60; background: rgba(0,0,0,0.45); display: grid; place-items: center; padding: 16px; }
+.copybox > div { background: var(--surface); border-radius: 10px; padding: 16px; width: min(900px, 100%); display: grid; gap: 10px; }
+.copybox textarea { width: 100%; height: 50vh; font: 12px/1.4 var(--font-mono); background: var(--code-bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; padding: 8px; }
+.copybox button { justify-self: end; }
+
+#report-doc .grp { margin: 36px 0 0; }
+#report-doc .grp > h2 { margin-top: 0; }
+.grp-summary { margin: 4px 0 12px; }
+.grp-summary > :last-child { margin-bottom: 0; }
+.fold-btn {
+  appearance: none; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer;
+  font: 500 13px/1 var(--font-sans); padding: 7px 12px; border-radius: 8px; display: inline-flex; gap: 8px; align-items: center;
+}
+.fold-btn:hover { border-color: var(--accent); }
+.fold-btn .sign, .f-toggle { font-family: var(--font-mono); font-weight: 600; }
+.grp-toggle {
+  background: color-mix(in srgb, var(--accent-soft) 60%, var(--surface));
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+  color: var(--ink); font-size: 14px; font-weight: 600; padding: 9px 16px;
+}
+.grp-toggle .sign {
+  display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%;
+  background: color-mix(in srgb, var(--accent) 70%, var(--muted)); color: var(--surface); font-size: 14px; line-height: 1;
+}
+.grp-toggle:hover { border-color: var(--accent); }
+.grp-toggle[aria-expanded="true"] { background: var(--surface); }
+.grp-rule { border: 0; border-top: 1px solid var(--line); margin: 14px 0 0; }
+.grp-findings { margin-top: 6px; border-left: 2px solid var(--line); padding-left: 16px; }
+.finding > h3, .finding > h2 { cursor: pointer; }
+.f-toggle {
+  appearance: none; border: 1px solid var(--line); background: var(--surface); color: var(--muted); cursor: pointer;
+  width: 22px; height: 22px; border-radius: 6px; font-size: 14px; line-height: 1; padding: 0; flex: none; align-self: center;
+}
+.f-toggle:hover { color: var(--ink); border-color: var(--accent); }
+.f-body { padding-left: 32px; }
+/* A card's body at an earlier commit, which a follow-up round keeps closed under the current body. */
+details.earlier > summary { cursor: pointer; color: var(--muted); }
+details.earlier[open] > summary { margin-bottom: 4px; }
+details.earlier > ul { border-left: 2px solid var(--grade-grey-line); padding-left: 18px; color: var(--muted); }
+.f-meta { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 10px; }
+.f-meta .meta-chip { font-size: 12px; line-height: 1; padding: 5px 8px; border-radius: 999px; background: var(--surface-2);
+  color: var(--ink); border: 1px solid var(--line); }
+.f-meta .meta-chip .k { color: var(--muted); text-transform: uppercase; letter-spacing: .04em; font-size: 10.5px; margin-right: 3px; }
+a.srcref { text-decoration: none; }
+a.srcref code { color: var(--accent); }
+a.srcref:hover code { text-decoration: underline; }
+span.srcref code { cursor: help; }
+#toolbar {
+  position: sticky; top: calc(46px + env(safe-area-inset-top, 0px)); z-index: 15;
+  background: var(--bg); padding-top: 10px; margin-top: 18px;
+}
+.toolbar .ctrls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+/* With grades, the filters take two rows of one grid. Column 1 holds the short labels (Label, Grade), so the label
+   and grade groups start at one left edge in column 2; column 3 holds the status group (row 1) and Expand/Collapse
+   all (row 2), both against the right edge. The filter wrapper's display: contents makes its children grid items. */
+.toolbar-grid { display: grid; grid-template-columns: max-content max-content minmax(0, 1fr); gap: 8px 10px; align-items: center; justify-content: stretch; }
+.toolbar-grid .ctrls:not(.fold-ctrls) { display: contents; }
+.toolbar-grid .lbl-label { grid-area: 1 / 1; }
+.toolbar-grid .f-labels { grid-area: 1 / 2; justify-self: start; }
+.toolbar-grid .f-status { grid-area: 1 / 3; justify-self: end; }
+.toolbar-grid .lbl-grade { grid-area: 2 / 1; }
+.toolbar-grid .f-grades { grid-area: 2 / 2; justify-self: start; }
+.toolbar-grid .fold-ctrls { grid-area: 2 / 3; justify-self: end; }
+.toolbar-grid .lbl-pr { grid-area: 3 / 1; }
+.toolbar-grid .f-prs { grid-area: 3 / 2 / 3 / 4; justify-self: start; }
+/* The grid needs about 760 px; below 1100 px of window the report column is narrower, and the groups wrap. */
+@media (max-width: 1100px) {
+  .toolbar-grid { display: flex; }
+  .toolbar-grid .ctrls:not(.fold-ctrls) { display: flex; }
+}
+
+figure.dg { margin: 14px 0 0; }
+figure.dg figcaption { font-size: 13px; color: var(--muted); margin-top: 6px; }
+/* A diagram with a fix variant: a Problem | Fix switch above it swaps the drawing and the caption in place. */
+figure.dg .dg-switch { margin-bottom: 8px; }
+figure.dg .dg-switch button { display: inline-flex; gap: 6px; align-items: center; }
+figure.dg .dg-switch .dot { width: 8px; height: 8px; border-radius: 50%; }
+figure.dg .dg-switch [data-v="problem"] .dot { background: var(--bad); }
+figure.dg .dg-switch [data-v="fix"] .dot { background: var(--good); }
+figure.dg .dg-switch [data-v="problem"][aria-pressed="true"] { background: var(--bad-bg); color: var(--bad); }
+figure.dg .dg-switch [data-v="fix"][aria-pressed="true"] { background: var(--good-bg); color: var(--good); }
+figure.dg figcaption .who { font-weight: 600; }
+figure.dg figcaption[data-v="problem"] .who { color: var(--bad); }
+figure.dg figcaption[data-v="fix"] .who { color: var(--good); }
+.dg-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); padding: 10px; }
+/* A diagram opens in an overlay (openDiagram): its stage is the target, and a button in the corner says so. The
+   button shows on hover and on focus, and at all times where there is no hover. */
+.dg-stage { position: relative; cursor: zoom-in; }
+.dg-expand {
+  position: absolute; top: 8px; right: 8px; appearance: none; border: 1px solid var(--line); background: var(--surface);
+  color: var(--ink); font: 500 12px/1 var(--font-sans); padding: 6px 9px; border-radius: 6px; cursor: pointer; opacity: 0;
+}
+.dg-expand:hover { border-color: var(--accent); }
+.dg-stage:hover .dg-expand, .dg-expand:focus-visible { opacity: 1; }
+@media (hover: none) { .dg-expand { opacity: 1; } }
+.dg-stage:has(.dg-expand:focus-visible) .dg-wrap { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* The overlay covers the window. Its figure fills it: the switch, the stage with the drawing, the caption. The
+   drawing's frame is as large as the drawing and no larger than the stage, and scrolls when the drawing is larger. */
+.dg-overlay {
+  position: fixed; inset: 0; z-index: 70; background: var(--bg); display: flex; flex-direction: column; gap: 8px;
+  padding: calc(10px + env(safe-area-inset-top, 0px)) 16px calc(14px + env(safe-area-inset-bottom, 0px));
+}
+.dg-ov-bar { display: flex; justify-content: flex-end; flex: none; }
+.dg-overlay figure.dg { margin: 0; flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+.dg-overlay .dg-switch { align-self: flex-start; flex: none; }
+.dg-overlay .dg-stage { flex: 1 1 auto; min-height: 0; display: flex; overflow: hidden; cursor: default; }
+.dg-overlay .dg-wrap { margin: auto; max-width: 100%; max-height: 100%; overflow: auto; }
+.dg-overlay .dg-wrap:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.dg-overlay .dg-expand { display: none; }
+.dg-overlay .rd-svg { margin: 0; }
+.dg-overlay figcaption { flex: none; font-size: 14px; max-width: 110ch; }
+.dg-svg { display: block; width: 100%; height: auto; min-width: 560px; color: var(--ink); }
+.dg-box rect { fill: var(--surface-2); stroke: var(--muted); stroke-width: 1; }
+.dg-box.bad rect { fill: var(--bad-bg); stroke: var(--bad); stroke-width: 1.6; }
+.dg-t { font: 500 12px var(--font-mono); fill: var(--ink); }
+.dg-s { font: 400 11px var(--font-sans); fill: var(--muted); }
+.dg-box.bad .dg-s { fill: var(--bad); }
+.dg-e { fill: none; stroke: var(--muted); stroke-width: 1.3; }
+.dg-e.bad { stroke: var(--bad); stroke-width: 2; }
+.dg-e.dashed { stroke-dasharray: 5 4; }
+.dg-head { fill: var(--muted); }
+.dg-head.bad { fill: var(--bad); }
+.dg-l { font: 400 11px var(--font-sans); fill: var(--muted); }
+.dg-l.bad { fill: var(--bad); font-weight: 500; }
+.dg-frame { fill: none; stroke: var(--line); stroke-dasharray: 6 4; }
+.rd-svg { display: block; max-width: 100%; height: auto; margin: 0 auto; }
+.rd-dark { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .rd-light { display: none; }
+  :root:not([data-theme="light"]) .rd-dark { display: block; }
+}
+:root[data-theme="dark"] .rd-light { display: none; }
+:root[data-theme="dark"] .rd-dark { display: block; }
+.evidence { margin-top: 36px; }
+.evfile { border: 1px solid var(--line); border-radius: 8px; background: var(--surface); margin: 0 0 8px; scroll-margin-top: 70px; }
+.evfile > summary { cursor: pointer; padding: 8px 12px; font-size: 13px; }
+.evfile[open] > summary { border-bottom: 1px solid var(--line); }
+.evfile pre { margin: 0; border: 0; border-radius: 0 0 8px 8px; max-height: 70vh; }
+.evfile-none { scroll-margin-top: 70px; margin-top: 18px; }
+.evfile-none h3 { margin-top: 0; }
+.codefile { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
+.codefile .path { font-family: var(--font-mono); font-size: 12.5px; color: var(--muted); overflow-wrap: anywhere; }
+.codeblock { margin: 0; scroll-margin-top: 70px; }
+.codeblock figcaption {
+  display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline;
+  font-size: 13px; color: var(--muted); margin: 0 0 6px;
+}
+.codeblock figcaption .kind { font-weight: 600; color: var(--ink); }
+.codeblock figcaption code { font-size: 12px; }
+.codeblock pre { margin: 0; }
+.hljs-keyword, .hljs-built_in, .hljs-name { color: var(--hl-kw); }
+.hljs-string, .hljs-regexp { color: var(--hl-str); }
+.hljs-comment { color: var(--hl-com); font-style: italic; }
+.hljs-number, .hljs-literal { color: var(--hl-num); }
+.hljs-symbol, .hljs-attr, .hljs-meta { color: var(--hl-sym); }
+.hljs-title, .hljs-title.function_ { color: var(--hl-title); }
+.hljs-addition { background: var(--hl-add-bg); display: inline-block; width: 100%; }
+.hljs-deletion { background: var(--hl-del-bg); display: inline-block; width: 100%; }
+.view-head h2 { font-family: var(--font-serif); font-weight: 600; font-size: 22px; margin: 0 0 8px; }
+.ste-row { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; }
+
+@media (max-width: 900px) {
+  .shell { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .side { position: static; max-height: none; overflow: visible; padding: 0; }
+  .side details {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 4px 10px;
+  }
+  .side details > summary {
+    display: list-item; cursor: pointer; font-weight: 600; font-size: 14px; padding: 8px 2px;
+  }
+  .side details[open] { padding-bottom: 10px; }
+  .side h2 { display: none; }
+}
+.label.rqd { color: var(--surface); background: var(--rqd); border-color: var(--rqd); }
+.tally .t-rqd { color: var(--surface); background: var(--rqd); border-color: var(--rqd); }
+.dot.rqd { background: var(--rqd); }
+.dg-box.good rect { fill: var(--good-bg); stroke: var(--good); stroke-width: 1.6; }
+.dg-box.good .dg-s { fill: var(--good); }
+.dg-e.good { stroke: var(--good); stroke-width: 2; }
+.dg-head.good { fill: var(--good); }
+.dg-l.good { fill: var(--good); font-weight: 500; }
+.patchbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+.fstat { display: inline-flex; gap: 12px; margin-left: auto; align-items: center; font: 500 12px/1 var(--font-sans); color: var(--muted); }
+.fstat label { display: inline-flex; gap: 5px; align-items: center; cursor: pointer; white-space: nowrap; }
+.fcopy { font: 500 12px/1 var(--font-sans); color: var(--muted); background: none; border: 1px solid var(--line); border-radius: 6px; padding: 3px 8px; cursor: pointer; }
+.fcopy:hover { color: var(--ink); border-color: var(--accent); }
+.fstat input, td.chk input { margin: 0; accent-color: var(--accent); cursor: pointer; }
+td.chk, th.chk { text-align: center; width: 1%; white-space: nowrap; }
+th.chk input { margin: 0; accent-color: var(--accent); cursor: pointer; }
+/* "Copy selected" while no finding is selected. */
+.fcopy:disabled, .fcopy:disabled:hover { color: var(--muted); border-color: var(--line); opacity: 0.55; cursor: default; }
+.glance-ctrls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 10px; }
+.glance-ctrls .lbl { font-size: 13px; color: var(--muted); }
+#glance tr.empty td { color: var(--muted); text-align: center; }
+#glance th button.sort { all: unset; cursor: pointer; display: inline-flex; gap: 4px; align-items: center; }
+#glance th button.sort:hover, #glance th button.sort:focus-visible { color: var(--ink); }
+#glance th button.sort:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
+#glance th .arrow { font-size: 10px; opacity: 0.35; }
+#glance th[aria-sort="ascending"] .arrow, #glance th[aria-sort="descending"] .arrow { opacity: 1; }
+.finding.is-done > h2 .htitle, .finding.is-done > h3 .htitle { text-decoration: line-through; text-decoration-color: var(--muted); }
+.toc li.is-read > a { color: var(--muted); }
+.toc li.is-done > a > span:last-child { text-decoration: line-through; text-decoration-color: var(--muted); }
+/* A closed block of a folded section (Section 1, or a document with fold_sections): its summary, a heading or a
+   "More on ..." label after a +/- sign, opens it. */
+.fold-sub > summary { list-style: none; cursor: pointer; }
+.fold-sub > summary::-webkit-details-marker { display: none; }
+.fold-sub > summary > h2, .fold-sub > summary > h3 { margin-bottom: 8px; }
+.fold-sub > summary > h2:not([data-num]) .sub-sign, .fold-sub > summary > h3:not([data-num]) .sub-sign { margin-right: 10px; }
+.fold-sub .sub-sign { align-self: center; vertical-align: 2px; }
+.fold-sub .sub-sign::before {
+  content: "+"; display: inline-grid; place-items: center; width: 22px; height: 22px; border: 1px solid var(--line);
+  border-radius: 6px; background: var(--surface); color: var(--muted); font: 600 14px/1 var(--font-mono);
+}
+.fold-sub[open] > summary .sub-sign::before { content: "\2212"; }
+.fold-sub > summary:hover .sub-sign::before { color: var(--ink); border-color: var(--accent); }
+.fold-more { display: flex; gap: 10px; align-items: center; margin: 4px 0 12px; font-weight: 600; font-size: 15px; color: var(--muted); }
+.fold-sub > summary:hover .fold-more, .fold-sub[open] > summary .fold-more { color: var(--ink); }
+.fold-more .sub-sign { vertical-align: 0; }
+/* The terms table of 1.1 Terms: only its header row until the toggle in the last header cell shows the rows. */
+.terms-table thead { cursor: pointer; }
+.terms-toggle {
+  float: right; appearance: none; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer;
+  font: 500 12.5px/1 var(--font-sans); padding: 5px 10px; border-radius: 6px; display: inline-flex; gap: 6px; align-items: center;
+  margin: -3px 0; text-transform: none; letter-spacing: 0;
+}
+.terms-toggle:hover { border-color: var(--accent); }
+.terms-toggle .sign { font-family: var(--font-mono); font-weight: 600; }
+.terms-table.terms-closed thead th { border-bottom: 0; }
+/* A glossary term of 1.1 Terms in the report's text: a faint dotted underline; hovering shows its meaning. */
+.gl {
+  text-decoration-line: underline; text-decoration-style: dotted; text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); text-underline-offset: 3px; cursor: help;
+}
+.gl-tip {
+  position: fixed; z-index: 45; max-width: min(420px, calc(100vw - 32px)); padding: 8px 11px; border-radius: 8px;
+  background: var(--surface); color: var(--ink); border: 1px solid var(--line); box-shadow: 0 6px 24px rgba(0, 0, 0, 0.18);
+  font: 400 13px/1.45 var(--font-sans); pointer-events: none;
+}
+.gl-tip b { font-weight: 600; }
+.gl-tip code { font-family: var(--font-mono); font-size: 0.86em; background: var(--code-bg); padding: 1px 4px; border-radius: 4px; }
+.gl-defs { display: none; }
+
+/* ---------- the axes mode: a finding's five axes, the table with its filters, the grid, the rules ---------- */
+/* The page's frame is wider in the axes mode, so that the table of findings, with its ten or eleven columns, fits
+   beside the contents and its Finding column has room. The findings and the prose keep their reading width (.doc);
+   the paragraphs of the how-to panel get one. */
+.axes-mode .masthead-inner, .axes-mode .tabbar-inner, .axes-mode .shell { max-width: 1480px; }
+.axes-mode #howto > p, .axes-mode .rules > p, .axes-mode .rules li { max-width: 110ch; }
+.label.mo { color: var(--mo); background: var(--mo-bg); border-color: var(--mo-line); }
+.tally .t-mo { color: var(--mo); background: var(--mo-bg); border-color: var(--mo-line); }
+.dot.mo { background: var(--mo); }
+/* A level of an axis: hovering it shows the level's meaning. */
+.ax { cursor: help; }
+/* The mark beside a priority that a person set against the rules. */
+.pr-set {
+  font: 500 11.5px/1.2 var(--font-sans); color: var(--muted); white-space: nowrap; cursor: help;
+  text-decoration: underline dotted; text-underline-offset: 3px;
+}
+/* A finding in the axes mode. Its first line holds the toggle, the number, the priority and the grade, with Copy,
+   Read and Done at the right; where the line is too short, those three wrap to a line of their own, still above the
+   title. The title follows on its own line. The chips of a folded finding, or the body of an open one, stand right
+   under the title, and the three share one left edge, beside the toggle. Nothing in the heading moves when the
+   finding opens. The findings of a section are told apart by a hairline and by more space than any space inside
+   one finding. */
+.axes-mode .finding[data-kind="finding"] > h2, .axes-mode .finding[data-kind="finding"] > h3 { margin: 0 0 5px; row-gap: 5px; }
+.axes-mode .finding[data-kind="finding"] > h2 > .fstat, .axes-mode .finding[data-kind="finding"] > h3 > .fstat { order: 1; }
+.axes-mode .finding[data-kind="finding"] > h2 > .htitle, .axes-mode .finding[data-kind="finding"] > h3 > .htitle {
+  order: 2; flex: 0 0 100%; padding-left: 32px;
+}
+.axes-mode .grp-findings > .finding[data-kind="finding"] { padding: 16px 0 18px; }
+.axes-mode .grp-findings > .finding[data-kind="finding"] ~ .finding[data-kind="finding"] { border-top: 1px solid var(--line); }
+.axes-mode .finding[data-kind="finding"] > .f-body > :last-child { margin-bottom: 0; }
+/* The chips under the title of a folded finding. */
+.f-chips { padding-left: 32px; margin: 0; }
+/* The fact rows of an open finding: axis, level, and the sentence of fact. */
+.f-facts {
+  display: grid; grid-template-columns: max-content max-content minmax(0, 1fr); gap: 5px 14px; align-items: baseline;
+  margin: 2px 0 10px; font-size: 14px;
+}
+.f-facts .k { color: var(--muted); text-transform: uppercase; letter-spacing: .04em; font-size: 10.5px; }
+.f-facts .v { font-weight: 600; }
+/* How the priority of the open finding was reached. */
+.f-how { font-size: 13px; color: var(--muted); margin: -4px 0 12px; }
+.f-how b { font-weight: 600; color: var(--ink); }
+@media (max-width: 560px) {
+  .f-facts { grid-template-columns: max-content minmax(0, 1fr); }
+  .f-facts .s { grid-column: 1 / -1; margin-bottom: 6px; }
+  .toolbar .seg { flex-wrap: wrap; }
+}
+/* The filters above the table: one group per axis, several levels at once. */
+/* The block is a small table of filters: a label column and a controls column, twice across. A filter (.fgrp) gives
+   the grid two cells, its label and its controls, so every label stands in a label column and every group of buttons
+   starts where the group above it starts. The two scales of Consequence are two filters of one row, each group of
+   buttons opening with the name of its scale. A wide filter (Grade) takes a whole row.
+   When the block is narrow, the columns stand once across, one filter per row; the buttons wrap inside their cell. */
+.ax-filters-box { container-type: inline-size; margin: 0 0 10px; }
+.ax-filters { display: grid; grid-template-columns: max-content max-content max-content minmax(0, 1fr); gap: 8px 10px; align-items: start; }
+.ax-filters .fgrp { display: contents; }
+.ax-filters .fgrp > .lbl { grid-column: 1; font-size: 13px; color: var(--muted); padding-top: 5px; white-space: nowrap; }
+.ax-filters .fgrp > .fctl { grid-column: 2; display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; min-width: 0; }
+.ax-filters .fgrp > .lbl.two { white-space: normal; line-height: 1.2; padding-top: 0; }
+.ax-filters .fgrp > .lbl.row-all { cursor: pointer; }
+.ax-filters .fgrp > .lbl.row-all:hover { color: var(--ink); text-decoration: underline; }
+.ax-filters .fgrp > .lbl.row-all:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ax-filters .fgrp.right > .lbl { grid-column: 3; padding-left: 18px; }
+.ax-filters .fgrp.right > .fctl { grid-column: 4; }
+.ax-filters .fgrp.wide > .fctl { grid-column: 2 / -1; }
+.ax-filters .seg-head {
+  display: inline-flex; align-items: center; padding: 0 9px; background: var(--surface-2); color: var(--muted);
+  font: 600 10.5px/1 var(--font-sans); text-transform: uppercase; letter-spacing: 0.06em;
+}
+.ax-filters .seg-head + button { border-left: 1px solid var(--line); }
+.ax-filters .seg { flex-wrap: wrap; max-width: 100%; }
+.ax-filters .seg button { padding: 5px 10px; font-size: 12.5px; }
+/* The toggle of a level that no finding has is disabled: its text is fainter than that of a toggle that is off, on
+   the background of a scale's name. The pointer still reaches it, so its title shows. */
+.ax-filters .seg button:disabled {
+  background: var(--surface-2); color: color-mix(in srgb, var(--muted) 72%, var(--surface-2)); cursor: default;
+}
+@container (max-width: 720px) {
+  .ax-filters { grid-template-columns: max-content minmax(0, 1fr); }
+  .ax-filters .fgrp.right > .lbl { grid-column: 1; padding-left: 0; }
+  .ax-filters .fgrp.right > .fctl { grid-column: 2; }
+}
+/* The search field above the table, and in the table the rows that match the search and not the filters: after a
+   divider row that says so, in the muted text colour on a tinted ground, which stays readable in both themes. */
+.glance-search { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; margin: 0 0 8px; }
+.glance-search .lbl { font-size: 13px; color: var(--muted); }
+.glance-q {
+  flex: 1 1 200px; max-width: 420px; min-width: 0; font: 400 14px/1.3 var(--font-sans); color: var(--ink);
+  background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px;
+}
+.glance-q:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
+.glance-q::-webkit-search-cancel-button { display: none; }
+#glance .ax-table tr.divider td { background: var(--surface-2); color: var(--ink); font-size: 12.5px; font-weight: 600; padding: 6px 10px; border-top: 1px solid var(--line); }
+#glance .ax-table tr.dim td { color: var(--muted); background: color-mix(in srgb, var(--surface-2) 60%, var(--surface)); }
+#glance .ax-table tr.dim a { color: var(--muted); }
+#glance .ax-table tr.dim .label, #glance .ax-table tr.dim .grade { opacity: 0.7; }
+.glance-count { margin: 0 0 8px; color: var(--muted); font-size: 13.5px; display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; }
+/* Ten or eleven columns: tighter cells than the label mode's table, and a Finding column that keeps its width. */
+#glance .ax-table th, #glance .ax-table td { padding: 7px 5px; font-size: 13px; }
+#glance .ax-table th:first-child, #glance .ax-table td:first-child { padding-left: 10px; }
+#glance .ax-table th { font-size: 12px; white-space: nowrap; }
+/* Every column keeps the width of its content, except Finding, which takes the width that is left; a long name in
+   a title breaks, so that the column can also be narrow. */
+#glance .ax-table th:not(.title), #glance .ax-table td:not(.title) { width: 1%; white-space: nowrap; }
+#glance .ax-table td.title { min-width: 150px; overflow-wrap: anywhere; }
+#glance .ax-table th[aria-sort="none"] .arrow { display: none; }
+#glance td.ax-cell { white-space: nowrap; }
+#glance td .pr-set { display: block; margin-top: 4px; }
+.ax-note { flex-basis: 100%; font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; }
+.toolbar-grid .ax-note { grid-column: 1 / -1; }
+/* The grid: Consequence as rows, Reached as columns, one mark per finding. */
+.xfold { margin: 0 0 12px; }
+.xfold > summary .fold-more { margin: 0 0 8px; }
+.xgrid-wrap { overflow-x: auto; }
+.xgrid { display: grid; grid-template-columns: max-content repeat(var(--xcols, 3), minmax(84px, 1fr)); gap: 4px; }
+.xgrid .xh { color: var(--muted); font-size: 12.5px; padding: 2px 6px; }
+.xgrid .xh.xrow { align-self: center; padding-left: 0; }
+.xgrid .xgh { grid-column: 1 / -1; font: 600 11px/1.4 var(--font-sans); text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-top: 6px; }
+.xcell {
+  min-height: 46px; border-radius: 6px; padding: 6px; display: flex; flex-wrap: wrap; gap: 5px; align-content: flex-start;
+  background: var(--surface-2); border: 1px solid transparent; cursor: pointer;
+}
+.xcell.c-rqd { background: var(--rqd-bg); }
+.xcell.c-req { background: var(--req-bg); }
+.xcell.c-opt { background: var(--opt-bg); }
+.xcell.c-nit { background: var(--nit-bg); }
+.xcell:hover { border-color: var(--accent); }
+.xcell:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.xcell[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.xmark {
+  font: 600 11px/1 var(--font-mono); min-width: 32px; height: 22px; padding: 0 5px; display: inline-flex; align-items: center;
+  justify-content: center; background: var(--surface); border: 1.5px solid var(--ink); color: var(--ink); text-decoration: none;
+  border-radius: 2px;
+}
+.xmark.fx-line { border-radius: 999px; }
+.xmark.fx-design { border-style: double; border-width: 4px; height: 24px; }
+.xmark.fx-none { border-style: dashed; }
+.xmark.off { opacity: 0.3; }
+.xmark:hover { background: var(--accent-soft); }
+.xrest { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 10px; font-size: 12.5px; color: var(--muted); align-items: center; }
+.xrest .xgroup { display: inline-flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+.xleg { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 10px; font-size: 12.5px; color: var(--muted); align-items: center; }
+.xleg .xmark { margin-right: 4px; }
+/* The generated explanation of the priority in the "How to use this report" panel. */
+.rules > summary .fold-more { margin: 0; font-size: 14px; }
+.rules[open] > summary .fold-more { margin-bottom: 8px; }
+.rules p { margin: 0 0 8px; }
+.rules .table-wrap { margin: 0 0 10px; }
+.rules ol { margin: 0 0 8px; padding-left: 22px; }
+.rules ol > li { margin: 0 0 6px; }
+.rules ul { margin: 0 0 8px; padding-left: 20px; }
+.rules .rank-grid { width: auto; }
+.rules .rank-grid th[scope="row"] { background: none; color: var(--ink); font-size: 13px; }
+.rules .rank-grid tr.rank-group th { background: none; text-transform: uppercase; letter-spacing: 0.08em; font-size: 11px; padding-bottom: 4px; }
+.rules .rank-grid td.c-rqd { background: var(--rqd-bg); }
+.rules .rank-grid td.c-req { background: var(--req-bg); }
+.rules .rank-grid td.c-opt { background: var(--opt-bg); }
+.rules .rank-grid td.c-nit { background: var(--nit-bg); }
+.rules h3 { font: 600 14px/1.3 var(--font-sans); margin: 12px 0 6px; }
+</style>
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="eyebrow" id="eyebrow"></div>
+    <div class="mast-head">
+      <h1 id="page-h1"></h1>
+      <div class="mast-actions">
+        <div class="mast-row">
+          <button class="copyall" id="copyevery" type="button" title="Copy every part as Markdown text, whatever Include says">Copy all as text</button>
+        </div>
+        <div class="mast-row">
+          <button class="copyall" id="copyall" type="button">Copy as text</button>
+          <details class="copyopts" id="copyopts">
+            <summary title="Choose the parts that the copy holds">Include ▾</summary>
+            <div class="copymenu" id="copymenu" role="group" aria-label="Parts that the copy holds"></div>
+          </details>
+        </div>
+      </div>
+    </div>
+    <p id="page-sub"></p>
+    <div class="tally" id="tally"></div>
+  </div>
+</header>
+
+<nav class="tabbar" aria-label="Sections">
+  <div class="tabbar-inner" role="tablist" id="tabs">
+    <button class="tab" role="tab" data-view="report" aria-selected="true">Report</button>
+  </div>
+</nav>
+
+<div class="shell" id="shell">
+  <div class="vhead" id="vhead" hidden></div>
+  <aside class="side" id="side"></aside>
+  <main id="main">
+    <section class="view" id="view-report">
+      <div class="panel ste" id="howto">
+        <span class="ste-tag">HOW TO USE THIS REPORT</span>
+      </div>
+      <div class="glance" id="glance"></div>
+      <div class="toolbar" id="toolbar">
+        <div class="ctrls">
+          <span class="lbl lbl-label">Show findings</span>
+          <div class="seg f-labels" role="group" aria-label="Filter findings">
+            <button type="button" data-filter="all" aria-pressed="true">All</button>
+          </div>
+          <div class="seg f-status" role="group" aria-label="Filter findings by status">
+            <button type="button" data-sfilter="all" aria-pressed="true">Any status</button>
+            <button type="button" data-sfilter="unread" aria-pressed="false">Unread</button>
+            <button type="button" data-sfilter="open" aria-pressed="false">Not done</button>
+          </div>
+        </div>
+        <div class="ax-note" id="ax-note" hidden></div>
+        <div class="ctrls fold-ctrls">
+          <button type="button" class="fold-btn" id="expand-all"><span class="sign">+</span>Expand all</button>
+          <button type="button" class="fold-btn" id="collapse-all"><span class="sign">−</span>Collapse all</button>
+        </div>
+      </div>
+      <article class="doc" id="report-doc"></article>
+    </section>
+  </main>
+</div>
+
+<script id="docs" type="application/json">/*DOCS*/</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/clojure.min.js"></script>
+<script>/*EXPORT*/</script>
+<script>
+(function () {
+  "use strict";
+  var DOCS = JSON.parse(document.getElementById("docs").textContent);
+  var META = DOCS.meta;
+  var KEY = META.storageKey || "code-review";
+  var store = {
+    get: function (k) { try { return window.localStorage.getItem(KEY + "-" + k); } catch (e) { return null; } },
+    set: function (k, v) { try { window.localStorage.setItem(KEY + "-" + k, v); } catch (e) { /* ignore */ } }
+  };
+  // Read and Done marks, per viewer. The key names the reviewed commit, because section numbers change between
+  // reviews of one PR.
+  var STATUS_KEY = "status-" + META.reviewed.sha.slice(0, 12);
+  var status = (function () { try { return JSON.parse(store.get(STATUS_KEY) || "{}") || {}; } catch (e) { return {}; } })();
+  // A finding graded FIXED at the latest head counts as done; its Done box shows checked and cannot be cleared.
+  var FIXED_NUMS = {};
+  function stat(num) {
+    var s = status[num] || {};
+    return FIXED_NUMS[num] && !s.done ? Object.assign({}, s, { done: true }) : s;
+  }
+  var md = function (text) { return window.marked.parse(text, { gfm: true, breaks: false }); };
+  var mdInline = function (text) { return window.marked.parseInline(text, { gfm: true, breaks: false }); };
+  // The finding labels, in order. In the label mode they come from the config, and a label's key is its colour slot
+  // (cls). In the axes mode (DOCS.axes) build.py gives them: Open Question, the priority levels, and Merge Order, each
+  // with a key of its own; DOCS.findings then gives each finding's axes, its priority and the key of its label.
+  var AX = DOCS.axes || null, RATED = DOCS.findings || {};
+  var LABELS = {}, LABEL_KEYS = [], LABEL_OF_NAME = {};
+  DOCS.labels.forEach(function (l) {
+    var k = l.key || l.cls;
+    LABELS[k] = { name: l.name, cls: l.cls, priority: !!l.priority }; LABEL_KEYS.push(k); LABEL_OF_NAME[l.name] = k;
+  });
+  // The labels that a heading can carry in brackets: all of them in the label mode, and in the axes mode those that
+  // are not priority levels.
+  var LABEL_ALT = "(" + DOCS.labels.filter(function (l) { return !l.priority; })
+    .map(function (l) { return l.name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }).join("|") + ")";
+  var LABEL_RE = new RegExp("^\\[" + LABEL_ALT + "\\]\\s*");
+  function labelKey(word) { return LABEL_OF_NAME[word] || "none"; }
+  // A follow-up round's grades (DOCS.grades, from build.py): finding number -> its last grade. A page without grades
+  // shows no grade UI.
+  var GRADE_DEFS = ReviewExport.GRADES;
+  var HAS_GRADES = !!DOCS.grades && Object.keys(DOCS.grades).length > 0;
+  var GRADE_SHA = HAS_GRADES ? ReviewExport.gradeSha(DOCS) : null;
+  function gradeKey(num) { var g = ReviewExport.gradeOf(DOCS, num); return g ? g.key : "none"; }
+  function gradeBadge(num, showSha) {
+    var g = ReviewExport.gradeOf(DOCS, num);
+    if (!g) return null;
+    var badge = el("span", { "class": "grade g-" + g.key, title: "Grade at " + g.sha + ": " + g.name, text: g.name });
+    // A finding that the newest round did not grade keeps an older round's grade; say which.
+    if (!showSha || g.sha === GRADE_SHA) return badge;
+    return el("span", null, [badge, el("span", { "class": "grade-at", text: "at " + g.sha })]);
+  }
+
+  // A stack review's PR of each finding (DOCS.prTags, from build.py): {primary, also}. A page without them shows no PR UI.
+  var HAS_PRS = !!DOCS.prTags && Object.keys(DOCS.prTags).length > 0;
+  function prChips(num) {
+    var t = HAS_PRS && DOCS.prTags[num];
+    if (!t) return null;
+    return el("span", { "class": "prchips" }, [el("span", { "class": "prchip primary", title: "Primary PR: where the cause lives", text: t.primary })]
+      .concat(t.also.map(function (pr) { return el("span", { "class": "prchip also", title: "Also: holds a necessary part", text: pr }); })));
+  }
+  function prsOf(num, primaryOnly) {
+    var t = HAS_PRS && DOCS.prTags[num];
+    return !t ? [] : primaryOnly ? [t.primary] : [t.primary].concat(t.also);
+  }
+
+  function el(tag, attrs, children) {
+    var n = document.createElement(tag);
+    if (attrs) Object.keys(attrs).forEach(function (k) {
+      if (k === "text") n.textContent = attrs[k];
+      else if (k === "html") n.innerHTML = attrs[k];
+      else n.setAttribute(k, attrs[k]);
+    });
+    (children || []).forEach(function (c) { if (c) n.appendChild(typeof c === "string" ? document.createTextNode(c) : c); });
+    return n;
+  }
+  function wrapTables(root) {
+    root.querySelectorAll("table").forEach(function (t) {
+      if (t.parentNode.classList && t.parentNode.classList.contains("table-wrap")) return;
+      var w = el("div", { "class": "table-wrap" });
+      t.parentNode.insertBefore(w, t);
+      w.appendChild(t);
+    });
+  }
+  // Replace regex matches in text nodes (outside links, code, pre, and buttons) with nodes from make(match).
+  function replaceText(root, re, make) {
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (n) {
+        for (var p = n.parentNode; p && p !== root; p = p.parentNode) {
+          if (/^(A|PRE|CODE|BUTTON)$/.test(p.nodeName)) return NodeFilter.FILTER_REJECT;
+        }
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    var nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(function (node) {
+      var text = node.nodeValue, last = 0, m, frag = null;
+      re.lastIndex = 0;
+      while ((m = re.exec(text)) !== null) {
+        var repl = make(m);
+        if (!repl) continue;
+        frag = frag || document.createDocumentFragment();
+        frag.appendChild(document.createTextNode(text.slice(last, m.index)));
+        frag.appendChild(repl);
+        last = m.index + m[0].length;
+      }
+      if (frag) {
+        frag.appendChild(document.createTextNode(text.slice(last)));
+        node.parentNode.replaceChild(frag, node);
+      }
+    });
+  }
+  function escapeHtml(s) { return s.replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+
+  // ---------- views ----------
+  var VIEWS = {}, VIEW_KEYS = [];
+  var DOC_INDEX = {}; // doc id -> view key, for "report 01" style references
+  DOCS.views.forEach(function (v) {
+    VIEWS[v.key] = v; VIEW_KEYS.push(v.key);
+    v.items.forEach(function (d) { DOC_INDEX[d.id] = v.key; });
+  });
+  var REVIEWS = DOCS.views.filter(function (v) { return v.key === "reviews"; })[0];
+  var TESTS = DOCS.views.filter(function (v) { return v.kind === "code"; })[0];
+  function docHref(id) { return DOC_INDEX[id] ? "#" + DOC_INDEX[id] + "-" + id : null; }
+
+  // ---------- references between documents ----------
+  // "report 01", "reports 01, 02 and 06", "review 04"
+  function linkReportRefs(root) {
+    var re = /\b(reports?|reviews?)\s+((?:\d{2})(?:(?:,\s+and\s+|,\s*|\s+and\s+)(?:\d{2}))*)/gi;
+    replaceText(root, re, function (m) {
+      var frag = document.createDocumentFragment(), any = false;
+      frag.appendChild(document.createTextNode(m[1] + " "));
+      m[2].split(/(,\s+and\s+|,\s*|\s+and\s+)/).forEach(function (p) {
+        var href = REVIEWS && REVIEWS.items.some(function (d) { return d.id === p; }) ? "#reviews-" + p : null;
+        if (href) { any = true; frag.appendChild(el("a", { href: href, text: p })); }
+        else frag.appendChild(document.createTextNode(p));
+      });
+      return any ? frag : null;
+    });
+  }
+  // A two-digit report id followed by a severity word ("02 High 1") links to that report.
+  function linkSeverityRefs(root) {
+    if (!REVIEWS) return;
+    var ids = {}; REVIEWS.items.forEach(function (d) { ids[d.id] = 1; });
+    replaceText(root, /\b(\d{2})(?= (High|Medium-High|Medium|Low-Medium|Low|Nit|F\d)\b)/g, function (m) {
+      return ids[m[1]] ? el("a", { href: "#reviews-" + m[1], text: m[1] }) : null;
+    });
+  }
+
+  // A follow-up round moves an open card's earlier body into a bullet "Earlier, at <sha>:" with nested bullets; the page
+  // shows it as a closed <details>, so the card reads as it stands at the newest commit.
+  function foldEarlier(sec) {
+    sec.querySelectorAll(".f-body li").forEach(function (li) {
+      var s = li.querySelector(":scope > strong, :scope > p:first-child > strong:first-child");
+      if (!s || !/^Earlier, at [0-9a-f]{7,40}:$/.test(s.textContent.trim())) return;
+      var det = el("details", { "class": "earlier" }), sum = el("summary");
+      // The summary holds the bullet's own line (in a <p> when the list is loose); the nested bullets fold under it.
+      var para = s.closest("p");
+      if (para && para.parentNode === li) { while (para.firstChild) sum.appendChild(para.firstChild); li.removeChild(para); }
+      else while (li.firstChild && li.firstChild.nodeName !== "UL") sum.appendChild(li.firstChild);
+      det.appendChild(sum);
+      while (li.firstChild) det.appendChild(li.firstChild);
+      li.appendChild(det);
+    });
+  }
+
+  // The finding's first bullet ("Severity: Low. Status: Code reading.") becomes a row of badges above the bullets.
+  function metaBadges(sec) {
+    var first = null;
+    sec.querySelectorAll(".f-body li").forEach(function (li) {
+      if (first) return;
+      var s = li.querySelector(":scope > strong, :scope > p:first-child > strong:first-child");
+      if (s && s.textContent.trim() === DOCS.firstKey + ":") first = li;
+    });
+    if (!first) return;
+    var row = el("div", { "class": "f-meta" }), host = first.querySelector(":scope > p") || first, key = null, val = "";
+    function flush() {
+      if (key) row.appendChild(el("span", { "class": "meta-chip" }, [el("span", { "class": "k", text: key }), val.trim().replace(/\.$/, "")]));
+    }
+    host.childNodes.forEach(function (n) {
+      if (n.nodeName === "STRONG") { flush(); key = n.textContent.trim().replace(/:$/, ""); val = ""; }
+      else val += n.textContent;
+    });
+    flush();
+    var list = first.parentNode;
+    list.parentNode.insertBefore(row, list);
+    list.removeChild(first);
+  }
+
+  // ---------- file references ----------
+  // `path/to/file.clj:12-34` shows as `to/file.clj:12-34`, with the full path on hover, and links to the file at the
+  // reviewed commit when META.source.blob is set. A path that starts with an alias from path_aliases is expanded first.
+  var SRC_RE = /^((?:[\w.\-]+\/)+[\w.\-]+\.[A-Za-z0-9]{1,5})(?::(\d+)(?:[-\u2013](\d+))?((?:,\s*[\d\-\u2013]+)*))?$/;
+  function linkSourceRefs(root) {
+    var src = META.source || {}, aliases = src.aliases || {};
+    root.querySelectorAll("code").forEach(function (c) {
+      if (c.closest("pre") || c.closest("a")) return;
+      var m = SRC_RE.exec(c.textContent.trim());
+      if (!m) return;
+      var path = m[1];
+      Object.keys(aliases).forEach(function (k) { if (path.indexOf(k) === 0) path = aliases[k] + path.slice(k.length); });
+      var lines = m[2] ? ":" + m[2] + (m[3] ? "-" + m[3] : "") + (m[4] || "") : "";
+      var short = path.split("/").slice(-2).join("/") + lines;
+      var wrap = src.blob
+        ? el("a", { "class": "srcref", href: src.blob + path + (m[2] ? "#L" + m[2] + (m[3] ? "-L" + m[3] : "") : ""),
+                    target: "_blank", rel: "noopener", title: path + lines })
+        : el("span", { "class": "srcref", title: path + lines });
+      wrap.appendChild(el("code", { text: short }));
+      c.replaceWith(wrap);
+    });
+  }
+
+  // ---------- test names ----------
+  var TESTNAMES = DOCS.testNames; // [{name, doc}]
+  function linkTestNames(root) {
+    if (!TESTS) return;
+    root.querySelectorAll("code").forEach(function (c) {
+      if (c.closest("pre") || c.closest("a")) return;
+      var txt = c.textContent;
+      for (var i = 0; i < TESTNAMES.length; i++) {
+        var t = TESTNAMES[i];
+        if (txt === t.name || txt.endsWith("/" + t.name)) {
+          var a = el("a", { "class": "testlink", href: "#" + TESTS.key + "-" + t.doc, "data-find": t.name, title: "Open the code of this test" });
+          c.parentNode.insertBefore(a, c); a.appendChild(c);
+          return;
+        }
+      }
+    });
+    TESTNAMES.forEach(function (t) {
+      if (!/\s/.test(t.name)) return; // descriptive test names (it("…")) appear as plain text
+      var re = new RegExp(t.name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "g");
+      replaceText(root, re, function (m) {
+        return el("a", { "class": "testlink", href: "#" + TESTS.key + "-" + t.doc, "data-find": t.name, text: m[0] });
+      });
+    });
+  }
+
+  // ---------- masthead ----------
+  function buildMasthead() {
+    document.getElementById("page-h1").textContent = META.title;
+    document.getElementById("page-sub").textContent = META.subtitle || "";
+    var eb = document.getElementById("eyebrow");
+    eb.appendChild(el("span", { text: DOCS.reviewKind }));
+    var ext = function (href, text) { eb.appendChild(el("a", { href: href, target: "_blank", rel: "noopener", text: text })); };
+    if (META.pr) ext(META.pr.url, "PR #" + META.pr.number);
+    if (META.ticket) ext(META.ticket.url, META.ticket.id);
+    var rev = META.reviewed.label + " " + META.reviewed.sha.slice(0, 8);
+    if (META.reviewed.url) ext(META.reviewed.url, rev); else eb.appendChild(el("span", { text: rev }));
+    // A folder build holds the review as text files beside the page.
+    (META.textFiles || []).forEach(function (f) { ext(f, f); });
+    var tabs = document.getElementById("tabs");
+    var reportTab = tabs.querySelector('[data-view="report"]');
+    DOCS.views.forEach(function (v) {
+      var b = el("button", { "class": "tab", role: "tab", "data-view": v.key, "aria-selected": "false" },
+        [document.createTextNode(v.tab + " "),
+         el("span", { "class": "count", text: v.count != null ? v.count : String(v.items.length),
+                      title: v.countTitle || (v.items.length + " pages in this tab") })]);
+      tabs.insertBefore(b, v.placement === "before-report" ? reportTab : null);
+    });
+    var howto = document.getElementById("howto");
+    DOCS.howto.forEach(function (p) { howto.appendChild(el("p", { html: p })); });
+    if (AX) howto.appendChild(rulesPanel());
+  }
+  // The axes mode: how the suggested priority is computed, written from the data that build.py applied (the grid of
+  // base ranks, the adjustments, the cases outside the grid), and the meaning of each level of each axis. The
+  // sentences come from ReviewExport.ratingsParts, which the Markdown export also uses. It starts folded.
+  function rulesPanel() {
+    var parts = ReviewExport.ratingsParts(DOCS), g = parts.grid;
+    var table = function (head, rows, cls) {
+      return el("div", { "class": "table-wrap" }, [el("table", cls ? { "class": cls } : null, [
+        el("thead", null, [el("tr", null, head.map(function (h) { return el("th", { text: h }); }))]),
+        el("tbody", null, rows)])]);
+    };
+    // The grid of base ranks, with the tints of the overview's grid.
+    var ranks = [];
+    (g.rowGroups.length ? g.rowGroups : [{ name: "", rows: g.rows }]).forEach(function (grp) {
+      if (grp.name) ranks.push(el("tr", { "class": "rank-group" }, [el("th", { colspan: String(g.cols.length + 1), text: grp.name })]));
+      grp.rows.forEach(function (r) {
+        ranks.push(el("tr", null, [el("th", { scope: "row" }, [axVal(g.rowAxis, r)])].concat(g.cols.map(function (c) {
+          var key = LABEL_OF_NAME[g.cells[r + "|" + c]];
+          return el("td", { "class": "c-" + LABELS[key].cls }, [chip(key)]);
+        }))));
+      });
+    });
+    var levels = [];
+    parts.levels.forEach(function (a) {
+      a.levels.forEach(function (l, j) {
+        levels.push(el("tr", null, [el("td", { text: j ? "" : a.axis }), el("td", { text: l.name }), el("td", { text: l.meaning })]));
+      });
+    });
+    var list = function (items) { return el("ul", null, items.map(function (t) { return el("li", { text: t }); })); };
+    return el("details", { "class": "fold-sub rules", id: "priority-rules" }, [
+      el("summary", null, [el("span", { "class": "fold-more" }, [el("span", { "class": "sub-sign", "aria-hidden": "true" }),
+                                                                 "How the suggested priority is computed"])]),
+      el("p", { text: parts.intro }),
+      el("ol", null, [
+        el("li", null, [el("p", { text: parts.gridIntro }),
+                        table([""].concat(g.cols.map(function (c) { return g.colAxis + " " + c; })), ranks, "rank-grid")]),
+        el("li", null, [el("p", { text: parts.adjustIntro }),
+                        list(parts.adjustments.length ? parts.adjustments : ["This review's rules have no adjustment."])]),
+        el("li", null, [el("p", { text: parts.outsideIntro }), list(parts.outside)])]),
+      el("p", { text: parts.purpose })]
+      .concat(parts.notes.map(function (n) { return el("p", { text: n }); }))
+      .concat([el("h3", { text: "The axes and their levels" }), table(["Axis", "Level", "Meaning"], levels)]));
+  }
+
+  // ---------- report ----------
+  var FINDINGS = [];
+  var TALLY = []; // the label chips of the masthead, which count done findings
+  function buildReport() {
+    var root = document.getElementById("report-doc");
+    root.innerHTML = md(DOCS.report);
+    wrapTables(root);
+    var h1 = root.querySelector("h1"); if (h1) h1.remove(); // the masthead names the page
+
+    Array.prototype.slice.call(root.children).forEach(function (node) {
+      if (node.nodeName !== "H2" && node.nodeName !== "H3") return;
+      var m = /^(\d{1,2})(?:\.(\d{1,2}))?\.?\s+(.*)$/.exec(node.textContent.trim());
+      if (!m) return;
+      var num = m[2] ? m[1] + "." + m[2] : m[1];
+      var lm = LABEL_RE.exec(m[3]);
+      node.id = "s" + num;
+      node.dataset.num = num;
+      node.dataset.label = AX ? ((RATED[num] || {}).label || "none") : (lm ? labelKey(lm[1]) : "none");
+      node.dataset.title = m[3].replace(LABEL_RE, "");
+    });
+    root.querySelectorAll("h2[data-num], h3[data-num]").forEach(function (h) {
+      var html = h.innerHTML.replace(/^\s*\d{1,2}(\.\d{1,2})?\.?\s+/, "").replace(new RegExp("\\[" + LABEL_ALT + "\\]\\s*"), "");
+      h.dataset.titleHtml = html;
+      h.innerHTML = "";
+      h.appendChild(el("span", { "class": "secnum", text: h.dataset.num }));
+      if (h.dataset.label !== "none") labelNodes(h.dataset.num, h.dataset.label).forEach(function (n) { h.appendChild(n); });
+      if (HAS_GRADES && DOCS.grades[h.dataset.num]) h.appendChild(gradeBadge(h.dataset.num, true));
+      if (HAS_PRS && DOCS.prTags[h.dataset.num]) h.appendChild(prChips(h.dataset.num));
+      h.appendChild(el("span", { "class": "htitle", html: html }));
+    });
+
+    // Section 1 is the introduction, not folded here (foldIntro folds it). From
+    // section 2 on: an h2 followed by h3s is a group; an h2
+    // without h3s is a standalone section (a finding if it carries a label, otherwise information).
+    var isHead = function (n) { return (n.nodeName === "H2" || n.nodeName === "H3") && n.dataset && n.dataset.num; };
+    var kids = Array.prototype.slice.call(root.children);
+    var starts = [];
+    kids.forEach(function (n, i) {
+      if (!isHead(n) || parseInt(n.dataset.num, 10) < 2) return;
+      if (n.nodeName === "H3") { starts.push(n); return; }
+      var next = null;
+      for (var j = i + 1; j < kids.length; j++) if (isHead(kids[j])) { next = kids[j]; break; }
+      if (next && next.nodeName === "H3") n.classList.add("grp-head");
+      else { n.dataset.kind = n.dataset.label === "none" ? "info" : "finding"; starts.push(n); }
+    });
+    starts.forEach(function (h) {
+      var sec = el("section", { "class": "finding", "data-label": h.dataset.label, "data-num": h.dataset.num, "data-kind": h.dataset.kind || "finding" });
+      h.parentNode.insertBefore(sec, h);
+      var n = h;
+      while (n) { var next = n.nextElementSibling; sec.appendChild(n); if (!next || isHead(next)) break; n = next; }
+    });
+    root.querySelectorAll("h2.grp-head").forEach(function (h) {
+      var num = h.dataset.num, members = [];
+      for (var n = h.nextElementSibling; n; n = n.nextElementSibling) {
+        if (n.nodeName === "H2" || (n.nodeName === "SECTION" && n.firstElementChild.nodeName === "H2")) break;
+        members.push(n);
+      }
+      var grp = el("div", { "class": "grp", "data-num": num });
+      h.parentNode.insertBefore(grp, h);
+      grp.appendChild(h);
+      var summary = el("div", { "class": "panel grp-summary" });
+      var findings = el("div", { "class": "grp-findings", hidden: "" });
+      members.forEach(function (m) { if (m.nodeName !== "SECTION") summary.appendChild(m); });
+      if (DOCS.summaries[num]) { var sm = el("div", { html: md(DOCS.summaries[num]) }); while (sm.firstChild) summary.appendChild(sm.firstChild); }
+      (DOCS.diagrams[num] || []).forEach(function (dg) {
+        summary.appendChild(diagramFigure(dg));
+      });
+      members.forEach(function (m) { if (m.nodeName === "SECTION") findings.appendChild(m); });
+      if (summary.childNodes.length) grp.appendChild(summary);
+      var btn = el("button", { type: "button", "class": "fold-btn grp-toggle", "aria-expanded": "false" });
+      btn.addEventListener("click", function () { setGroup(grp, findings.hidden); });
+      grp.appendChild(btn);
+      grp.appendChild(el("hr", { "class": "grp-rule" }));
+      grp.appendChild(findings);
+    });
+    root.querySelectorAll("section.finding").forEach(function (sec) {
+      var h = sec.firstElementChild;
+      var body = el("div", { "class": "f-body", hidden: "" });
+      while (h.nextSibling) body.appendChild(h.nextSibling);
+      sec.appendChild(body);
+      // The axes mode: the axis bullets become a row of chips, shown while the finding is folded, and fact rows at
+      // the top of the open finding.
+      var rated = RATED[h.dataset.num];
+      if (rated) {
+        dropAxisBullets(body);
+        body.insertBefore(axesFacts(rated), body.firstChild);
+        sec.insertBefore(axesChips(rated), body);
+      }
+      h.insertBefore(el("button", { type: "button", "class": "f-toggle", "aria-expanded": "false", "aria-label": "Show the details of " + h.dataset.num, text: "+" }), h.firstChild);
+      if (sec.dataset.kind === "finding") {
+        var fcopy = el("button", { type: "button", "class": "fcopy", title: "Copy this finding as Markdown, for a reader who does not have the review", text: "Copy" });
+        fcopy.addEventListener("click", function () { copyFinding(h.dataset.num); });
+        h.appendChild(el("span", { "class": "fstat" }, [fcopy].concat(["read", "done"].map(function (k) {
+          return el("label", null, [statBox(h.dataset.num, k), STAT_NAMES[k]]);
+        }))));
+      }
+      h.addEventListener("click", function (e) { if (e.target.closest("a, .fstat")) return; setFinding(sec, body.hidden); });
+    });
+
+    replaceText(root, /\b([Ss]ections?)\s+(\d{1,2}\.\d{1,2})((?:(?:,\s+|\s+and\s+)\d{1,2}\.\d{1,2})*)/g, function (m) {
+      var frag = document.createDocumentFragment();
+      frag.appendChild(document.createTextNode(m[1] + " "));
+      (m[2] + m[3]).split(/(,\s+|\s+and\s+)/).forEach(function (p) {
+        if (/^\d{1,2}\.\d{1,2}$/.test(p) && document.getElementById("s" + p)) frag.appendChild(el("a", { href: "#s" + p, text: p }));
+        else frag.appendChild(document.createTextNode(p));
+      });
+      return frag;
+    });
+    root.querySelectorAll("table").forEach(function (t) {
+      var th = t.querySelector("th");
+      // The table by label of 1.3; in the axes mode, the generated table by priority, whose cells hold plain names.
+      var head = th ? th.textContent.trim() : "";
+      if (head !== "Label" && !(AX && head === "Suggested priority")) return;
+      t.querySelectorAll("tbody tr").forEach(function (tr) {
+        var name = tr.children[0].textContent.trim(), lm = LABEL_RE.exec(name + " ");
+        if (lm) { tr.children[0].innerHTML = ""; tr.children[0].appendChild(chip(labelKey(lm[1]))); }
+        else if (AX && LABEL_OF_NAME[name]) { tr.children[0].innerHTML = ""; tr.children[0].appendChild(chip(LABEL_OF_NAME[name])); }
+        replaceText(tr.children[1], /\b\d{1,2}(?:\.\d{1,2})?\b/g, function (m) {
+          return document.getElementById("s" + m[0]) ? el("a", { href: "#s" + m[0], text: m[0] }) : null;
+        });
+      });
+    });
+    root.querySelectorAll("li > strong").forEach(function (s) {
+      var lm = new RegExp("^\\[" + LABEL_ALT + "\\]:?$").exec(s.textContent.trim());
+      if (lm) s.parentNode.replaceChild(chip(labelKey(lm[1])), s);
+    });
+    linkReportRefs(root);
+    linkTestNames(root);
+    linkSourceRefs(root);
+
+    root.querySelectorAll("section.finding").forEach(function (sec) {
+      var h = sec.firstElementChild;
+      var f = { num: sec.dataset.num, label: sec.dataset.label, kind: sec.dataset.kind, title: h.dataset.title,
+                titleHtml: h.dataset.titleHtml, severity: "", status: "", sources: [], tests: [],
+                grade: gradeKey(sec.dataset.num), axes: RATED[sec.dataset.num] || null };
+      sec.querySelectorAll("li").forEach(function (li) {
+        // A bullet that holds a code block makes the list loose, and Markdown then wraps each item in a <p>.
+        var s = li.querySelector(":scope > strong, :scope > p:first-child > strong:first-child");
+        // A nested bullet belongs to "Earlier, at <sha>": it says what the finding cited at an earlier commit.
+        if (!s || li.parentNode.closest("li")) return;
+        var key = s.textContent.trim(), txt = li.textContent.replace(key, "").trim().replace(/\s+/g, " ");
+        if (AX && key === "Evidence:") {
+          // A finding without axes (settled or disproven): its Evidence is its status.
+          f.status = txt;
+        } else if (key === DOCS.firstKey + ":") {
+          var mm = /^([^.]+)\.\s*(?:Status:\s*(.*))?$/.exec(txt);
+          if (mm) { f.severity = mm[1].trim(); f.status = (mm[2] || "").trim(); }
+        } else if (key === "Status:" && !f.status) {
+          f.status = txt;
+        } else if (key === "Where:") {
+          // The cited paths in full (a file reference shows a short form, with the full path in its title).
+          f.where = Array.prototype.map.call(li.querySelectorAll(".srcref"), function (a) { return a.getAttribute("title"); }).join(" ") + " " + txt;
+        } else if (/^Sources?:$/.test(key)) {
+          f.sources = (txt.match(/\b\d{2}\b/g) || []).filter(function (t) { return DOC_INDEX[t] === "reviews"; });
+        }
+      });
+      sec.querySelectorAll("a.testlink").forEach(function (a) { if (f.tests.indexOf(a.dataset.find) < 0) f.tests.push(a.dataset.find); });
+      f.status = f.axes ? f.axes.levels.Evidence || "" : f.status.split(/\.(\s|$)/)[0];
+      FINDINGS.push(f);
+      if (f.grade === "fixed" || f.grade === "dismissed") FIXED_NUMS[f.num] = true;
+      if (!f.axes) metaBadges(sec);
+      foldEarlier(sec);
+    });
+    // Each group's heading counts its findings by grade: "3 fixed, 1 open".
+    if (HAS_GRADES) root.querySelectorAll(".grp").forEach(function (grp) {
+      var text = gradeCountText(Array.prototype.map.call(grp.querySelectorAll("section.finding"), function (s) { return s.dataset.num; }));
+      if (text) grp.querySelector(":scope > h2").appendChild(el("span", { "class": "grp-grades", text: text }));
+    });
+    foldIntro(root);
+    linkGlossary(root);
+    var terms = glossaryTable(root);
+    if (terms) foldTermsTable(terms);
+  }
+
+  // ---------- folded sections ----------
+  // A section whose first paragraph stays open and whose other content folds into closed <details class="fold-sub">:
+  // the text between that paragraph and the first subheading in one block labeled `moreLabel`, then one block per
+  // subheading (a heading of `headTag`), the heading its summary. `nodes` is the section's content after its own
+  // heading, in order. A heading keeps its id, so a link to it opens its block (route).
+  function foldSection(nodes, headTag, moreLabel) {
+    var firstP = -1;
+    for (var i = 0; i < nodes.length && firstP < 0; i++) if (nodes[i].nodeName === "P") firstP = i;
+    var rest = nodes.slice(firstP + 1), more = [];
+    while (rest.length && rest[0].nodeName !== headTag) more.push(rest.shift());
+    // A block before `anchor`; its summary holds `head`, and its body the `body` nodes.
+    var fold = function (anchor, head, body) {
+      var det = el("details", { "class": "fold-sub" });
+      anchor.parentNode.insertBefore(det, anchor);
+      head.insertBefore(el("span", { "class": "sub-sign", "aria-hidden": "true" }), head.firstChild);
+      det.appendChild(el("summary", null, [head]));
+      body.forEach(function (n) { det.appendChild(n); });
+    };
+    if (more.length) fold(more[0], el("span", { "class": "fold-more", text: moreLabel }), more);
+    while (rest.length) {
+      var h = rest.shift(), body = [];
+      while (rest.length && rest[0].nodeName !== headTag) body.push(rest.shift());
+      fold(h, h, body);
+    }
+  }
+  // Section 1, found by its number, whatever its title: its first paragraph stays open; the rest of its text and each
+  // ### 1.N subsection start closed.
+  function foldIntro(root) {
+    var h = root.querySelector(':scope > h2[data-num="1"]');
+    if (!h) return;
+    var nodes = [];
+    for (var n = h.nextElementSibling; n && !(n.nodeName === "H2" || n.nodeName === "SECTION" || n.classList.contains("grp")); n = n.nextElementSibling) {
+      nodes.push(n);
+    }
+    foldSection(nodes, "H3", "More on " + h.dataset.title.replace(/`/g, ""));
+  }
+  function setFolds(root, open) {
+    root.querySelectorAll("details.fold-sub").forEach(function (d) { d.open = open; });
+  }
+  function openFoldsAround(n) {
+    for (var d = n && n.closest("details.fold-sub"); d; d = d.parentNode.closest("details.fold-sub")) d.open = true;
+  }
+
+  // ---------- the terms table ----------
+  // The glossary table shows only its header row until its toggle, in the last header cell, shows the rows. The
+  // tooltips read the rows' data, so they work while the rows are hidden.
+  function foldTermsTable(table) {
+    var tbody = table.querySelector("tbody"), last = table.querySelector("thead tr th:last-child");
+    if (!tbody || !last) return;
+    var n = tbody.querySelectorAll("tr").length;
+    var btn = el("button", { type: "button", "class": "terms-toggle", "aria-expanded": "false" });
+    if (!tbody.id) tbody.id = "terms-rows";
+    btn.setAttribute("aria-controls", tbody.id);
+    var paint = function () {
+      btn.innerHTML = "";
+      btn.appendChild(el("span", { "class": "sign", "aria-hidden": "true", text: tbody.hidden ? "+" : "−" }));
+      btn.appendChild(document.createTextNode(tbody.hidden ? "Show " + n + (n === 1 ? " term" : " terms") : "Hide the terms"));
+      btn.setAttribute("aria-expanded", String(!tbody.hidden));
+      table.classList.toggle("terms-closed", tbody.hidden);
+    };
+    table.setTermsOpen = function (open) { tbody.hidden = !open; paint(); };
+    last.appendChild(btn);
+    table.classList.add("terms-table");
+    table.querySelector("thead").addEventListener("click", function () { table.setTermsOpen(tbody.hidden); });
+    table.setTermsOpen(false);
+  }
+
+  // ---------- glossary terms ----------
+  // The rows of the report's table headed "Term" (1.1 Terms). Each occurrence of a term in the report's text, outside
+  // code, links, buttons, diagrams and that table, becomes a span.gl: a dotted underline, and on hover one shared
+  // tooltip with the meaning. Screen readers get the meaning through aria-describedby, which points at one hidden
+  // element per term, so the page holds each meaning once however often the term occurs. A term written as code in
+  // the table matches an inline code span whose whole text is that term. A term in capitals (isCapsTerm) matches only
+  // the same capitals, so NEW does not mark "new"; every other term ignores case.
+  var GLOSSARY = [];
+  function isCapsTerm(w) { return w === w.toUpperCase() && (w.match(/[A-Z]/g) || []).length >= 2; }
+  // The term as a regex source that ignores case letter by letter, so that one regex without the "i" flag can hold
+  // case-insensitive and capitals-only terms together.
+  function anyCaseRe(w) {
+    return Array.from(w).map(function (c) {
+      var lo = c.toLowerCase(), up = c.toUpperCase();
+      return lo === up || lo.length !== 1 || up.length !== 1 ? escapeRe(c) : "[" + lo + up + "]";
+    }).join("");
+  }
+  function glossaryTable(root) {
+    var tables = root.querySelectorAll("table");
+    for (var i = 0; i < tables.length; i++) {
+      var th = tables[i].querySelector("th");
+      if (th && th.textContent.trim() === "Term") return tables[i];
+    }
+    return null;
+  }
+  function escapeRe(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
+  function linkGlossary(root) {
+    var table = glossaryTable(root);
+    if (!table) return;
+    // words and codes are keyed by the lowercased term, capsWords and capsCodes by the term as written.
+    var words = {}, codes = {}, capsWords = {}, capsCodes = {};
+    var has = function (o, k) { return Object.prototype.hasOwnProperty.call(o, k); };
+    var defs = el("div", { "class": "gl-defs" });
+    table.querySelectorAll("tbody tr").forEach(function (tr) {
+      if (tr.children.length < 2) return;
+      var cell = tr.children[0], name = cell.textContent.trim();
+      if (!name) return;
+      var i = GLOSSARY.length;
+      GLOSSARY.push({ name: name, html: tr.children[1].innerHTML });
+      defs.appendChild(el("span", { id: "gl-" + i, text: name + ": " + tr.children[1].textContent.trim() }));
+      var only = cell.children.length === 1 && cell.children[0].nodeName === "CODE" && cell.children[0].textContent.trim() === name;
+      if (only) {
+        if (isCapsTerm(name)) capsCodes[name] = i; else codes[name.toLowerCase()] = i;
+        return;
+      }
+      // "Old build, new build" names two terms; "Refusal (409)" is also found as "Refusal".
+      [name].concat(name.split(/,\s+/), [name.replace(/\s*\([^)]*\)$/, "")]).forEach(function (w) {
+        w = w.trim();
+        if (!w) return;
+        if (isCapsTerm(w)) { if (!has(capsWords, w)) capsWords[w] = i; }
+        else if (!has(words, w.toLowerCase())) words[w.toLowerCase()] = i;
+      });
+    });
+    if (!GLOSSARY.length) return;
+    root.appendChild(defs);
+    var mark = function (i, text) { return el("span", { "class": "gl", "data-gl": String(i), "aria-describedby": "gl-" + i, text: text }); };
+    var SKIP_TAG = /^(A|PRE|CODE|BUTTON|INPUT|svg)$/, SKIP_CLASS = ["gl", "gl-defs", "secnum", "label", "grade", "grade-at", "grp-grades", "k", "fstat", "ax", "pr-set", "prchip"];
+    var skip = function (n) {
+      for (var p = n.parentNode; p && p !== root; p = p.parentNode) {
+        if (p === table || SKIP_TAG.test(p.nodeName)) return true;
+        for (var k = 0; k < SKIP_CLASS.length; k++) if (p.classList && p.classList.contains(SKIP_CLASS[k])) return true;
+      }
+      return false;
+    };
+    var alts = Object.keys(words).map(function (k) { return { len: k.length, re: anyCaseRe(k) }; })
+      .concat(Object.keys(capsWords).map(function (k) { return { len: k.length, re: escapeRe(k) }; }))
+      .sort(function (a, b) { return b.len - a.len; });
+    // A capitals-only term first, so that NEW goes to that term when "new" is also a term.
+    var termIndex = function (t) { return has(capsWords, t) ? capsWords[t] : words[t.toLowerCase()]; };
+    if (alts.length) {
+      // Whole words, longest first; a plural "s" is part of the word.
+      var re = new RegExp("(?<![\\w-])(" + alts.map(function (a) { return a.re; }).join("|") + ")(?:[eE]?[sS])?(?![\\w-])", "g");
+      var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), nodes = [];
+      while (walker.nextNode()) {
+        re.lastIndex = 0;
+        if (re.test(walker.currentNode.nodeValue) && !skip(walker.currentNode)) nodes.push(walker.currentNode);
+      }
+      nodes.forEach(function (node) {
+        var text = node.nodeValue, last = 0, m, frag = document.createDocumentFragment();
+        re.lastIndex = 0;
+        while ((m = re.exec(text)) !== null) {
+          frag.appendChild(document.createTextNode(text.slice(last, m.index)));
+          frag.appendChild(mark(termIndex(m[1]), m[0]));
+          last = m.index + m[0].length;
+        }
+        frag.appendChild(document.createTextNode(text.slice(last)));
+        node.parentNode.replaceChild(frag, node);
+      });
+    }
+    if (Object.keys(codes).length || Object.keys(capsCodes).length) root.querySelectorAll("code").forEach(function (c) {
+      if (c.closest("pre, a") || table.contains(c)) return;
+      var t = c.textContent.trim();
+      var i = has(capsCodes, t) ? capsCodes[t] : codes[t.toLowerCase()];
+      if (i === undefined) return;
+      c.classList.add("gl"); c.dataset.gl = String(i); c.setAttribute("aria-describedby", "gl-" + i);
+    });
+  }
+  // One tooltip for every glossary term (.gl) and, in the axes mode, for every level of an axis (.ax): placed below
+  // the word, or above it when the word is near the bottom of the window.
+  function hoverTip() {
+    var tip = el("div", { "class": "gl-tip", role: "tooltip", hidden: "" });
+    document.body.appendChild(tip);
+    var on = null;
+    function hide() { tip.hidden = true; on = null; }
+    document.addEventListener("mouseover", function (e) {
+      var t = e.target.closest && e.target.closest(".gl, .ax");
+      if (!t || t === on) return;
+      var ax = t.classList.contains("ax") ? AX_LEVEL[t.dataset.ax] : null, g = ax ? null : GLOSSARY[+t.dataset.gl];
+      if (!ax && !g) return;
+      on = t;
+      tip.innerHTML = "";
+      tip.appendChild(el("b", { text: ax ? ax.axis + ", " + ax.level : g.name }));
+      tip.appendChild(document.createTextNode(": "));
+      tip.appendChild(ax ? el("span", { text: ax.meaning }) : el("span", { html: g.html }));
+      tip.hidden = false;
+      var r = t.getBoundingClientRect(), h = tip.offsetHeight, w = tip.offsetWidth;
+      var top = r.bottom + 6 + h > window.innerHeight ? r.top - 6 - h : r.bottom + 6;
+      tip.style.top = Math.max(4, top) + "px";
+      tip.style.left = Math.max(8, Math.min(r.left, window.innerWidth - w - 8)) + "px";
+    });
+    document.addEventListener("mouseout", function (e) {
+      if (on && !(e.relatedTarget && on.contains(e.relatedTarget))) hide();
+    });
+    window.addEventListener("scroll", hide, { passive: true });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") hide(); });
+  }
+  // "3 fixed, 1 open, 2 not graded" for the findings numbered `nums`, in the order of the grades.
+  function gradeCountText(nums) {
+    var fs = FINDINGS.filter(function (f) { return f.kind === "finding" && nums.indexOf(f.num) >= 0; });
+    return GRADE_DEFS.concat([{ key: "none", name: "Not graded" }]).map(function (d) {
+      var n = fs.filter(function (f) { return f.grade === d.key; }).length;
+      return n ? n + " " + d.name.toLowerCase() : null;
+    }).filter(Boolean).join(", ");
+  }
+  function chip(label) {
+    return LABELS[label] ? el("span", { "class": "label " + LABELS[label].cls, text: LABELS[label].name }) : null;
+  }
+
+  // ---------- the axes of a finding (the axes mode) ----------
+  // AX_LEVEL["Consequence|Severe"] = {axis, level, meaning, id}; the id names a hidden element that holds the meaning
+  // for screen readers.
+  var AX_LEVEL = {};
+  function axesDefs() {
+    var defs = el("div", { "class": "gl-defs" });
+    AX.axes.forEach(function (a, i) {
+      a.levels.forEach(function (l, j) {
+        var d = { axis: a.name, level: l.name, meaning: l.meaning, id: "axd-" + i + "-" + j };
+        AX_LEVEL[a.name + "|" + l.name] = d;
+        defs.appendChild(el("span", { id: d.id, text: a.name + ", " + l.name + ": " + l.meaning }));
+      });
+    });
+    document.body.appendChild(defs);
+  }
+  // A level of an axis; hovering it shows its meaning. A dash for an axis that the finding does not give.
+  function axVal(axis, level, cls) {
+    var d = AX_LEVEL[axis + "|" + level];
+    if (!d) return el("span", { "class": cls || "", text: level || "\u2014" });
+    return el("span", { "class": "ax" + (cls ? " " + cls : ""), "data-ax": axis + "|" + level, "aria-describedby": d.id, text: level });
+  }
+  function axChip(axis, level) {
+    return el("span", { "class": "meta-chip" }, [el("span", { "class": "k", text: axis }), axVal(axis, level)]);
+  }
+  // The chips of a folded finding: one per axis that the finding gives.
+  function axesChips(r) {
+    return el("div", { "class": "f-meta f-chips" }, AX.axes.map(function (a) {
+      return r.levels[a.name] ? axChip(a.name, r.levels[a.name]) : null;
+    }));
+  }
+  // The top of an open finding: a row of axis, level and sentence for each axis that has a sentence, then the other
+  // axes as chips, then how the priority was reached: the computation in one sentence, and for a priority that a
+  // person set, who set it and why.
+  function axesFacts(r) {
+    var rows = [], how = null;
+    if (r.set) {
+      how = el("p", { "class": "f-how" }, [el("b", { text: "Priority " + r.priority + ", set by a person. " }),
+        el("span", { html: mdInline(r.set) }), " The computation gives " + r.computed + ": " + r.how]);
+    } else if (r.priority) {
+      how = el("p", { "class": "f-how" }, [el("b", { text: "Suggested priority " + r.priority + ". " }), r.how]);
+    }
+    AX.axes.forEach(function (a) {
+      if (!a.sentence || !r.levels[a.name]) return;
+      rows.push(el("span", { "class": "k", text: a.name }), axVal(a.name, r.levels[a.name], "v"),
+        el("span", { "class": "s", html: mdInline(r.facts[a.name] || "") }));
+    });
+    var chips = AX.axes.filter(function (a) { return !a.sentence && r.levels[a.name]; })
+      .map(function (a) { return axChip(a.name, r.levels[a.name]); });
+    return el("div", { "class": "f-axes" }, [rows.length ? el("div", { "class": "f-facts" }, rows) : null,
+                                             chips.length ? el("div", { "class": "f-meta" }, chips) : null, how]);
+  }
+  // The bullets that the chips and the fact rows replace: one per axis, and Priority.
+  var AXIS_BULLETS = { "Priority:": 1 };
+  if (AX) AX.axes.forEach(function (a) { AXIS_BULLETS[a.name + ":"] = 1; });
+  function dropAxisBullets(body) {
+    Array.prototype.slice.call(body.querySelectorAll(":scope > ul > li")).forEach(function (li) {
+      var s = li.querySelector(":scope > strong:first-child, :scope > p:first-child > strong:first-child");
+      if (!s || !AXIS_BULLETS[s.textContent.trim()]) return;
+      var list = li.parentNode;
+      li.remove();
+      if (!list.children.length) list.remove();
+    });
+  }
+  // How a finding's priority came about, for the hover text of its chip.
+  function priorityTitle(num) {
+    var r = RATED[num];
+    if (!r) return "";
+    if (r.set) return "Set by a person: " + r.set + " The computation gives " + r.computed + ": " + r.how;
+    if (r.priority) return "Suggested priority. " + r.how;
+    return AX.brackets[r.label].meaning + " It has no priority.";
+  }
+  // The chip of a finding's label. In the axes mode it is the suggested priority, or Open Question or Merge Order;
+  // a priority that a person set carries the mark "set by a person".
+  function labelNodes(num, label) {
+    var c = chip(label), r = RATED[num];
+    if (!c || !r) return [c];
+    c.title = priorityTitle(num);
+    return r.set ? [c, el("span", { "class": "pr-set", title: c.title, text: "set by a person" })] : [c];
+  }
+
+  // ---------- read and done marks ----------
+  var STAT_NAMES = { read: "Read", done: "Done" };
+  function statBox(num, k) {
+    var cb = el("input", { type: "checkbox", "data-stat": k, "data-num": num, "aria-label": STAT_NAMES[k] + ": " + num });
+    cb.checked = !!stat(num)[k];
+    if (k === "done" && FIXED_NUMS[num]) { cb.disabled = true; cb.title = "Fixed at the latest head, so done"; }
+    return cb;
+  }
+  function setStat(num, k, on) {
+    var s = status[num] || {};
+    if (on) s[k] = true; else delete s[k];
+    if (Object.keys(s).length) status[num] = s; else delete status[num];
+    store.set(STATUS_KEY, JSON.stringify(status));
+    paintStatus();
+    applyFilter();
+    applyGlance();
+  }
+  function paintMarks(root) {
+    root.querySelectorAll("input[data-stat]").forEach(function (cb) {
+      cb.checked = !!stat(cb.dataset.num)[cb.dataset.stat];
+      if (cb.dataset.stat === "done" && FIXED_NUMS[cb.dataset.num]) { cb.disabled = true; cb.title = "Fixed at the latest head, so done"; }
+    });
+    root.querySelectorAll("section.finding[data-num], li[data-num]").forEach(function (n) {
+      n.classList.toggle("is-read", !!stat(n.dataset.num).read);
+      n.classList.toggle("is-done", !!stat(n.dataset.num).done);
+    });
+  }
+  function paintStatus() {
+    paintMarks(document);
+    if (sideCache.report) paintMarks(sideCache.report);
+    TALLY.forEach(function (t) {
+      var done = FINDINGS.filter(function (f) { return f.label === t.label && stat(f.num).done; }).length;
+      t.span.textContent = t.text + (done ? " · " + done + " done" : "");
+    });
+  }
+  function sevSpan(sev) { return el("span", { "class": "sev" + (/^(High|Critical)$/i.test(sev) ? " high" : ""), text: sev || "—" }); }
+
+  // ---------- the selection of findings in the table ----------
+  // The findings whose box is checked in the first column of the table. "Copy selected" copies them in the order of
+  // the report, whatever the order of the table. A finding whose row a filter hides stays selected and is copied; the
+  // page does not store the selection.
+  var selected = [];
+  function selectedLabel(n) {
+    return "Copy selected (" + n + ")";
+  }
+  // The state of the box at the top of the column, for the rows `shown` and the selected findings `sel`: checked when
+  // every row shown is selected, and mixed when some of them are.
+  function headBox(shown, sel) {
+    var n = shown.filter(function (num) { return sel.indexOf(num) >= 0; }).length;
+    return { checked: n > 0 && n === shown.length, mixed: n > 0 && n < shown.length };
+  }
+  // The selection after a click on the box at the top of the column: the rows shown are cleared when every one of them
+  // is selected, and are all selected otherwise. A finding whose row is hidden keeps its state.
+  function headClicked(shown, sel) {
+    var rest = sel.filter(function (num) { return shown.indexOf(num) < 0; });
+    return headBox(shown, sel).checked ? rest : rest.concat(shown);
+  }
+  function selectCell(num) {
+    return el("td", { "class": "chk sel" }, [el("input", { type: "checkbox", "data-sel": num, "aria-label": "Select finding " + num })]);
+  }
+  function selectHead() {
+    return el("th", { "class": "chk sel", scope: "col" }, [
+      el("input", { type: "checkbox", id: "sel-all", "aria-label": "Select every finding that the table shows",
+                    title: "Select every finding that the table shows; when all of them are selected, clear them" })]);
+  }
+  function selectButton() {
+    var b = el("button", { type: "button", "class": "fcopy", id: "copy-selected", disabled: "",
+                           title: "Copy the selected findings as Markdown, in the order of the report, for a reader who does not have the review",
+                           text: selectedLabel(0) });
+    b.addEventListener("click", copySelected);
+    return b;
+  }
+  function shownRows() {
+    return Array.prototype.filter.call(document.querySelectorAll("#glance tbody tr[data-num]"), function (tr) { return !tr.hidden; })
+      .map(function (tr) { return tr.dataset.num; });
+  }
+  // The boxes and the button, from `selected` and the rows that the table shows.
+  function paintSelection() {
+    var b = document.getElementById("copy-selected"), all = document.getElementById("sel-all");
+    if (!b || !all) return;
+    document.querySelectorAll("#glance input[data-sel]").forEach(function (cb) { cb.checked = selected.indexOf(cb.dataset.sel) >= 0; });
+    var head = headBox(shownRows(), selected);
+    all.checked = head.checked;
+    all.indeterminate = head.mixed;
+    b.textContent = selectedLabel(selected.length);
+    b.disabled = !selected.length;
+  }
+  function watchSelection(g) {
+    g.addEventListener("change", function (e) {
+      var cb = e.target, num = cb.dataset && cb.dataset.sel;
+      if (cb.id === "sel-all") selected = headClicked(shownRows(), selected);
+      else if (num) selected = selected.filter(function (n) { return n !== num; }).concat(cb.checked ? [num] : []);
+      else return;
+      paintSelection();
+    });
+  }
+
+  // ---------- the at-a-glance table ----------
+  // Its own label toggles, several at once, apart from the report's label filter; and "Hide read" and "Hide done".
+  var GLANCE_LABELS = LABEL_KEYS;
+  // Sorting by a column header. Section numbers compare part by part (2.10 after 2.9); labels by their configured
+  // order; severities from High to Info, unknown values after them; Read and Done by the viewer's marks. Ties keep
+  // section order. A mark changed later does not move its row: rows move only on a header click.
+  var SEV_RANK = { critical: 0, high: 1, medium: 2, low: 3, info: 4 };
+  function sectionKey(num) { return num.split(".").map(function (n) { return parseInt(n, 10) || 0; }); }
+  function cmpParts(a, b) {
+    for (var i = 0; i < Math.max(a.length, b.length); i++) {
+      var d = (a[i] || 0) - (b[i] || 0);
+      if (d) return d;
+    }
+    return 0;
+  }
+  function cmpText(a, b) { return a.localeCompare(b, undefined, { sensitivity: "base", numeric: true }); }
+  var SORT_KEYS = {
+    section: function (a, b) { return cmpParts(sectionKey(a.dataset.num), sectionKey(b.dataset.num)); },
+    label: function (a, b) { return LABEL_KEYS.indexOf(a.dataset.label) - LABEL_KEYS.indexOf(b.dataset.label); },
+    finding: function (a, b) { return cmpText(a.dataset.title, b.dataset.title); },
+    severity: function (a, b) {
+      var ra = SEV_RANK[a.dataset.sev.toLowerCase()], rb = SEV_RANK[b.dataset.sev.toLowerCase()];
+      if (ra === undefined && rb === undefined) return cmpText(a.dataset.sev, b.dataset.sev);
+      return (ra === undefined ? 99 : ra) - (rb === undefined ? 99 : rb);
+    },
+    status: function (a, b) { return cmpText(a.dataset.status, b.dataset.status); },
+    read: function (a, b) { return (stat(b.dataset.num).read ? 1 : 0) - (stat(a.dataset.num).read ? 1 : 0); },
+    done: function (a, b) { return (stat(b.dataset.num).done ? 1 : 0) - (stat(a.dataset.num).done ? 1 : 0); }
+  };
+  // Grades sort in their listed order (Open first), findings without a grade after them.
+  function gradeRank(tr) {
+    var i = GRADE_DEFS.map(function (d) { return d.key; }).indexOf(tr.dataset.grade);
+    return i < 0 ? 99 : i;
+  }
+  // The axes mode sorts by priority (the order of the labels) and by each axis (the order of its levels, a finding
+  // without the axis last).
+  if (AX) {
+    SORT_KEYS = { section: SORT_KEYS.section, finding: SORT_KEYS.finding, read: SORT_KEYS.read, done: SORT_KEYS.done,
+                  priority: SORT_KEYS.label };
+    AX.axes.forEach(function (a) {
+      var names = a.levels.map(function (l) { return l.name; });
+      var rank = function (tr) { var i = names.indexOf(tr.dataset["ax" + a.name]); return i < 0 ? 99 : i; };
+      SORT_KEYS[a.name] = function (x, y) { return rank(x) - rank(y); };
+    });
+  }
+  if (HAS_GRADES) SORT_KEYS.grade = function (a, b) { return gradeRank(a) - gradeRank(b); };
+  var DEFAULT_SORT = AX ? { col: "priority", dir: "asc" } : { col: "section", dir: "asc" };
+  function sortGlance() {
+    var g = document.getElementById("glance"), tbody = g.querySelector("tbody");
+    if (!tbody) return;
+    var by = SORT_KEYS[glance.sort.col], sign = glance.sort.dir === "desc" ? -1 : 1;
+    var rows = Array.prototype.slice.call(tbody.querySelectorAll("tr[data-num]"));
+    rows.sort(function (a, b) { return sign * by(a, b) || SORT_KEYS.section(a, b); });
+    rows.forEach(function (tr, i) { tr.dataset.ord = String(i); tbody.insertBefore(tr, tbody.querySelector("tr.empty")); });
+    if (AX) groupGlanceRows();
+    g.querySelectorAll("th[data-sort]").forEach(function (th) {
+      var on = th.dataset.sort === glance.sort.col;
+      th.setAttribute("aria-sort", on ? (glance.sort.dir === "desc" ? "descending" : "ascending") : "none");
+      th.querySelector(".arrow").textContent = on && glance.sort.dir === "desc" ? "\u25BC" : "\u25B2";
+    });
+  }
+  // The grades a table toggle can show: those of the table's findings, in the grades' order, "none" last. Set by
+  // buildGlance, once FINDINGS holds the report's findings.
+  var GLANCE_GRADES = [];
+  function gradeName(k) {
+    var d = GRADE_DEFS.filter(function (x) { return x.key === k; })[0];
+    return d ? d.name : "Not graded";
+  }
+  var glance = (function () {
+    try {
+      var v = JSON.parse(store.get("glance") || "null");
+      if (v && v.labels) return { labels: v.labels.filter(function (l) { return GLANCE_LABELS.indexOf(l) >= 0; }),
+                                  grades: Array.isArray(v.grades) ? v.grades : null,
+                                  hideRead: !!v.hideRead, hideDone: !!v.hideDone,
+                                  sort: v.sort && SORT_KEYS[v.sort.col] ? v.sort : DEFAULT_SORT };
+    } catch (e) { /* the default */ }
+    return { labels: DOCS.glanceLabels.slice(), grades: null, hideRead: false, hideDone: false, sort: DEFAULT_SORT };
+  })();
+  function countLabel(l) { return FINDINGS.filter(function (f) { return f.label === l; }).length; }
+  function setGlance(change) {
+    Object.keys(change).forEach(function (k) { glance[k] = change[k]; });
+    store.set("glance", JSON.stringify(glance));
+    applyGlance();
+  }
+  function applyGlance() {
+    if (AX) { applyGlanceAxes(); return; }
+    var g = document.getElementById("glance");
+    if (!g.firstChild) return;
+    g.querySelectorAll("button[data-glabel]").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(glance.labels.indexOf(b.dataset.glabel) >= 0));
+    });
+    g.querySelectorAll("button[data-ggrade]").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(glance.grades.indexOf(b.dataset.ggrade) >= 0));
+    });
+    g.querySelector('button[data-ghide="read"]').setAttribute("aria-pressed", String(glance.hideRead));
+    g.querySelector('button[data-ghide="done"]').setAttribute("aria-pressed", String(glance.hideDone));
+    // A group with no button switched on filters nothing: the table then shows every label, or every grade.
+    var labels = glance.labels.length ? glance.labels : GLANCE_LABELS;
+    var grades = glance.grades.length ? glance.grades : GLANCE_GRADES;
+    var n = 0;
+    g.querySelectorAll("tbody tr[data-num]").forEach(function (tr) {
+      var s = stat(tr.dataset.num);
+      tr.hidden = labels.indexOf(tr.dataset.label) < 0 || (glance.hideRead && !!s.read) || (glance.hideDone && !!s.done)
+        || (GLANCE_GRADES.length > 0 && grades.indexOf(tr.dataset.grade) < 0);
+      if (!tr.hidden) n++;
+    });
+    g.querySelector("tr.empty").hidden = n > 0;
+    var total = g.querySelectorAll("tbody tr[data-num]").length;
+    document.getElementById("glance-count").textContent = n === total ? "Showing all " + total + " findings."
+      : "Showing " + n + " of " + total + " findings.";
+    var names = GLANCE_LABELS.filter(function (l) { return labels.indexOf(l) >= 0; })
+      .map(function (l, i) { var s = LABELS[l].name; return i ? s.toLowerCase() : s; });
+    var list = names.length > 1 ? names.slice(0, -1).join(", ") + " and " + names[names.length - 1] : names[0];
+    document.getElementById("glance-h").textContent = list ? list + " findings at a glance" : "Findings at a glance";
+    var off = GLANCE_LABELS.filter(function (l) { return labels.indexOf(l) < 0 && countLabel(l); })
+      .map(function (l) { return countLabel(l) + " " + LABELS[l].name.toLowerCase(); });
+    var offGrades = GLANCE_GRADES.filter(function (k) { return grades.indexOf(k) < 0; }).map(function (k) {
+      var n = FINDINGS.filter(function (f) { return labels.indexOf(f.label) >= 0 && f.grade === k; }).length;
+      return n ? n + " " + gradeName(k).toLowerCase() : "";
+    }).filter(Boolean);
+    var foot = document.getElementById("glance-foot");
+    foot.hidden = !off.length && !offGrades.length;
+    foot.textContent = [off.length ? "Not in this table: " + off.join(", ") + ". Switch on a label above the table to show its findings." : "",
+                        offGrades.length ? "Hidden by grade: " + offGrades.join(", ") + ". Switch on a grade above the table to show them." : ""]
+      .filter(Boolean).join(" ");
+    paintSelection();
+  }
+  function buildGlance() {
+    if (AX) { buildGlanceAxes(); buildTally(); return; }
+    var rows = FINDINGS.filter(function (f) { return GLANCE_LABELS.indexOf(f.label) >= 0; });
+    if (HAS_GRADES) GLANCE_GRADES = GRADE_DEFS.map(function (d) { return d.key; }).concat(["none"]).filter(function (k) {
+      return rows.some(function (f) { return f.grade === k; });
+    });
+    // No saved choice means every grade is shown.
+    glance.grades = glance.grades ? glance.grades.filter(function (k) { return GLANCE_GRADES.indexOf(k) >= 0; })
+                                  : GLANCE_GRADES.slice();
+    var g = document.getElementById("glance");
+    g.appendChild(el("h2", { id: "glance-h" }));
+    g.appendChild(el("div", { "class": "glance-ctrls" }, [
+      el("span", { "class": "lbl", text: "Show" }),
+      el("div", { "class": "seg", role: "group", "aria-label": "Labels in the table" }, GLANCE_LABELS.map(function (l) {
+        return el("button", { type: "button", "data-glabel": l, "aria-pressed": "false", text: LABELS[l].name });
+      })),
+      GLANCE_GRADES.length ? el("div", { "class": "seg", role: "group", "aria-label": "Grades in the table" }, GLANCE_GRADES.map(function (k) {
+        return el("button", { type: "button", "data-ggrade": k, "aria-pressed": "false", text: gradeName(k) });
+      })) : null,
+      el("div", { "class": "seg", role: "group", "aria-label": "Read and done findings in the table" }, [
+        el("button", { type: "button", "data-ghide": "read", "aria-pressed": "false", text: "Hide read" }),
+        el("button", { type: "button", "data-ghide": "done", "aria-pressed": "false", text: "Hide done" })]),
+      selectButton()]));
+    g.appendChild(el("p", { id: "glance-count", "aria-live": "polite", style: "margin:0 0 8px;color:var(--muted);font-size:13.5px" }));
+    var tbody = el("tbody");
+    rows.forEach(function (f) {
+      var titleText = el("span", { html: f.titleHtml }).textContent;
+      tbody.appendChild(el("tr", { "data-num": f.num, "data-label": f.label, "data-title": titleText,
+                                   "data-sev": f.severity || "", "data-status": f.status || "", "data-grade": f.grade }, [
+        selectCell(f.num),
+        el("td", { "class": "num" }, [el("a", { href: "#s" + f.num, text: f.num })]),
+        el("td", null, [chip(f.label)]),
+        el("td", null, [el("a", { href: "#s" + f.num, html: f.titleHtml })]),
+        el("td", null, [sevSpan(f.severity)]),
+        el("td", { text: f.status || "—" }),
+        HAS_GRADES ? el("td", null, [gradeBadge(f.num, true) || "—"]) : null,
+        el("td", { "class": "chk" }, [statBox(f.num, "read")]),
+        el("td", { "class": "chk" }, [statBox(f.num, "done")])
+      ]));
+    });
+    tbody.appendChild(el("tr", { "class": "empty", hidden: "" }, [
+      el("td", { colspan: HAS_GRADES ? "9" : "8", text: "No findings match these toggles." })]));
+    g.appendChild(el("div", { "class": "table-wrap" }, [el("table", null, [
+      el("thead", null, [el("tr", null, [selectHead()].concat([["section", "Section"], ["label", "Label"], ["finding", "Finding"],
+                                          ["severity", DOCS.firstKey], ["status", "Status"]]
+                                         .concat(HAS_GRADES ? [["grade", "At " + GRADE_SHA, "grade"]] : [])
+                                         .concat([["read", "Read"], ["done", "Done"]]).map(function (c) {
+        return el("th", { "class": c[0] === "read" || c[0] === "done" ? "chk" : "", "data-sort": c[0], "aria-sort": "none" }, [
+          el("button", { type: "button", "class": "sort", title: "Sort by " + (c[2] || c[1].toLowerCase()) }, [
+            el("span", { text: c[1] }), el("span", { "class": "arrow", "aria-hidden": "true", text: "\u25B2" })])]);
+      })))]),
+      tbody])]));
+    g.appendChild(el("p", { id: "glance-foot", style: "margin:10px 0 0;color:var(--muted);font-size:13.5px" }));
+    watchSelection(g);
+    g.addEventListener("click", function (e) {
+      var th = e.target.closest("th[data-sort]");
+      if (th) {
+        var col = th.dataset.sort, same = glance.sort.col === col;
+        setGlance({ sort: { col: col, dir: same && glance.sort.dir === "asc" ? "desc" : "asc" } });
+        sortGlance();
+        return;
+      }
+      var b = e.target.closest("button[data-glabel], button[data-ggrade], button[data-ghide]");
+      if (!b) return;
+      if (b.dataset.ggrade) {
+        var k = b.dataset.ggrade, shown = glance.grades.indexOf(k) >= 0;
+        setGlance({ grades: shown ? glance.grades.filter(function (x) { return x !== k; }) : glance.grades.concat([k]) });
+        return;
+      }
+      if (b.dataset.ghide === "read") { setGlance({ hideRead: !glance.hideRead }); return; }
+      if (b.dataset.ghide === "done") { setGlance({ hideDone: !glance.hideDone }); return; }
+      var l = b.dataset.glabel, on = glance.labels.indexOf(l) >= 0;
+      setGlance({ labels: on ? glance.labels.filter(function (x) { return x !== l; }) : glance.labels.concat([l]) });
+    });
+    applyGlance();
+    sortGlance();
+    buildTally();
+  }
+
+  // ---------- the table and the grid of the axes mode ----------
+  // One row per finding that has axes, with a column for the priority and for each axis; every header sorts. The
+  // filters above it take several values of the priority and of each axis at once, and they filter the table and the
+  // findings of the report together (applyFilter). The grid, folded above the filters, shows the same findings by
+  // Consequence and Reached; a click on a cell sets those two filters.
+  // One filter of the block above the table: its label, and its controls in a cell of their own. The two are cells of
+  // the block's grid (.ax-filters); `wide` gives the controls a whole row.
+  function filterGroup(label, controls, wide) {
+    var name = Array.isArray(label) ? el("span", { "class": "lbl two" }, label) : el("span", { "class": "lbl", text: label });
+    return el("div", { "class": "fgrp" + (wide ? " wide" : "") }, [name, el("div", { "class": "fctl" }, controls)]);
+  }
+  function segGroup(label, aria, buttons, wide) {
+    return filterGroup(label, [el("div", { "class": "seg", role: "group", "aria-label": aria }, buttons)], wide);
+  }
+  function titleText(f) { return el("span", { html: f.titleHtml }).textContent; }
+  // One finding in the grid: its number, in a shape that shows its Fix level.
+  function gridMark(f) {
+    var fix = f.axes.levels.Fix;
+    return el("a", { "class": "xmark fx-" + (fix ? fix.toLowerCase() : "none"), href: "#s" + f.num, "data-num": f.num,
+                     title: f.num + " " + titleText(f) + " (" + LABELS[f.label].name + (fix ? "; Fix " + fix : "") + ")", text: f.num });
+  }
+  function buildGrid(rows) {
+    var grid = AX.grid, kids = [el("span", { "class": "xh" })];
+    var inCell = function (f) { return f.axes.priority && grid.cols.indexOf(f.axes.levels[grid.colAxis]) >= 0; };
+    grid.cols.forEach(function (c) { kids.push(el("span", { "class": "xh" }, [axVal(grid.colAxis, c)])); });
+    // The rows stand under the heading of their scale (Code, Prose), when the row axis has scales.
+    var rowGroups = grid.rowGroups.length ? grid.rowGroups : [{ name: "", rows: grid.rows }];
+    rowGroups.forEach(function (grp) {
+     if (grp.name) kids.push(el("span", { "class": "xgh", text: grp.name }));
+     grp.rows.forEach(function (r) {
+      kids.push(el("span", { "class": "xh xrow" }, [axVal(grid.rowAxis, r)]));
+      grid.cols.forEach(function (c) {
+        var base = grid.cells[r + "|" + c], tint = LABELS[LABEL_OF_NAME[base]];
+        var marks = rows.filter(function (f) { return inCell(f) && f.axes.levels[grid.rowAxis] === r && f.axes.levels[grid.colAxis] === c; });
+        var what = grid.rowAxis + " " + r + ", " + grid.colAxis + " " + c + ": " + marks.length + (marks.length === 1 ? " finding" : " findings") +
+          ". The base rank of this cell is " + base + ".";
+        kids.push(el("div", { "class": "xcell c-" + tint.cls, role: "button", tabindex: "0", "aria-pressed": "false",
+                              "data-row": r, "data-col": c, title: what + " Select the cell to show only its findings.", "aria-label": what },
+                     marks.map(gridMark)));
+      });
+     });
+    });
+    var box = el("div", { "class": "xgrid", style: "--xcols:" + grid.cols.length }, kids);
+    // The findings that have no cell, in a row under the grid.
+    var rest = [["Open Question", function (f) { return f.label === "oq"; }],
+                [grid.colAxis + " " + Object.keys(AX.outside).join(" or "), function (f) { return f.axes.priority && !inCell(f); }],
+                ["Merge Order", function (f) { return f.label === "mo"; }]]
+      .map(function (g) {
+        var fs = rows.filter(g[1]);
+        return fs.length ? el("span", { "class": "xgroup" }, [el("span", { text: g[0] + ":" })].concat(fs.map(gridMark))) : null;
+      }).filter(Boolean);
+    var legend = el("div", { "class": "xleg" }, [
+      el("span", { text: "Each mark is a finding, by its number." }),
+      el("span", null, [el("span", { "class": "xmark fx-line", text: "n" }), "a fix of a few lines"]),
+      el("span", null, [el("span", { "class": "xmark fx-local", text: "n" }), "a local fix"]),
+      el("span", null, [el("span", { "class": "xmark fx-design", text: "n" }), "a change of design"]),
+      rows.some(function (f) { return !f.axes.levels.Fix; })
+        ? el("span", null, [el("span", { "class": "xmark fx-none", text: "n" }), "no Fix given"]) : null,
+      el("span", { text: "The tint of a cell is its base rank: the priority before the adjustments. " +
+                         "Select a cell to show only its findings, in the table and in the report." })]);
+    var toggle = function (cell) {
+      var on = cell.getAttribute("aria-pressed") === "true";
+      setAxisFilter(grid.rowAxis, on ? [] : [cell.dataset.row]);
+      setAxisFilter(grid.colAxis, on ? [] : [cell.dataset.col]);
+      applyFilter();
+    };
+    box.addEventListener("click", function (e) {
+      var cell = e.target.closest(".xcell");
+      if (cell && !e.target.closest("a")) toggle(cell);
+    });
+    box.addEventListener("keydown", function (e) {
+      if ((e.key === "Enter" || e.key === " ") && e.target.classList.contains("xcell")) { e.preventDefault(); toggle(e.target); }
+    });
+    return el("details", { "class": "fold-sub xfold", id: "grid-fold" }, [
+      el("summary", null, [el("span", { "class": "fold-more" }, [el("span", { "class": "sub-sign", "aria-hidden": "true" }),
+        "The grid: " + grid.rowAxis.toLowerCase() + " against how the problem is reached"])]),
+      el("div", { "class": "xgrid-wrap" }, [box]),
+      rest.length ? el("div", { "class": "xrest" }, [el("span", { text: "Without a cell" })].concat(rest)) : null,
+      legend]);
+  }
+  function buildGlanceAxes() {
+    var rows = FINDINGS.filter(function (f) { return f.axes; });
+    var g = document.getElementById("glance");
+    g.appendChild(el("h2", { id: "glance-h", text: "Findings at a glance" }));
+    g.appendChild(buildGrid(rows));
+    // A row shows every value of its scale, in the scale's order, and disables the toggle of a value that no finding
+    // has (toggleAttrs), so that the reader sees the whole scale.
+    var button = function (attrs) { return el("button", attrs); };
+    // The label says that the priority is a suggestion; it stands on two lines, so that the label column stays narrow.
+    var groups = [segGroup(["Suggested", el("br"), "priority"], "Filter by suggested priority", LABEL_KEYS.map(function (k) {
+      return button(toggleAttrs({ filter: k }, LABELS[k].name, rows.some(function (f) { return f.label === k; }), "",
+                                LABELS[k].priority ? "No finding has this priority." : "No finding has this label."));
+    }))];
+    // One group per axis, with a toggle for each level of the axis. "Not given" is not a level: it stands in the row
+    // only when some finding leaves the axis out. An axis with scales (Consequence) shows its levels by scale, after
+    // a group for the kind of the finding, which is the scale of its level.
+    var levelButtons = function (name, levels) { return levelToggles(name, levels, rows).map(button); };
+    var notGiven = function (name, missing) {
+      return rows.some(missing) ? el("button", { type: "button", "data-afilter": name, "data-level": "none", "aria-pressed": "false",
+                                                 title: "Findings that give no " + name, text: "Not given" }) : null;
+    };
+    AX.axes.forEach(function (a) {
+      var missing = function (f) { return !f.axes.levels[a.name]; };
+      if (!a.groups.length) {
+        groups.push(segGroup(a.name, "Filter by " + a.name, levelButtons(a.name, a.levels).concat([notGiven(a.name, missing)]).filter(Boolean)));
+        return;
+      }
+      if (a.name === AX.kind.axis) {
+        groups.push(segGroup(AX.kind.name, "Filter by kind", AX.kind.values.map(function (k) {
+          var held = "indings whose " + a.name + " is a level for " + k.toLowerCase();
+          return button(toggleAttrs({ afilter: AX.kind.name, level: k }, k, rows.some(function (f) { return f.axes.kind === k; }),
+                                    "F" + held, "No finding is of this kind, which holds the f" + held + "."));
+        })));
+      }
+      // One filter per scale, side by side: the first carries the axis's label, and each group of buttons opens with
+      // the name of its scale.
+      var scales = a.groups.map(function (g, i) {
+        return filterGroup(i ? "" : a.name, [el("div", { "class": "seg", role: "group", "aria-label": "Filter by " + a.name + ", " + g },
+          [el("span", { "class": "seg-head", "aria-hidden": "true", text: g })]
+            .concat(levelButtons(a.name, a.levels.filter(function (l) { return l.group === g; }))))]);
+      });
+      var none = notGiven(a.name, missing);
+      if (none) scales[scales.length - 1].lastChild.appendChild(el("div", { "class": "seg" }, [none]));
+      scales.forEach(function (f) { groups.push(f); });
+    });
+    // In a follow-up round: every grade. "Not graded" is not a grade: it stands in the row only when some finding has
+    // no grade.
+    if (HAS_GRADES) {
+      var graded = function (k) { return rows.some(function (f) { return f.grade === k; }); };
+      var grades = GRADE_DEFS.map(function (d) {
+        return button(toggleAttrs({ gfilter: d.key }, d.name, graded(d.key), "", "No finding has this grade."));
+      });
+      if (graded("none")) grades.push(button(toggleAttrs({ gfilter: "none" }, gradeName("none"), true, "", "")));
+      groups.push(segGroup("Grade", "Filter by grade", grades, true));
+    }
+    // In a review of several PRs: every PR of the review, in the stack's order, and the toggle that matches a
+    // finding's primary PR only.
+    if (HAS_PRS) {
+      groups.push(segGroup("PR", "Filter by PR", DOCS.prOrder.map(function (pr) {
+        return button(toggleAttrs({ pfilter: pr }, pr, rows.some(function (f) { return prsOf(f.num, false).indexOf(pr) >= 0; }), "",
+                                  "No finding names this PR."));
+      }).concat([el("button", { type: "button", "data-pprimary": "1", "aria-pressed": "false",
+                                title: "Match a finding's primary PR only, not the PRs that hold a necessary part", text: "Primary only" })]), true));
+    }
+    groups.push(segGroup("Your marks", "Filter by your marks", [
+      el("button", { type: "button", "data-sfilter": "all", "aria-pressed": "true", text: "Any" }),
+      el("button", { type: "button", "data-sfilter": "unread", "aria-pressed": "false", text: "Unread" }),
+      el("button", { type: "button", "data-sfilter": "open", "aria-pressed": "false", text: "Not done" })]));
+    // Two filters stand side by side in a row; a wide one has a row to itself. The order in the page stays the order
+    // of the list, row by row.
+    var side = 0;
+    groups.forEach(function (grp) {
+      if (grp.classList.contains("wide")) { side = 0; return; }
+      grp.classList.add(side ? "right" : "left");
+      side = 1 - side;
+    });
+    var block = el("div", { "class": "ax-filters" }, groups), TOGGLE = "button[data-afilter], button[data-filter], button[data-gfilter], button[data-pfilter]";
+    g.appendChild(el("div", { "class": "ax-filters-box" }, [block]));
+    // Every toggle of the block starts on; a click turns it off, and hides the findings that have its value.
+    block.addEventListener("click", function (e) {
+      var b = e.target.closest(TOGGLE);
+      if (!b || b.disabled) return;
+      var row = toggleRow(b);
+      row.set(flipped(row.get(), row.value, row.all));
+      applyFilter();
+    });
+    // A click on a row's label turns the whole row off when all of it is on, and on otherwise. A row whose toggles
+    // are all disabled has nothing to turn.
+    groups.forEach(function (grp) {
+      var b = grp.querySelector(TOGGLE), lab = grp.querySelector(":scope > .lbl");
+      if (!b || !lab.textContent.trim() || !toggleRow(b).all.length) return;
+      var flip = function () { var row = toggleRow(b); row.set(flippedRow(row.get())); applyFilter(); };
+      lab.classList.add("row-all");
+      lab.setAttribute("role", "button");
+      lab.setAttribute("tabindex", "0");
+      lab.title = "Turn every toggle of this row off. When some of them are off, turn them all on.";
+      lab.addEventListener("click", flip);
+      lab.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); flip(); } });
+    });
+    var clear = el("button", { type: "button", "class": "fcopy", id: "glance-clear", text: "Clear the filters", hidden: "" });
+    clear.addEventListener("click", resetFilters);
+    // The search field: what the viewer types narrows the table, and only the table (applyGlanceAxes).
+    var q = el("input", { type: "search", id: "glance-q", "class": "glance-q", placeholder: "Words of a finding", autocomplete: "off", spellcheck: "false" });
+    q.value = gquery;
+    var qclear = el("button", { type: "button", "class": "fcopy", id: "glance-q-clear", text: "Clear the search", hidden: "" });
+    var setQuery = function (v) { gquery = v; store.set("q", v); applyGlanceAxes(); };
+    q.addEventListener("input", function () { setQuery(q.value); });
+    q.addEventListener("keydown", function (e) {
+      if (e.key !== "Escape" || !q.value) return;
+      e.preventDefault();
+      q.value = "";
+      setQuery("");
+    });
+    qclear.addEventListener("click", function () { q.value = ""; setQuery(""); q.focus(); });
+    g.appendChild(el("div", { "class": "glance-search" }, [el("label", { "for": "glance-q", "class": "lbl", text: "Search the findings" }), q, qclear]));
+    g.appendChild(el("p", { "class": "glance-count" }, [el("span", { id: "glance-count", "aria-live": "polite" }), clear, selectButton()]));
+    // The text that the search looks in, per finding, in lower case: the number, the title, the priority, the grade,
+    // the level and the sentence of each axis, and the paths of the Where bullet.
+    rows.forEach(function (f) {
+      var parts = [f.num, titleText(f), LABELS[f.label].name, f.axes.set ? "set by a person" : "", HAS_GRADES ? gradeName(f.grade) : "", f.where || ""];
+      AX.axes.forEach(function (a) { parts.push(f.axes.levels[a.name] || "", f.axes.facts[a.name] || ""); });
+      SEARCH_TEXT[f.num] = parts.join(" \n ").toLowerCase();
+    });
+    var tbody = el("tbody");
+    rows.forEach(function (f) {
+      var tr = el("tr", { "data-num": f.num, "data-label": f.label, "data-title": titleText(f), "data-grade": f.grade }, [
+        selectCell(f.num),
+        el("td", null, labelNodes(f.num, f.label)),
+        el("td", { "class": "num" }, [el("a", { href: "#s" + f.num, text: f.num })]),
+        el("td", { "class": "title" }, [el("a", { href: "#s" + f.num, html: f.titleHtml })])]
+        .concat(AX.axes.map(function (a) { return el("td", { "class": "ax-cell" }, [axVal(a.name, f.axes.levels[a.name])]); }))
+        .concat([HAS_GRADES ? el("td", null, [gradeBadge(f.num, true) || "\u2014"]) : null,
+                 el("td", { "class": "chk" }, [statBox(f.num, "read")]),
+                 el("td", { "class": "chk" }, [statBox(f.num, "done")])]));
+      AX.axes.forEach(function (a) { tr.dataset["ax" + a.name] = f.axes.levels[a.name] || ""; });
+      tbody.appendChild(tr);
+    });
+    var cols = [["priority", "Suggested priority"], ["section", "No.", "section number"], ["finding", "Finding"]]
+      .concat(AX.axes.map(function (a) { return [a.name, a.name]; }))
+      .concat(HAS_GRADES ? [["grade", "At " + GRADE_SHA, "grade"]] : [])
+      .concat([["read", "Read"], ["done", "Done"]]);
+    // The row that parts the two groups of a search: the findings that pass the filters, and those that do not.
+    tbody.appendChild(el("tr", { "class": "divider", hidden: "" }, [el("td", { "class": "title", colspan: String(cols.length + 1) })]));
+    tbody.appendChild(el("tr", { "class": "empty", hidden: "" }, [
+      el("td", { colspan: String(cols.length + 1), text: "No finding passes these filters." })]));
+    g.appendChild(el("div", { "class": "table-wrap" }, [el("table", { "class": "ax-table" }, [
+      el("thead", null, [el("tr", null, [selectHead()].concat(cols.map(function (c) {
+        var cls = c[0] === "read" || c[0] === "done" ? "chk" : c[0] === "finding" ? "title" : "";
+        return el("th", { "class": cls, "data-sort": c[0], "aria-sort": "none" }, [
+          el("button", { type: "button", "class": "sort", title: "Sort by " + (c[2] || c[1].toLowerCase()) }, [
+            el("span", { text: c[1] }), el("span", { "class": "arrow", "aria-hidden": "true", text: "\u25B2" })])]);
+      })))]),
+      tbody])]));
+    watchSelection(g);
+    g.addEventListener("click", function (e) {
+      var th = e.target.closest("th[data-sort]");
+      if (!th) return;
+      var col = th.dataset.sort, same = glance.sort.col === col;
+      setGlance({ sort: { col: col, dir: same && glance.sort.dir === "asc" ? "desc" : "asc" } });
+      sortGlance();
+    });
+    applyGlanceAxes();
+    sortGlance();
+  }
+  // The words of the search field, and the text of each finding that they are looked for in. The search is kept as
+  // the filters are.
+  var gquery = AX ? store.get("q") || "" : "", SEARCH_TEXT = {};
+  // The table's rows; the count; the pressed cell and the dimmed marks of the grid.
+  // With the search field empty, the table shows the rows that pass the page's filters. With words in it, the table
+  // shows every finding whose text holds all the words: first those that pass the filters, then a divider row and,
+  // faded, those that do not. The search changes the table only: the grid and the report follow the filters alone.
+  function applyGlanceAxes() {
+    var g = document.getElementById("glance");
+    if (!g.firstChild) return;
+    var words = gquery.toLowerCase().split(/\s+/).filter(Boolean), searching = words.length > 0;
+    var pass = 0, other = 0, rows = g.querySelectorAll("tbody tr[data-num]");
+    rows.forEach(function (tr) {
+      var passes = shown(tr.dataset.label, tr.dataset.num);
+      var hit = searching && words.every(function (w) { return SEARCH_TEXT[tr.dataset.num].indexOf(w) >= 0; });
+      tr.hidden = searching ? !hit : !passes;
+      tr.classList.toggle("dim", hit && !passes);
+      if (!tr.hidden) { if (passes) pass++; else other++; }
+    });
+    var count = function (n, one, many) { return n + " " + (n === 1 ? one : many); };
+    var divider = g.querySelector("tr.divider");
+    divider.hidden = !other;
+    divider.firstChild.textContent = (pass ? count(other, "more matches", "more match") : count(other, "finding matches", "findings match")) +
+      " the search and not the filters";
+    g.querySelector("tr.empty").hidden = searching || pass > 0;
+    document.getElementById("glance-count").textContent = glanceCountText(pass, other, rows.length, gquery, anyFilter());
+    document.getElementById("glance-q-clear").hidden = !gquery;
+    groupGlanceRows();
+    document.getElementById("glance-clear").hidden = !anyFilter();
+    var grid = AX.grid, fr = afilter[grid.rowAxis], fc = afilter[grid.colAxis];
+    g.querySelectorAll(".xcell").forEach(function (cell) {
+      cell.setAttribute("aria-pressed", String(fr.length === 1 && fc.length === 1 && fr[0] === cell.dataset.row && fc[0] === cell.dataset.col));
+    });
+    g.querySelectorAll("a.xmark").forEach(function (m) {
+      var f = FINDINGS.filter(function (x) { return x.num === m.dataset.num; })[0];
+      m.classList.toggle("off", !shown(f.label, f.num));
+    });
+    paintSelection();
+  }
+
+  // The line that counts the rows of the table. `pass` of the rows shown pass the filters, and `other` match the search
+  // only; the table has `total` rows; `query` is the text of the search field; `filtered` says whether a filter is set.
+  function glanceCountText(pass, other, total, query, filtered) {
+    var count = function (n, one, many) { return n + " " + (n === 1 ? one : many); };
+    if (!query.trim()) {
+      return pass === total ? "Showing all " + pass + " findings."
+        : "Showing " + pass + " of " + total + " findings. The filters apply to this table and to the report below.";
+    }
+    if (!pass && !other) return "No finding matches \u201C" + query.trim() + "\u201D.";
+    return count(pass + other, "finding matches", "findings match") + " \u201C" + query.trim() + "\u201D" +
+      (filtered ? ": " + count(pass, "matches", "match") + " the filters, " + (other === 1 ? "1 does not." : other + " do not.") : ".");
+  }
+
+  // The rows in the order of the last sort, in the search's two groups: the rows that pass the filters, the divider
+  // row, the faded rows. A sort orders the rows inside each group and never mixes the groups.
+  function groupGlanceRows() {
+    var tbody = document.querySelector("#glance tbody"), empty = tbody.querySelector("tr.empty"), divider = tbody.querySelector("tr.divider");
+    var rows = Array.prototype.slice.call(tbody.querySelectorAll("tr[data-num]"))
+      .sort(function (a, b) { return (+a.dataset.ord || 0) - (+b.dataset.ord || 0); });
+    var faded = function (tr) { return tr.classList.contains("dim"); };
+    rows.filter(function (tr) { return !faded(tr); }).forEach(function (tr) { tbody.insertBefore(tr, empty); });
+    tbody.insertBefore(divider, empty);
+    rows.filter(faded).forEach(function (tr) { tbody.insertBefore(tr, empty); });
+  }
+
+  // ---------- the tally of the masthead ----------
+  function buildTally() {
+    var count = countLabel;
+    var tally = document.getElementById("tally");
+    var link = function (href, cls, text, f) {
+      var span = el("span", { "class": cls || "", text: text });
+      var a = el("a", { href: href, title: f ? "Show these findings" : "Open this tab" }, [span]);
+      if (f) { a.dataset.filter = f; TALLY.push({ span: span, label: f, text: text }); }
+      tally.appendChild(a);
+    };
+    LABEL_KEYS.forEach(function (l) {
+      var n = count(l), name = LABELS[l].name.toLowerCase();
+      // The axes mode: "3 high priority", "2 open questions".
+      var text = !AX ? n + " " + name : LABELS[l].priority ? n + " " + name + " priority" : n + " " + name + (l === "oq" && n !== 1 ? "s" : "");
+      link("#report", "t-" + LABELS[l].cls, text, l);
+    });
+    // The grades of the newest round: "21 fixed", "14 open". Each chip sets the grade filter.
+    if (HAS_GRADES) ReviewExport.gradeCounts(DOCS).forEach(function (c) {
+      tally.appendChild(el("a", { href: "#report", title: "Show these findings", "data-gfilter": c.key }, [
+        el("span", { "class": "t-g-" + c.key, text: c.n + " " + c.name.toLowerCase() })]));
+    });
+    // Only the tests of findings whose status is the failing status ("Test fails" by default) fail on the reviewed
+    // commit: a gap test passes there, and so does the test that disproved a finding. A status may qualify the word
+    // ("Confirmed (one half); Traced ...").
+    var failing = {}, fs = DOCS.failingStatus;
+    FINDINGS.forEach(function (f) {
+      if (f.status === fs || f.status.indexOf(fs + " ") === 0) f.tests.forEach(function (t) { failing[t] = 1; });
+    });
+    if (TESTS) link("#" + TESTS.key + "-" + TESTS.items[0].id, "", Object.keys(failing).length + " failing tests");
+    if (REVIEWS) link("#reviews-" + REVIEWS.items[0].id, "", REVIEWS.items.length + " reviewer reports");
+  }
+
+  // ---------- folding ----------
+  function setFinding(sec, open) {
+    var body = sec.querySelector(":scope > .f-body"), b = sec.querySelector(":scope > h2 > .f-toggle, :scope > h3 > .f-toggle");
+    if (!body) return;
+    body.hidden = !open;
+    b.textContent = open ? "−" : "+";
+    b.setAttribute("aria-expanded", String(open));
+    var chips = sec.querySelector(":scope > .f-chips");
+    if (chips) chips.hidden = open;
+  }
+  function groupLabel(grp) {
+    var btn = grp.querySelector(":scope > .grp-toggle"), box = grp.querySelector(":scope > .grp-findings");
+    var n = box.querySelectorAll(":scope > section.finding:not([hidden])").length;
+    btn.innerHTML = "";
+    btn.appendChild(el("span", { "class": "sign", text: box.hidden ? "+" : "−" }));
+    btn.appendChild(document.createTextNode(box.hidden ? "Show " + n + (n === 1 ? " finding" : " findings") : "Hide the findings"));
+    btn.setAttribute("aria-expanded", String(!box.hidden));
+  }
+  function setGroup(grp, open) { grp.querySelector(":scope > .grp-findings").hidden = !open; groupLabel(grp); }
+  function setAll(open) {
+    var root = document.getElementById("report-doc");
+    root.querySelectorAll(".grp").forEach(function (g) { setGroup(g, open); });
+    root.querySelectorAll("section.finding").forEach(function (s) { setFinding(s, open); });
+    setFolds(root, open);
+    root.querySelectorAll("table.terms-table").forEach(function (t) { t.setTermsOpen(open); });
+  }
+
+  // ---------- filter ----------
+  // The filters: the labels (filter), the viewer's marks (sfilter), on a page with grades the grades (gfilter), and
+  // in a review of several PRs the PRs (pfilter). A finding shows when it passes all of them. The label, grade and PR
+  // filters are lists of the values to show, several at once; an empty list filters nothing. The store keeps a list as comma-separated keys, and "all" for an empty one.
+  function loadList(k) { var v = store.get(k); return !v || v === "all" ? [] : v.split(","); }
+  function saveList(k, v) { store.set(k, v.length ? v.join(",") : "all"); }
+  function toggled(list, k) {
+    return k === "all" ? [] : list.indexOf(k) >= 0 ? list.filter(function (x) { return x !== k; }) : list.concat([k]);
+  }
+  // The filter block above the table of the axes mode shows each list as a row of toggles, and every toggle starts
+  // on: an empty list means that all the toggles of its row are on. A click turns one toggle off, and its findings
+  // are hidden. With every toggle of a row off, the list is [NONE_ON], which no finding matches.
+  var NONE_ON = "-";
+  // The list after a click on the toggle `k`, in a row whose toggles are `all`.
+  function flipped(list, k, all) {
+    var on = list.length ? all.filter(function (x) { return list.indexOf(x) >= 0; }) : all.slice();
+    on = on.indexOf(k) >= 0 ? on.filter(function (x) { return x !== k; }) : on.concat([k]);
+    return on.length === all.length ? [] : on.length ? on : [NONE_ON];
+  }
+  // The list after a click on the label of a row: every toggle of the row off when all are on, and all on otherwise.
+  function flippedRow(list) {
+    return list.length ? [] : [NONE_ON];
+  }
+  // The attributes of the button of one toggle of the block. `data` holds its data attributes, and `used` says whether
+  // some finding has its value. The toggle of a value that no finding has is disabled: it is neither on nor off, so
+  // it has no aria-pressed, no click reaches it, and its title is `unusedTitle`.
+  function toggleAttrs(data, text, used, title, unusedTitle) {
+    var attrs = { type: "button" };
+    Object.keys(data).forEach(function (k) { attrs["data-" + k] = data[k]; });
+    if (used) attrs["aria-pressed"] = "false"; else attrs.disabled = "";
+    if (used ? title : unusedTitle) attrs.title = used ? title : unusedTitle;
+    attrs.text = text;
+    return attrs;
+  }
+  // The toggles of the row of the axis `axis` for `levels` (each with its name and its meaning), in their order: one
+  // for every level, whether or not one of the findings `rows` has it. The title of each gives the level's meaning.
+  function levelToggles(axis, levels, rows) {
+    return levels.map(function (l) {
+      return toggleAttrs({ afilter: axis, level: l.name }, l.name, rows.some(function (f) { return f.axes.levels[axis] === l.name; }),
+                         l.meaning, "No finding has this level. Its meaning: " + l.meaning);
+    });
+  }
+  // Those of `buttons` that are toggles to turn: all but the disabled ones. The values of these are the `all` of
+  // flipped, so the list behind a row never holds a value that no finding has after a click.
+  function liveToggles(buttons) {
+    return Array.prototype.filter.call(buttons, function (b) { return !b.disabled; });
+  }
+  // Shows on the button `b`, whose value is `k`, whether the list of its row has the value on. A toggle of the filter
+  // block above the table is on unless the list leaves its value out, and a disabled one stays neither on nor off. A
+  // button of the toolbar is pressed when the list names it, and its "All" button when the list is empty.
+  function press(b, list, k) {
+    if (b.disabled) return;
+    var on = b.closest(".ax-filters") ? !list.length || list.indexOf(k) >= 0 : k === "all" ? !list.length : list.indexOf(k) >= 0;
+    b.setAttribute("aria-pressed", String(on));
+  }
+  var filter = loadList("filter").filter(function (k) { return !!LABELS[k] || k === NONE_ON; });
+  var sfilter = store.get("sfilter") || "all";
+  var gfilter = loadList("gfilter");
+  // The axes mode: one list per axis, of the levels to show ("none": the findings that do not give the axis). A
+  // finding without axes passes no axis filter.
+  // AXIS_FILTERS lists them: each axis, and the kind of the finding (the scale of its Consequence level: Code or
+  // Prose), each with the values it can take and the function that reads a finding's value.
+  var afilter = {}, AXIS_FILTERS = [];
+  if (AX) {
+    AX.axes.forEach(function (a) {
+      AXIS_FILTERS.push({ name: a.name, values: a.levels.map(function (l) { return l.name; }), of: function (r) { return r.levels[a.name]; } });
+    });
+    if (AX.kind.values.length) AXIS_FILTERS.push({ name: AX.kind.name, values: AX.kind.values, of: function (r) { return r.kind; } });
+    AXIS_FILTERS.forEach(function (f) {
+      var known = f.values.concat(["none", NONE_ON]);
+      afilter[f.name] = loadList("af-" + f.name).filter(function (k) { return known.indexOf(k) >= 0; });
+    });
+  }
+  function setAxisFilter(axis, list) { afilter[axis] = list; saveList("af-" + axis, list); }
+  function axesActive() { return AXIS_FILTERS.some(function (f) { return afilter[f.name].length > 0; }); }
+  function axesPass(num) {
+    if (!axesActive()) return true;
+    var r = RATED[num];
+    return !!r && AXIS_FILTERS.every(function (f) {
+      return !afilter[f.name].length || afilter[f.name].indexOf(f.of(r) || "none") >= 0;
+    });
+  }
+  // The PR filter (pfilter), and whether it matches a finding's primary PR only (pprimary) or its also PRs too.
+  var pfilter = loadList("pfilter");
+  var pprimary = store.get("pprimary") === "1";
+  // The row of a toggle of the filter block: the value of the toggle, the values of all the toggles of its row, and
+  // the list behind the row.
+  function toggleRow(b) {
+    var d = b.dataset, attr = d.afilter ? "afilter" : d.filter ? "filter" : d.gfilter ? "gfilter" : "pfilter";
+    var row = {
+      afilter: { get: function () { return afilter[d.afilter]; }, set: function (l) { setAxisFilter(d.afilter, l); } },
+      filter: { get: function () { return filter; }, set: function (l) { filter = l; saveList("filter", l); } },
+      gfilter: { get: function () { return gfilter; }, set: function (l) { gfilter = l; saveList("gfilter", l); } },
+      pfilter: { get: function () { return pfilter; }, set: function (l) { pfilter = l; saveList("pfilter", l); } }
+    }[attr];
+    var sel = "#glance .ax-filters button[data-" + attr + (d.afilter ? '="' + d.afilter + '"]' : "]");
+    var value = function (x) { return attr === "afilter" ? x.dataset.level : x.dataset[attr]; };
+    row.value = value(b);
+    row.all = liveToggles(document.querySelectorAll(sel)).map(value);
+    return row;
+  }
+  function anyFilter() { return filter.length > 0 || sfilter !== "all" || gfilter.length > 0 || pfilter.length > 0 || axesActive(); }
+  function shown(label, num) {
+    if (filter.length && filter.indexOf(label) < 0) return false;
+    if (gfilter.length && gfilter.indexOf(gradeKey(num)) < 0) return false;
+    if (pfilter.length && !prsOf(num, pprimary).some(function (pr) { return pfilter.indexOf(pr) >= 0; })) return false;
+    if (!axesPass(num)) return false;
+    if (sfilter === "unread") return !stat(num).read;
+    if (sfilter === "open") return !stat(num).done;
+    return true;
+  }
+  function resetFilters() {
+    filter = []; sfilter = "all"; gfilter = []; pfilter = []; pprimary = false;
+    saveList("filter", filter); store.set("sfilter", sfilter); saveList("gfilter", gfilter);
+    saveList("pfilter", pfilter); store.set("pprimary", "0");
+    AXIS_FILTERS.forEach(function (f) { setAxisFilter(f.name, []); });
+    applyFilter();
+  }
+  function applyFilter() {
+    var any = anyFilter();
+    if (AX) {
+      document.querySelectorAll(".seg button[data-afilter]").forEach(function (b) { press(b, afilter[b.dataset.afilter], b.dataset.level); });
+      // Beside the report's own filters, the axis filters that are on, which are set above the table.
+      var note = document.getElementById("ax-note"), parts = AXIS_FILTERS.filter(function (f) { return afilter[f.name].length; })
+        .map(function (f) { return f.name + " " + afilter[f.name].map(function (l) { return l === "none" ? "not given" : l === NONE_ON ? "nothing" : l; }).join(" or "); });
+      note.hidden = !parts.length;
+      note.innerHTML = "";
+      if (parts.length) {
+        var clear = el("button", { type: "button", "class": "fcopy", text: "Clear" });
+        clear.addEventListener("click", function () { AXIS_FILTERS.forEach(function (f) { setAxisFilter(f.name, []); }); applyFilter(); });
+        note.appendChild(el("span", { text: "Also filtered by axis: " + parts.join("; ") + "." }));
+        note.appendChild(clear);
+      }
+    }
+    document.querySelectorAll(".seg button[data-filter]").forEach(function (b) { press(b, filter, b.dataset.filter); });
+    document.querySelectorAll(".seg button[data-sfilter]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.sfilter === sfilter)); });
+    document.querySelectorAll(".seg button[data-gfilter]").forEach(function (b) { press(b, gfilter, b.dataset.gfilter); });
+    document.querySelectorAll(".seg button[data-pfilter]").forEach(function (b) { press(b, pfilter, b.dataset.pfilter); });
+    document.querySelectorAll("button[data-pprimary]").forEach(function (b) { b.setAttribute("aria-pressed", String(pprimary)); });
+    var root = document.getElementById("report-doc");
+    root.querySelectorAll("section.finding").forEach(function (s) {
+      s.hidden = any && (s.dataset.kind !== "finding" ? true : !shown(s.dataset.label, s.dataset.num));
+    });
+    root.querySelectorAll(".grp").forEach(function (g) {
+      g.hidden = any && !g.querySelector(".grp-findings > section.finding:not([hidden])");
+      groupLabel(g);
+    });
+    document.querySelectorAll("#side .toc li:not(.grp)").forEach(function (li) {
+      li.hidden = any && li.dataset.kind !== "intro" && !shown(li.dataset.label, li.dataset.num);
+    });
+    document.querySelectorAll("#side .toc li.grp").forEach(function (g) {
+      if (!any || g.dataset.kind === "intro") { g.hidden = false; return; }
+      if (g.dataset.own === "1") { g.hidden = !shown(g.dataset.label, g.dataset.num); return; }
+      g.hidden = !g.querySelector("li:not([hidden])");
+    });
+    if (AX) applyGlanceAxes();
+  }
+
+  // ---------- sidebars ----------
+  function sideWrap(summaryText, inner) {
+    var d = el("details");
+    d.appendChild(el("summary", { text: summaryText }));
+    inner.forEach(function (n) { d.appendChild(n); });
+    var mq = window.matchMedia("(max-width: 900px)");
+    var sync = function () { if (!mq.matches) d.open = true; };
+    sync();
+    if (mq.addEventListener) mq.addEventListener("change", sync);
+    return d;
+  }
+  var sideCache = {};
+  function reportSide() {
+    if (sideCache.report) return sideCache.report;
+    var root = document.getElementById("report-doc");
+    var ul = el("ul", { "class": "toc" }), grpUl = null;
+    root.querySelectorAll("h2[data-num], h3[data-num]").forEach(function (h) {
+      var a = el("a", { href: "#" + h.id }, [
+        el("span", { "class": "num", text: h.dataset.num }),
+        el("span", null, [h.dataset.label !== "none" ? el("span", { "class": "dot " + LABELS[h.dataset.label].cls }) : null, document.createTextNode(h.dataset.title.replace(/`/g, ""))])
+      ]);
+      var major = parseInt(h.dataset.num, 10);
+      if (h.nodeName === "H2") {
+        var li = el("li", { "class": "grp", "data-kind": major < 2 ? "intro" : "group", "data-sec": String(major) }, [a]);
+        if (!h.classList.contains("grp-head") && major >= 2) { li.dataset.own = "1"; li.dataset.label = h.dataset.label; li.dataset.num = h.dataset.num; }
+        grpUl = el("ul", { "class": "toc", id: "toc-sec-" + major, hidden: "" });
+        li.appendChild(grpUl);
+        ul.appendChild(li);
+      } else if (grpUl) {
+        grpUl.appendChild(el("li", { "data-label": h.dataset.label, "data-num": h.dataset.num, "data-kind": major < 2 ? "intro" : "finding" }, [a]));
+      }
+    });
+    // Each section with entries under it gets a toggle before its title; the title still links to the section.
+    ul.querySelectorAll(":scope > li.grp").forEach(function (li) {
+      var sub = li.querySelector(":scope > ul");
+      if (!sub.children.length) { li.insertBefore(el("span"), li.firstChild); return; }
+      var b = el("button", { type: "button", "class": "toc-tog", "aria-controls": sub.id, "aria-expanded": "false" });
+      b.addEventListener("click", function () { setTocSection(li, sub.hidden); });
+      li.insertBefore(b, li.firstChild);
+      setTocSection(li, false);
+    });
+    paintMarks(ul);
+    var ctrls = el("div", { "class": "toc-ctrls" }, [
+      el("button", { type: "button", "class": "fold-btn", text: "Expand all", title: "Show every entry of the contents" }),
+      el("button", { type: "button", "class": "fold-btn", text: "Collapse all", title: "Show only the sections of the contents" })]);
+    ctrls.children[0].addEventListener("click", function () { ul.querySelectorAll(":scope > li.grp").forEach(function (li) { setTocSection(li, true); }); });
+    ctrls.children[1].addEventListener("click", function () { ul.querySelectorAll(":scope > li.grp").forEach(function (li) { setTocSection(li, false); }); });
+    sideCache.report = sideWrap("Contents", [el("h2", { text: "Contents" }), ctrls, ul]);
+    return sideCache.report;
+  }
+  // Opens or closes one section's entries in the contents. `auto` marks an opening that follows the reader (scroll or a
+  // link): the next section the reader reaches closes it again. A click on the toggle, or Expand all, opens it for good.
+  function setTocSection(li, open, auto) {
+    var sub = li.querySelector(":scope > ul"), b = li.querySelector(":scope > .toc-tog");
+    if (!b) return;
+    sub.hidden = !open;
+    b.textContent = open ? "−" : "+";
+    b.setAttribute("aria-expanded", String(open));
+    var title = li.querySelector(":scope > a > span:last-child").textContent;
+    b.setAttribute("aria-label", (open ? "Hide" : "Show") + " the entries of section " + li.dataset.sec + ", " + title);
+    if (open && auto) li.dataset.auto = "1"; else delete li.dataset.auto;
+  }
+  // The section the reader is in: its entries open in the contents, and the section opened before for the same reason
+  // closes. Sections that the reader opened stay open.
+  var tocCurrent = null;
+  function setTocCurrent(sec) {
+    if (!sideCache.report || sec === tocCurrent) return;
+    tocCurrent = sec;
+    sideCache.report.querySelectorAll(".toc > li.grp").forEach(function (li) {
+      var sub = li.querySelector(":scope > ul");
+      if (li.dataset.sec === sec) { if (sub.hidden) setTocSection(li, true, true); }
+      else if (li.dataset.auto) setTocSection(li, false);
+    });
+  }
+  // The last section heading at or above the top of the window; the first section when none is.
+  function tocFollowScroll() {
+    if (!current || current.view !== "report") return;
+    var heads = document.querySelectorAll("#report-doc h2[data-num]"), sec = null;
+    for (var i = 0; i < heads.length; i++) {
+      if (heads[i].closest("[hidden]")) continue;
+      if (sec === null) sec = heads[i].dataset.num;
+      if (heads[i].getBoundingClientRect().top <= 120) sec = heads[i].dataset.num; else break;
+    }
+    if (sec !== null) setTocCurrent(sec);
+  }
+  var tocTick = false;
+  window.addEventListener("scroll", function () {
+    if (tocTick) return;
+    tocTick = true;
+    requestAnimationFrame(function () { tocTick = false; tocFollowScroll(); });
+  }, { passive: true });
+  function docSide(key) {
+    if (sideCache[key]) return sideCache[key];
+    var v = VIEWS[key], ul = el("ul", { "class": "doclist" });
+    v.items.forEach(function (d) {
+      ul.appendChild(el("li", null, [el("a", { href: "#" + key + "-" + d.id, "data-doc": d.id }, [
+        el("span", { "class": "num", text: d.short || d.id }), el("span", { text: d.nav })])]));
+    });
+    sideCache[key] = sideWrap(v.title, [el("h2", { text: v.title }), ul]);
+    return sideCache[key];
+  }
+
+  // ---------- documents ----------
+  function buildView(v) {
+    var host = el("section", { "class": "view", id: "view-" + v.key, hidden: "" });
+    document.getElementById("main").appendChild(host);
+    var tagRow = el("div", { "class": "ste-row" }, [el("span", { "class": "ste-tag", text: "ABOUT THESE DOCUMENTS" })]);
+    if (v.patch) {
+      var cp = el("button", { type: "button", "class": "fold-btn", text: "Copy all tests",
+                              title: "Copy every test file of this review as one patch, for " + v.applyCmd });
+      cp.addEventListener("click", function () { copyText(v.patch, "Copied all tests as one patch"); });
+      tagRow.appendChild(cp);
+    }
+    v.headEl = el("div", { "class": "view-head" }, [el("h2", { text: v.title }),
+      el("div", { "class": "panel ste" }, [tagRow].concat(v.intro.map(function (p) { return el("p", { html: p }); })))]);
+    // howto_view in the config: the "How to use this report" panel moves from the Report tab to the top of this view.
+    if (v.key === DOCS.howtoView) v.headEl.insertBefore(document.getElementById("howto"), v.headEl.firstChild);
+    v.items.forEach(function (d) {
+      if (v.kind === "code" || v.kind === "proposal") { host.appendChild(d.patch ? patchDoc(v, d) : codeDoc(v, d)); return; }
+      var art = el("article", { "class": "doc", id: "doc-" + v.key + "-" + d.id, hidden: "" });
+      var intro = el("div", { "class": "panel ste doc-intro" }, [el("span", { "class": "ste-tag", text: "SUMMARY" }), el("p", { html: d.summary })]);
+      var refs = backrefs(v, d);
+      if (refs) intro.appendChild(refs);
+      art.appendChild(intro);
+      var body = el("div", { html: md(d.md) });
+      if (d.diagrams) placeDiagrams(body, d.diagrams);
+      wrapTables(body);
+      // fold_sections in the config: the first paragraph stays open; the rest, and each ## subsection, start closed.
+      if (d.foldSections) foldSection(Array.prototype.slice.call(body.children), "H2", "More on " + d.nav);
+      linkReportRefs(body);
+      if (v.key !== "reviews") linkSeverityRefs(body);
+      linkTestNames(body);
+      linkSourceRefs(body);
+      art.appendChild(body);
+      if (d.evidence && (d.evidence.length || d.excluded.length)) { linkEvidence(body, d); art.appendChild(evidenceSection(d)); }
+      host.appendChild(art);
+    });
+  }
+  // One diagram. With a fix variant it opens on the problem; the switch swaps drawing and caption in place, so the
+  // boxes stay where they are and only the changed parts turn from red to green.
+  function diagramFigure(dg) {
+    // The drawing stands on a stage, with a button that opens it in the overlay (openDiagram); a click anywhere on
+    // the stage does the same.
+    var expand = el("button", { type: "button", "class": "dg-expand", "aria-label": "Expand the diagram",
+                                title: "Show the diagram large, in an overlay", text: "Expand" });
+    if (!dg.fix) {
+      return el("figure", { "class": "dg" }, [el("div", { "class": "dg-stage" }, [el("div", { "class": "dg-wrap", html: dg.svg }), expand]),
+                                               el("figcaption", { text: dg.caption })]);
+    }
+    var parts = [["problem", "Problem", dg], ["fix", "Fix", dg.fix]];
+    var sw = el("div", { "class": "seg dg-switch", role: "group", "aria-label": "Show the problem or the fix" }, parts.map(function (p, i) {
+      return el("button", { type: "button", "data-v": p[0], "aria-pressed": String(i === 0) }, [
+        el("span", { "class": "dot", "aria-hidden": "true" }), el("span", { text: p[1] })]);
+    }));
+    var wraps = [], caps = [];
+    parts.forEach(function (p, i) {
+      var wrap = el("div", { "class": "dg-wrap", "data-v": p[0], html: p[2].svg });
+      var cap = el("figcaption", { "data-v": p[0] }, [el("span", { "class": "who", text: p[1] + ". " }), el("span", { text: p[2].caption })]);
+      if (i) { wrap.hidden = true; cap.hidden = true; }
+      wraps.push(wrap); caps.push(cap);
+    });
+    var fig = el("figure", { "class": "dg" }, [sw, el("div", { "class": "dg-stage" }, wraps.concat([expand]))].concat(caps));
+    // The switch works where it stands: in the figure, or in the overlay while the diagram is open there.
+    sw.addEventListener("click", function (e) {
+      var b = e.target.closest("button[data-v]");
+      if (!b) return;
+      sw.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+      wraps.concat(caps).forEach(function (n) { n.hidden = n.dataset.v !== b.dataset.v; });
+      if (DIAGRAM_OPEN) fitDiagram();
+    });
+    return fig;
+  }
+
+  // ---------- a diagram in an overlay ----------
+  // A click on a diagram, or its Expand button, opens it in an overlay that covers the window: the drawing as large
+  // as the overlay allows, its caption under it, and its Problem | Fix switch when it has one. The overlay takes the
+  // figure's own nodes and gives them back on closing, so the switch, the variant shown and the drawing for the
+  // page's theme are the same ones. The overlay closes on Escape, on its Close button, and on a click beside the
+  // drawing. While it is open, focus stays inside it and the page behind does not scroll.
+  var DIAGRAM_OPEN = null; // {fig, overflow}: the figure whose nodes the overlay holds, and the page's overflow style
+  var diagramOverlay = (function () {
+    var root = null;
+    return function () {
+      if (root) return root;
+      var close = el("button", { type: "button", "class": "fold-btn dg-ov-close", text: "Close" });
+      close.addEventListener("click", closeDiagram);
+      root = el("div", { "class": "dg-overlay", role: "dialog", "aria-modal": "true", "aria-label": "Diagram, enlarged", hidden: "" }, [
+        el("div", { "class": "dg-ov-bar" }, [close]), el("figure", { "class": "dg dg-ov-body" })]);
+      // A click beside the drawing: on the overlay itself, its bar, or the empty part of the stage.
+      root.addEventListener("click", function (e) {
+        var t = e.target;
+        if (t === root || t.classList.contains("dg-ov-bar") || t.classList.contains("dg-ov-body") || t.classList.contains("dg-stage")) closeDiagram();
+      });
+      document.body.appendChild(root);
+      return root;
+    };
+  })();
+  // The drawing at the largest size that fits the stage, in both themes' copies. It is never made smaller than a
+  // size at which its text is about 11 px high; a drawing that is larger than the stage at that size scrolls.
+  function fitDiagram() {
+    var stage = diagramOverlay().querySelector(".dg-stage");
+    if (!stage) return;
+    var availW = stage.clientWidth - 22, availH = stage.clientHeight - 22; // less the frame's padding and border
+    stage.querySelectorAll(".dg-wrap > svg").forEach(function (svg) {
+      var vb = svg.viewBox && svg.viewBox.baseVal, w = vb && vb.width, h = vb && vb.height;
+      if (!w || !h) return;
+      var text = parseFloat(svg.getAttribute("font-size")) || 12;
+      var scale = Math.max(Math.min(1, 11 / text), Math.min(availW / w, availH / h, 3));
+      svg.style.width = Math.round(w * scale) + "px";
+      svg.style.height = Math.round(h * scale) + "px";
+      svg.style.maxWidth = "none";
+      svg.style.minWidth = "0";
+    });
+  }
+  function openDiagram(fig) {
+    if (DIAGRAM_OPEN) return;
+    var root = diagramOverlay(), body = root.querySelector(".dg-ov-body");
+    fig.style.minHeight = fig.offsetHeight + "px"; // the page keeps its place while the figure is empty
+    while (fig.firstChild) body.appendChild(fig.firstChild);
+    body.querySelectorAll(".dg-wrap").forEach(function (w) { w.setAttribute("tabindex", "0"); }); // so that the keys scroll it
+    DIAGRAM_OPEN = { fig: fig, overflow: document.documentElement.style.overflow };
+    document.documentElement.style.overflow = "hidden";
+    root.hidden = false;
+    fitDiagram();
+    root.querySelector(".dg-ov-close").focus();
+  }
+  function closeDiagram() {
+    if (!DIAGRAM_OPEN) return;
+    var root = diagramOverlay(), body = root.querySelector(".dg-ov-body"), fig = DIAGRAM_OPEN.fig;
+    body.querySelectorAll(".dg-wrap").forEach(function (w) { w.removeAttribute("tabindex"); });
+    body.querySelectorAll(".dg-wrap > svg").forEach(function (svg) {
+      ["width", "height", "max-width", "min-width"].forEach(function (k) { svg.style.removeProperty(k); });
+    });
+    while (body.firstChild) fig.appendChild(body.firstChild);
+    fig.style.minHeight = "";
+    root.hidden = true;
+    document.documentElement.style.overflow = DIAGRAM_OPEN.overflow;
+    DIAGRAM_OPEN = null;
+    var opener = fig.querySelector(".dg-expand");
+    if (opener) opener.focus();
+  }
+  document.addEventListener("click", function (e) {
+    var stage = !DIAGRAM_OPEN && e.target.closest && e.target.closest(".dg-stage");
+    var fig = stage && stage.closest("figure.dg");
+    if (fig) openDiagram(fig);
+  });
+  document.addEventListener("keydown", function (e) {
+    if (!DIAGRAM_OPEN) return;
+    if (e.key === "Escape") { e.preventDefault(); closeDiagram(); return; }
+    if (e.key !== "Tab") return;
+    // Focus stays in the overlay: Tab goes round its controls.
+    var stops = Array.prototype.filter.call(diagramOverlay().querySelectorAll("button, [tabindex='0']"), function (n) {
+      return n.offsetParent !== null;
+    });
+    var at = stops.indexOf(document.activeElement), next = e.shiftKey ? at - 1 : at + 1;
+    e.preventDefault();
+    stops[(next + stops.length) % stops.length].focus();
+  });
+  window.addEventListener("resize", function () { if (DIAGRAM_OPEN) fitDiagram(); });
+
+  // A paragraph that holds only [[diagram:key]] becomes that key's figures.
+  function placeDiagrams(body, diagrams) {
+    body.querySelectorAll("p").forEach(function (p) {
+      var m = /^\[\[diagram:([\w.\-]+)\]\]$/.exec(p.textContent.trim());
+      if (!m || !diagrams[m[1]]) return;
+      var figs = diagrams[m[1]].map(function (dg) {
+        return diagramFigure(dg);
+      });
+      p.replaceWith.apply(p, figs);
+    });
+  }
+  function evId(d, name) { return "ev-" + d.id + "-" + name.replace(/[^A-Za-z0-9._~-]/g, "_"); }
+  function linkEvidence(body, d) {
+    var names = {};
+    d.evidence.forEach(function (f) { names[f.name] = evId(d, f.name); });
+    d.excluded.forEach(function (f) { names[f.name] = "ev-" + d.id + "-not-included"; });
+    body.querySelectorAll("code").forEach(function (c) {
+      if (c.closest("pre") || c.closest("a")) return;
+      var id = names[c.textContent.trim()];
+      if (!id) return;
+      var a = el("a", { href: "#" + id, title: "Open the file" });
+      c.parentNode.insertBefore(a, c); a.appendChild(c);
+    });
+  }
+  function highlight(code, lang) { if (window.hljs && lang !== "plaintext") { try { window.hljs.highlightElement(code); } catch (e) { /* plain */ } } }
+  function evidenceSection(d) {
+    var sec = el("section", { "class": "evidence" }, [el("h2", { text: "Evidence files" }),
+      el("p", { text: "These files are the probe code and its raw output. Select a file to open it." })]);
+    d.evidence.forEach(function (f) {
+      var code = el("code", { "class": "language-" + f.lang, text: f.code });
+      highlight(code, f.lang);
+      sec.appendChild(el("details", { "class": "evfile", id: evId(d, f.name) }, [el("summary", null, [el("code", { text: f.name })]), el("pre", null, [code])]));
+    });
+    if (d.excluded.length) {
+      var ul = el("ul");
+      d.excluded.forEach(function (f) { ul.appendChild(el("li", null, [el("code", { text: f.name }), document.createTextNode(": "), el("code", { text: f.cmd })])); });
+      sec.appendChild(el("div", { id: "ev-" + d.id + "-not-included", "class": "evfile-none" }, [
+        el("h3", { text: "Cited files that are not included" }),
+        el("p", { text: "These files only copy repository content at a commit. Use the git command to see the same content." }), ul]));
+    }
+    return sec;
+  }
+  var KIND = ReviewExport.KIND;
+  function codeDoc(v, d) {
+    var art = el("article", { "class": "doc codefile", id: "doc-" + v.key + "-" + d.id, hidden: "" });
+    var proposal = v.kind === "proposal";
+    var head = el("div", { "class": "panel ste doc-intro" }, [
+      el("span", { "class": "ste-tag", text: proposal ? "PROPOSED CHANGE" : d.isNew ? "NEW TEST FILE" : "TEST FILE" }),
+      el("div", { "class": "path", text: d.path }),
+      d.ns ? el("p", null, [document.createTextNode("Namespace "), el("code", { text: d.ns })]) : null,
+      el("p", { text: proposal ? "This page shows the change that this review proposes to this file. The review did not apply it." :
+                      d.isNew ? "This review added this file. This page shows the whole file." :
+                                 "This file exists in the repository. This page shows only the code that this review added to it." })]);
+    var refs = backrefs(v, d);
+    if (refs) head.appendChild(refs);
+    art.appendChild(head);
+    d.blocks.forEach(function (b) {
+      var cap = el("figcaption", null, [el("span", { "class": "kind", text: KIND[b.kind] }), el("span", { text: "at line " + b.line })]);
+      b.names.forEach(function (n) { cap.appendChild(el("code", { text: n })); });
+      var lang = b.kind === "diff" ? "diff" : d.lang;
+      var code = el("code", { "class": "language-" + lang, text: b.code });
+      highlight(code, lang);
+      art.appendChild(el("figure", { "class": "codeblock" }, [cap, el("pre", null, [code])]));
+    });
+    return art;
+  }
+  function patchDoc(v, d) {
+    var art = el("article", { "class": "doc codefile", id: "doc-" + v.key + "-" + d.id, hidden: "" });
+    var btn = el("button", { type: "button", "class": "fold-btn", text: "Copy the patch" });
+    btn.addEventListener("click", function () { copyText(d.patch, "Copied the patch"); });
+    art.appendChild(el("div", { "class": "panel ste doc-intro" }, [
+      el("span", { "class": "ste-tag", text: d.tag || "ALL TESTS AS ONE PATCH" }),
+      el("p", { html: d.summary }),
+      el("div", { "class": "patchbar" }, [el("code", { text: d.applyCmd || "git apply review-tests.patch" }), btn])]));
+    var code = el("code", { "class": "language-diff", text: d.patch });
+    highlight(code, "diff");
+    art.appendChild(el("pre", null, [code]));
+    return art;
+  }
+  function findingItem(f) {
+    return el("li", null, [el("a", { href: "#s" + f.num, "class": "num", text: f.num })].concat(labelNodes(f.num, f.label)).concat([
+      el("a", { href: "#s" + f.num, html: f.titleHtml }), f.status ? el("span", { "class": "status", text: "· " + f.status }) : null]));
+  }
+  function backrefs(v, d) {
+    var list;
+    if (v.kind === "proposal") {
+      list = FINDINGS.filter(function (f) { return (d.findings || []).indexOf(f.num) >= 0; });
+      if (!list.length) return null;
+      return el("div", { "class": "backrefs" }, [el("h3", { text: "Findings that this change corrects" }), el("ul", null, list.map(findingItem))]);
+    }
+    if (v.key === "reviews") {
+      list = FINDINGS.filter(function (f) { return f.sources.indexOf(d.id) >= 0; });
+      if (!list.length) return null;
+      return el("div", { "class": "backrefs" }, [el("h3", { text: "Final result of the findings from this report" }), el("ul", null, list.map(findingItem))]);
+    }
+    var names = DOCS.testNames.filter(function (t) {
+      return v.kind === "code" ? t.doc === d.id : (d.md || "").indexOf(t.name) >= 0;
+    }).map(function (t) { return t.name; });
+    list = FINDINGS.filter(function (f) { return f.tests.some(function (k) { return names.indexOf(k) >= 0; }); });
+    if (!list.length) return null;
+    return el("div", { "class": "backrefs" }, [el("h3", { text: v.kind === "code" ? "Findings that the tests in this file prove" : "Findings that this check examined" }), el("ul", null, list.map(findingItem))]);
+  }
+
+  // ---------- routing ----------
+  var current = { view: null, doc: {} };
+  function show(view, docId) {
+    document.querySelectorAll(".tab").forEach(function (t) { t.setAttribute("aria-selected", String(t.dataset.view === view)); });
+    document.getElementById("view-report").hidden = view !== "report";
+    VIEW_KEYS.forEach(function (k) { document.getElementById("view-" + k).hidden = k !== view; });
+    var side = document.getElementById("side"), vhead = document.getElementById("vhead");
+    side.innerHTML = ""; vhead.innerHTML = "";
+    vhead.hidden = view === "report";
+    if (view === "report") { side.appendChild(reportSide()); applyFilter(); current.view = view; tocFollowScroll(); }
+    else {
+      var v = VIEWS[view];
+      vhead.appendChild(v.headEl);
+      docId = docId || current.doc[view] || v.items[0].id;
+      current.doc[view] = docId;
+      v.items.forEach(function (d) { document.getElementById("doc-" + view + "-" + d.id).hidden = d.id !== docId; });
+      side.appendChild(docSide(view));
+      side.querySelectorAll(".doclist a").forEach(function (a) { a.classList.toggle("active", a.dataset.doc === docId); });
+    }
+    current.view = view;
+    store.set("view", view);
+  }
+  function flash(target) { target.classList.remove("flash"); void target.offsetWidth; target.classList.add("flash"); }
+  function flashFind(container, needle) {
+    if (!needle || !container) return false;
+    var cands = container.querySelectorAll("code, h2, h3, li, p, td");
+    for (var i = 0; i < cands.length; i++) {
+      if (cands[i].textContent.indexOf(needle) >= 0) {
+        var target = cands[i].closest("figure, li, p, td, h2, h3") || cands[i];
+        openFoldsAround(target);
+        target.scrollIntoView({ block: "center" });
+        flash(target);
+        return true;
+      }
+    }
+    return false;
+  }
+  var pendingFind = null;
+  function route() {
+    var h = decodeURIComponent((location.hash || "").slice(1)), m;
+    if (!h || h === "report") { show("report"); return; }
+    if ((m = /^s(\d{1,2}(?:\.\d{1,2})?)$/.exec(h))) {
+      show("report");
+      var t = document.getElementById(h);
+      if (t) {
+        var sec = t.closest("section.finding");
+        if (sec && sec.hidden) resetFilters();
+        var g = t.closest(".grp");
+        if (g && sec) setGroup(g, true);
+        if (sec) setFinding(sec, true);
+        openFoldsAround(t);
+        t.scrollIntoView({ block: "start" });
+        document.querySelectorAll("#side .toc a").forEach(function (a) { a.classList.toggle("active", a.getAttribute("href") === "#" + h); });
+        setTocCurrent(m[1].split(".")[0]);
+      }
+      return;
+    }
+    if (/^ev-/.test(h)) {
+      var ev = document.getElementById(h);
+      var art = ev && ev.closest("article");
+      if (art) {
+        var mm = /^doc-([^-]+)-(.+)$/.exec(art.id);
+        show(mm[1], mm[2]);
+        if (ev.nodeName === "DETAILS") ev.open = true;
+        ev.scrollIntoView({ block: "start" });
+        flash(ev);
+      }
+      return;
+    }
+    if ((m = /^([a-z]+)-(.+)$/.exec(h)) && VIEWS[m[1]]) {
+      var ok = VIEWS[m[1]].items.some(function (d) { return d.id === m[2]; });
+      show(m[1], ok ? m[2] : null);
+      var host = document.getElementById("doc-" + m[1] + "-" + current.doc[m[1]]);
+      if (pendingFind && flashFind(host, pendingFind)) { pendingFind = null; return; }
+      pendingFind = null;
+      window.scrollTo(0, 0);
+      return;
+    }
+    if (VIEWS[h]) { show(h); window.scrollTo(0, 0); return; }
+    show("report");
+  }
+
+  // ---------- copy everything as Markdown ----------
+  var COPY_PARTS = [];
+  var copyChoice = (function () { try { return JSON.parse(store.get("copy") || "{}") || {}; } catch (e) { return {}; } })();
+  function copyIncluded(p) { return typeof copyChoice[p.key] === "boolean" ? copyChoice[p.key] : p.def; }
+  function updateCopyButton() {
+    var on = COPY_PARTS.filter(copyIncluded), b = document.getElementById("copyall");
+    b.disabled = !on.length;
+    b.title = on.length ? "Copy as Markdown text: " + ReviewExport.partNames(on) : "Choose at least one part under Include";
+  }
+  function buildCopyMenu() {
+    COPY_PARTS = ReviewExport.parts(DOCS);
+    var menu = document.getElementById("copymenu"), box = document.getElementById("copyopts");
+    COPY_PARTS.forEach(function (p) {
+      var cb = el("input", { type: "checkbox" });
+      cb.checked = copyIncluded(p);
+      cb.addEventListener("change", function () {
+        copyChoice[p.key] = cb.checked;
+        store.set("copy", JSON.stringify(copyChoice));
+        updateCopyButton();
+      });
+      menu.appendChild(el("label", null, [cb, p.name]));
+    });
+    menu.appendChild(el("div", { "class": "hint", text: "This browser keeps your choice." }));
+    document.addEventListener("click", function (e) { if (box.open && !box.contains(e.target)) box.open = false; });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") box.open = false; });
+    updateCopyButton();
+  }
+  // `all`: every part, whatever the Include choices say.
+  function fullText(all) {
+    var marks = FINDINGS.map(function (f) { var s = stat(f.num); return { num: f.num, read: !!s.read, done: !!s.done }; })
+      .filter(function (m) { return m.read || m.done; });
+    return ReviewExport.markdown(DOCS, { include: all ? function () { return true; } : copyIncluded, marks: marks });
+  }
+  function toast(msg) {
+    var t = el("div", { "class": "toast", role: "status", text: msg });
+    document.body.appendChild(t);
+    setTimeout(function () { t.remove(); }, 2600);
+  }
+  function manualCopy(text) {
+    var ta = el("textarea", { readonly: "", "aria-label": "Text to copy" });
+    ta.value = text;
+    var close = el("button", { type: "button", "class": "fold-btn", text: "Close" });
+    var box = el("div", { "class": "copybox" }, [el("div", null, [
+      el("p", { style: "margin:0", text: "The browser did not allow the copy. The text is selected: press Ctrl+C or Cmd+C." }), ta, close])]);
+    close.addEventListener("click", function () { box.remove(); });
+    document.body.appendChild(box);
+    ta.focus(); ta.select();
+  }
+  function copyText(text, msg) {
+    try { navigator.clipboard.writeText(text).then(function () { toast(msg); }, function () { manualCopy(text); }); }
+    catch (e) { manualCopy(text); }
+  }
+  function copyFinding(num) {
+    var text = ReviewExport.findingText(DOCS, num, { url: location.href.split("#")[0] + "#s" + num });
+    if (text) copyText(text, "Copied finding " + num + " as Markdown");
+  }
+  function copySelected() {
+    var text = ReviewExport.findingsText(DOCS, selected, { url: location.href.split("#")[0] });
+    if (text) copyText(text, selected.length === 1 ? "Copied finding " + selected[0] + " as Markdown"
+                                                   : "Copied " + selected.length + " findings as Markdown");
+  }
+
+  // ---------- boot ----------
+  var labelFilter = document.querySelector('.seg[aria-label="Filter findings"]');
+  LABEL_KEYS.forEach(function (l) {
+    labelFilter.appendChild(el("button", { type: "button", "data-filter": l, "aria-pressed": "false", text: LABELS[l].name }));
+  });
+  if (AX) { document.documentElement.classList.add("axes-mode"); axesDefs(); }
+  hoverTip();
+  buildMasthead();
+  buildReport();
+  // The grade filter: All, Open, Fixed and Changed, then the other grades and "Not graded" when some finding has them.
+  (function () {
+    var keys = [];
+    if (HAS_GRADES) GRADE_DEFS.concat([{ key: "none", name: "Not graded" }]).forEach(function (d) {
+      var n = FINDINGS.filter(function (f) { return f.kind === "finding" && f.grade === d.key; }).length;
+      if (n || ["open", "fixed", "changed"].indexOf(d.key) >= 0) keys.push(d);
+    });
+    var known = keys.map(function (d) { return d.key; });
+    gfilter = gfilter.filter(function (k) { return known.indexOf(k) >= 0 || k === NONE_ON; });
+    if (!keys.length) return;
+    // The label and grade groups do not fit on one line, so the toolbar becomes a two-row grid (.toolbar-grid): each
+    // group under its own short label.
+    var grades = el("div", { "class": "seg f-grades", role: "group", "aria-label": "Filter findings by grade" },
+      [el("button", { type: "button", "data-gfilter": "all", "aria-pressed": "true", title: "Grades at " + GRADE_SHA, text: "Any grade" })]
+        .concat(keys.map(function (d) {
+          return el("button", { type: "button", "data-gfilter": d.key, "aria-pressed": "false", text: d.name });
+        })));
+    labelFilter.parentNode.insertBefore(grades, labelFilter.nextSibling);
+    labelFilter.parentNode.insertBefore(el("span", { "class": "lbl lbl-grade", text: "Grade" }), grades);
+    document.querySelector("#toolbar .lbl-label").textContent = AX ? "Suggested priority" : "Label";
+    document.getElementById("toolbar").classList.add("toolbar-grid");
+  })();
+  // The PR filter of a stack review: Any PR, then each PR that some finding names, in the stack's order, and a toggle
+  // that matches the primary PR only. It takes a third row of the toolbar grid.
+  (function () {
+    if (!HAS_PRS) return;
+    var used = DOCS.prOrder.filter(function (pr) {
+      return Object.keys(DOCS.prTags).some(function (n) { return prsOf(n, false).indexOf(pr) >= 0; });
+    });
+    pfilter = pfilter.filter(function (k) { return used.indexOf(k) >= 0 || k === NONE_ON; });
+    var prs = el("div", { "class": "seg f-prs", role: "group", "aria-label": "Filter findings by PR" },
+      [el("button", { type: "button", "data-pfilter": "all", "aria-pressed": "true", text: "Any PR" })]
+        .concat(used.map(function (pr) { return el("button", { type: "button", "data-pfilter": pr, "aria-pressed": "false", text: pr }); }))
+        .concat([el("button", { type: "button", "data-pprimary": "1", "aria-pressed": "false", title: "Match a finding's primary PR only, not the PRs that hold a necessary part", text: "Primary only" })]));
+    var after = document.querySelector("#toolbar .f-grades") || labelFilter;
+    after.parentNode.insertBefore(prs, after.nextSibling);
+    after.parentNode.insertBefore(el("span", { "class": "lbl lbl-pr", text: "PR" }), prs);
+    document.querySelector("#toolbar .lbl-label").textContent = AX ? "Suggested priority" : "Label";
+    document.getElementById("toolbar").classList.add("toolbar-grid");
+  })();
+  buildGlance();
+  DOCS.views.forEach(buildView);
+
+  document.addEventListener("click", function (e) { var a = e.target.closest("a.testlink"); if (a) pendingFind = a.dataset.find; });
+  document.querySelectorAll(".tab").forEach(function (t) {
+    t.addEventListener("click", function () {
+      var v = t.dataset.view;
+      var target = v === "report" ? v : v + "-" + (current.doc[v] || VIEWS[v].items[0].id);
+      if (location.hash === "#" + target) route(); else location.hash = target;
+    });
+  });
+  // The buttons of the toolbar. The toggles of the filter block above the table have their own listener (buildGlanceAxes).
+  document.querySelectorAll("#toolbar .seg button[data-filter]").forEach(function (b) {
+    b.addEventListener("click", function () { filter = toggled(filter, b.dataset.filter); saveList("filter", filter); applyFilter(); });
+  });
+  document.querySelectorAll(".seg button[data-sfilter]").forEach(function (b) {
+    b.addEventListener("click", function () { sfilter = b.dataset.sfilter; store.set("sfilter", sfilter); applyFilter(); });
+  });
+  document.querySelectorAll("#toolbar .seg button[data-gfilter]").forEach(function (b) {
+    b.addEventListener("click", function () { gfilter = toggled(gfilter, b.dataset.gfilter); saveList("gfilter", gfilter); applyFilter(); });
+  });
+  document.querySelectorAll("#toolbar .seg button[data-pfilter]").forEach(function (b) {
+    b.addEventListener("click", function () { pfilter = toggled(pfilter, b.dataset.pfilter); saveList("pfilter", pfilter); applyFilter(); });
+  });
+  document.querySelectorAll("button[data-pprimary]").forEach(function (b) {
+    b.addEventListener("click", function () { pprimary = !pprimary; store.set("pprimary", pprimary ? "1" : "0"); applyFilter(); });
+  });
+  document.addEventListener("change", function (e) {
+    var cb = e.target.closest && e.target.closest("input[data-stat]");
+    if (cb) setStat(cb.dataset.num, cb.dataset.stat, cb.checked);
+  });
+  paintStatus();
+  window.addEventListener("hashchange", route);
+  document.getElementById("tally").addEventListener("click", function (e) {
+    var a = e.target.closest("a[data-filter], a[data-gfilter]");
+    if (!a) return;
+    e.preventDefault();
+    // A chip in the header shows exactly its own findings.
+    if (a.dataset.gfilter) { gfilter = [a.dataset.gfilter]; saveList("gfilter", gfilter); }
+    else { filter = [a.dataset.filter]; saveList("filter", filter); if (!AX) setGlance({ labels: filter.slice() }); }
+    if (current.view !== "report") { show("report"); history.replaceState(null, "", "#report"); }
+    applyFilter();
+    document.getElementById("toolbar").scrollIntoView({ block: "start" });
+  });
+  document.getElementById("expand-all").addEventListener("click", function () { setAll(true); });
+  document.getElementById("collapse-all").addEventListener("click", function () { setAll(false); });
+  buildCopyMenu();
+  document.getElementById("copyall").addEventListener("click", function () {
+    var text = fullText(false);
+    copyText(text, "Copied " + Math.round(text.length / 1000) + "k characters of Markdown");
+  });
+  document.getElementById("copyevery").addEventListener("click", function () {
+    var text = fullText(true);
+    copyText(text, "Copied every part: " + Math.round(text.length / 1000) + "k characters of Markdown");
+  });
+
+  if (!location.hash) {
+    var last = store.get("view");
+    if (last && last !== "report" && VIEWS[last]) { show(last); return; }
+  }
+  route();
+})();
+</script>

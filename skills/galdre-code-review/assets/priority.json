@@ -1,0 +1,20 @@
+{
+  "about": "How build.py computes the suggested priority of a finding. levels: the priority levels, from the highest. grid: the base rank, by Consequence and then Reached. outside: the levels of Reached that are not in the grid; such a finding gets that level, with no adjustment (a finding with Reached Unknown is an Open Question and gets no priority). adjustments: each shifts the base rank by one level (shift 1: up; shift -1: down) when every input of when has one of the values listed, no unless condition holds, and the base rank is one of base_in when that key is given. The shifts that apply are added to the base rank, and the result is kept between the lowest and the highest level. text is the sentence that the page shows for the adjustment. The inputs that when and unless may name are Consequence, Reached, Fix, Change and purpose (the purpose key of review.json: feature, fix or refactor); never Evidence. The rules of this file test Consequence, Reached and Change: Fix says how large the correction is, Evidence says whether the claim is proven, and neither changes the priority. A review may use its own copy of this file: name it in review.json as priority_rules.",
+  "levels": ["High", "Medium", "Low", "Minimal"],
+  "grid": {
+    "Severe": {"Always": "High", "Common": "High", "Rare": "High"},
+    "Wrong": {"Always": "High", "Common": "High", "Rare": "Medium"},
+    "Fragile": {"Always": "Low", "Common": "Low", "Rare": "Minimal"},
+    "Friction": {"Always": "Low", "Common": "Low", "Rare": "Minimal"},
+    "False": {"Always": "High", "Common": "High", "Rare": "Medium"},
+    "Unclear": {"Always": "Medium", "Common": "Medium", "Rare": "Low"},
+    "Untidy": {"Always": "Low", "Common": "Low", "Rare": "Minimal"}
+  },
+  "outside": {"Unsupported": "Minimal"},
+  "adjustments": [
+    {"text": "The problem occurs in the same way at the base commit (Change SAME), and the Consequence is not Severe: one level down.",
+     "when": {"Change": ["SAME"]}, "unless": {"Consequence": ["Severe"]}, "shift": -1},
+    {"text": "The change narrowed a problem that the base commit has in a wider form (Change BETTER), and the Consequence is not Severe: one level down.",
+     "when": {"Change": ["BETTER"]}, "unless": {"Consequence": ["Severe"]}, "shift": -1}
+  ]
+}

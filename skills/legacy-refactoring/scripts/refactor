@@ -1,0 +1,1125 @@
+#!/usr/bin/env python3
+"""The mechanical half of a legacy-refactoring run: what never changes from one run to the next.
+
+  refactor init [--lang clojure|typescript] [--src "PATHS"]
+                         install the commit hooks, write the oracle template, record the setup base and lint baseline
+  refactor next          print the one next step of setup, or what is due during the run
+  refactor prove-break [-f]
+                         with a deliberate break in the source paths, check that the oracle catches it, then undo
+                         the break; -f
+                         replays only the spec's fixed cases
+  refactor entity DECLARATION
+                         switch on the entity check for one entity (design/entities/<name>.clj): record its outside
+                         uses now as the baseline; from then on the gate refuses a move that raises their number
+  refactor change        after an approved behavior change in src/ that the oracle sees: check that the recording
+                         fails on it, re-record the same cases from the changed code, and say how many changed; then
+                         commit code and recording together, as Category 3, with -p "src test oracle"
+  refactor replayed      the full replay, every recorded case in a fresh JVM, and the performance oracle if there is
+                         one (oracle/perf.clj); refactor next says when it is due
+  refactor ignore PATH...
+                         let the gate ignore files the program under test writes outside src/ and test/, such as
+                         logs/, in this worktree only
+  refactor finish [--record PATH] [--audit]
+                         check the run (every commit gated, full replay passes, run record written), remove the hooks;
+                         --audit ends a run that only measured an entity: outside uses may remain
+
+The language is chosen once, by init: --lang, else clojure when deps.edn, project.clj, bb.edn or shadow-cljs.edn is at
+the root, else typescript when tsconfig.json or package.json is, else clojure. The source paths (--src) are where
+moves happen and breaks are made: default src for Clojure, and the top-level folders of tsconfig.json's "include" for
+TypeScript. The gate stages the source paths and test (`refactor paths` prints them). The entity check and the
+performance oracle are Clojure only.
+
+The gate (gated-commit.sh) calls `refactor check-move` before its checks, and `refactor check-entity`,
+`refactor token` and `refactor message` (the subject reduced to the move, the category and tool as trailers) after
+they pass; the git hooks call `refactor hook pre-commit` and `refactor hook post-commit`. A commit that did not pass the gate has no
+token, and git refuses it.
+
+State lives in the repository's git directory (refactor/state.json), one per worktree, never committed. The hooks
+live in the hooks directory that all worktrees share; they act only in a worktree with a run in progress, so the main
+checkout and other worktrees commit as usual.
+"""
+import hashlib, json, os, re, shutil, subprocess, sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+SELF = os.path.abspath(__file__)
+MIN_BREAKS = 3
+FULL_REPLAY_EVERY = 10
+TEMPLATE_MARK = ";; TEMPLATE: replace this file with the oracle spec"
+TS_TEMPLATE_MARK = "// TEMPLATE: replace this file with the oracle spec"
+CLOJURE_EXT = (".clj", ".cljc")
+TS_EXT = (".ts", ".tsx", ".mts", ".cts", ".js", ".jsx", ".mjs", ".cjs")
+
+
+def sh(*args, check=False, **kw):
+    return subprocess.run(args, capture_output=True, text=True, check=check, **kw)
+
+
+def git(*args):
+    return sh("git", *args).stdout.strip()
+
+
+def git_path(p):
+    return git("rev-parse", "--git-path", p)
+
+
+def root():
+    return git("rev-parse", "--show-toplevel")
+
+
+STATE = None
+
+
+def state_file():
+    return git_path("refactor/state.json")
+
+
+def load():
+    try:
+        return json.load(open(state_file()))
+    except FileNotFoundError:
+        return None
+
+
+def save(st):
+    os.makedirs(os.path.dirname(state_file()), exist_ok=True)
+    json.dump(st, open(state_file(), "w"), indent=1)
+
+
+def fail(msg, code=1):
+    print(msg, file=sys.stderr)
+    sys.exit(code)
+
+
+def sha256(path):
+    return hashlib.sha256(open(path, "rb").read()).hexdigest()
+
+
+def lang(st):
+    return (st or {}).get("lang", "clojure")
+
+
+def src_paths(st):
+    return (st or {}).get("src", ["src"])
+
+
+def stage_paths(st):
+    return (st or {}).get("stage", ["src", "test"])
+
+
+def in_paths(p, paths):
+    return any(p == s or p.startswith(s + "/") for s in paths)
+
+
+def spec_file(st):
+    return os.path.join(root(), "oracle", "spec.ts" if lang(st) == "typescript" else "spec.clj")
+
+
+def recording_file(st):
+    return os.path.join("oracle", "recording.jsonl" if lang(st) == "typescript" else "recording.edn")
+
+
+def detect_lang(r):
+    if any(os.path.exists(os.path.join(r, f)) for f in ("deps.edn", "project.clj", "bb.edn", "shadow-cljs.edn")):
+        return "clojure"
+    if any(os.path.exists(os.path.join(r, f)) for f in ("tsconfig.json", "package.json")):
+        return "typescript"
+    return "clojure"
+
+
+def read_jsonc(path):
+    """A JSON file that may hold comments and trailing commas, as tsconfig.json may; None when unreadable."""
+    try:
+        text = open(path).read()
+    except FileNotFoundError:
+        return None
+    text = re.sub(r'("(?:\\.|[^"\\])*")|//[^\n]*|/\*.*?\*/', lambda m: m.group(1) or "", text, flags=re.S)
+    text = re.sub(r",(\s*[}\]])", r"\1", text)
+    try:
+        return json.loads(text)
+    except ValueError:
+        return None
+
+
+def ts_default_src(r):
+    """The top-level folders that tsconfig.json's "include" names, else src."""
+    include = (read_jsonc(os.path.join(r, "tsconfig.json")) or {}).get("include") or []
+    dirs = []
+    for pattern in include:
+        top = pattern.lstrip("./").split("/", 1)[0]
+        if "/" in pattern.lstrip("./") and not any(c in top for c in "*?{[") and os.path.isdir(os.path.join(r, top)) \
+                and top not in dirs:
+            dirs.append(top)
+    return dirs or ["src"]
+
+
+def package_json(r):
+    try:
+        return json.load(open(os.path.join(r, "package.json")))
+    except (FileNotFoundError, ValueError):
+        return {}
+
+
+def package_manager(r):
+    """(the package manager's command, its lockfile), from the lockfile at the root; npm without one."""
+    for lock, pm in (("bun.lock", "bun"), ("bun.lockb", "bun"), ("pnpm-lock.yaml", "pnpm"), ("yarn.lock", "yarn"),
+                     ("package-lock.json", "npm")):
+        if os.path.exists(os.path.join(r, lock)):
+            return pm, lock
+    return "npm", "package-lock.json"
+
+
+def single_command_script(r, tool, must=""):
+    """(name, command) of the first package.json script that is one call of TOOL (no &&, ;, |), holding MUST."""
+    for name, cmd in (package_json(r).get("scripts") or {}).items():
+        if re.match(rf"^\s*{tool}(\s|$)", cmd) and not re.search(r"&&|\|\||;|\|", cmd) and must in cmd:
+            return name, cmd.strip()
+    return None
+
+
+def node_bin(r, tool):
+    p = os.path.join(r, "node_modules", ".bin", tool)
+    return p if os.path.exists(p) else None
+
+
+ESLINT_CONFIGS = ("eslint.config.js", "eslint.config.mjs", "eslint.config.cjs", "eslint.config.ts",
+                  "eslint.config.mts", "eslint.config.cts", ".eslintrc", ".eslintrc.js", ".eslintrc.cjs",
+                  ".eslintrc.json", ".eslintrc.yml", ".eslintrc.yaml")
+
+
+def ts_lint_commands(r, st):
+    """[("tsc" | "eslint", shell command)] that count TypeScript errors and eslint problems: the project's own `tsc --noEmit` and
+    `eslint` scripts when package.json has them as single commands, else tsc on tsconfig.json and eslint on the source
+    paths with the project's eslint config. Tools run from node_modules/.bin."""
+    cmds = []
+    tsc = node_bin(r, "tsc")
+    script = single_command_script(r, "tsc", "--noEmit")
+    if script and tsc:
+        cmds.append(("tsc", tsc + script[1].strip()[3:] + " --pretty false"))
+    elif os.path.exists(os.path.join(r, "tsconfig.json")) and tsc:
+        cmds.append(("tsc", f"{tsc} --noEmit --pretty false"))
+    elif os.path.exists(os.path.join(r, "tsconfig.json")):
+        fail("tsconfig.json is here but node_modules/.bin/tsc is not: install the project's dependencies first.")
+    eslint = node_bin(r, "eslint")
+    script = single_command_script(r, "eslint")
+    if script and eslint:
+        cmds.append(("eslint", eslint + script[1].strip()[6:] + " --format json"))
+    elif eslint and any(os.path.exists(os.path.join(r, c)) for c in ESLINT_CONFIGS):
+        cmds.append(("eslint", f"{eslint} --format json " + " ".join(src_paths(st))))
+    elif any(os.path.exists(os.path.join(r, c)) for c in ESLINT_CONFIGS):
+        fail("an eslint config is here but node_modules/.bin/eslint is not: install the project's dependencies first.")
+    return cmds
+
+
+def ts_lint_counts(r, st):
+    """(errors, warnings): tsc errors plus eslint errors, and eslint warnings, from ts_lint_commands."""
+    errors = warnings = 0
+    for what, cmd in ts_lint_commands(r, st):
+        res = subprocess.run(cmd, shell=True, capture_output=True, text=True, cwd=r)
+        if what == "tsc":
+            errors += len(re.findall(r"error TS\d+:", res.stdout + res.stderr))
+        else:
+            try:
+                files = json.loads(res.stdout)
+            except ValueError:
+                fail(f"could not read eslint's JSON output from `{cmd}`:\n{(res.stdout + res.stderr)[-1500:]}")
+            errors += sum(f.get("errorCount", 0) for f in files)
+            warnings += sum(f.get("warningCount", 0) for f in files)
+    return errors, warnings
+
+
+def lint_counts(st=None):
+    """(errors, warnings): clj-kondo's on src and test, or tsc's and eslint's on a TypeScript project."""
+    if lang(st) == "typescript":
+        return ts_lint_counts(root(), st)
+    r = sh("clj-kondo", "--lint", "src", "test", cwd=root())
+    lines = r.stdout.splitlines()
+    return sum(1 for l in lines if ": error:" in l), sum(1 for l in lines if ": warning:" in l)
+
+
+def current_breaks(st):
+    """Breaks proven against the current oracle spec: a new spec needs new proofs."""
+    spec = spec_file(st)
+    sha = sha256(spec) if os.path.exists(spec) else ""
+    return {b for b in st["breaks"] if b.endswith(":" + sha)}
+
+
+def active(st):
+    return st is not None and not st.get("finished")
+
+
+def worktree_hash(*tops):
+    """A hash of the files under TOPS as they are now in the working tree, tracked and untracked."""
+    files = sorted(git("ls-files", "-co", "--exclude-standard", "--", *tops).splitlines())
+    h = hashlib.sha256()
+    for f in files:
+        path = os.path.join(root(), f)
+        if os.path.isfile(path): h.update(f.encode() + b"\0" + open(path, "rb").read() + b"\0")
+    return h.hexdigest()
+
+
+def pending_change(st):
+    """The behavior change `refactor change` re-recorded, when the code and the recording are still as it left them."""
+    ch = (st or {}).get("change")
+    rec = os.path.join(root(), recording_file(st))
+    if ch and os.path.exists(rec) and ch["code"] == worktree_hash(*stage_paths(st)) and ch["recording"] == sha256(rec):
+        return ch
+
+
+# --- entities ------------------------------------------------------------------------------------------------------
+
+def entities_file():
+    return git_path("refactor/entities")
+
+
+def report_dir():
+    return git_path("refactor/entity")
+
+
+def write_entities(st):
+    os.makedirs(os.path.dirname(entities_file()), exist_ok=True)
+    open(entities_file(), "w").write("".join(d + "\n" for d in st.get("entities", {})))
+
+
+def read_report(decl):
+    """The entity check's last report for DECL, or None when the last check did not write one:
+    {"status": [...], "entity", "cases", "use"/"edge"/"open": [(ns, unit, key, calls, line, on, kinds)],
+    "unexercised": [(ns, unit, key, line, callback, far)], "untracked": [(ns, unit, key, line, far)], "note": [text]}.
+    far is "far" for a read in a namespace that neither requires the owner nor used the entity in the run, else empty."""
+    name = os.path.basename(decl)[:-len(".clj")] if decl.endswith(".clj") else os.path.basename(decl)
+    p = os.path.join(report_dir(), name + ".tsv")
+    if not os.path.exists(p):
+        return None
+    rep = {"status": [], "entity": "?", "cases": "?", "use": [], "edge": [], "open": [], "unexercised": [], "untracked": [],
+           "note": []}
+    for line in open(p).read().splitlines():
+        if not line: continue
+        tag, *fields = line.split("\t")
+        if tag == "status": rep["status"] = fields
+        elif tag in ("entity", "cases"): rep[tag] = fields[0]
+        elif tag in rep: rep[tag].append(fields if tag != "note" else fields[0])
+    return rep
+
+
+def clear_reports():
+    if os.path.isdir(report_dir()):
+        for f in os.listdir(report_dir()): os.remove(os.path.join(report_dir(), f))
+
+
+def use_text(u):
+    ns, unit, key, calls, line = u[:5]
+    kinds = " and ".join(u[6].split(",")) if len(u) > 6 and u[6] else "uses"
+    what = "iterates over every key" if key == "*" else f"{kinds} {key}"
+    return f"{ns}/{unit} {what} (line {line}, {calls} calls)"
+
+
+def is_far(row, i):
+    return len(row) > i and row[i] == "far"
+
+
+def failed_text(rep):
+    return (f"the entity check itself failed ({' '.join(rep['status'][1:])}): a fault of scripts/entity.clj, not of "
+            f"the code, so it counts nothing. Report it to the skill's author at https://github.com/galdre/skillz/issues with the stack trace that the replay "
+            f"printed.")
+
+
+def blind_text(rep):
+    return (f"with the entity check on, the replay diverged ({' '.join(rep['status'][1:])}) while the plain replay "
+            f"passes: tracking a {rep['entity']} value changed what the code does, so the check counts nothing. Look "
+            f"for code that tests the class of the value or its identity (instance?, record?, identical?, type).")
+
+
+# --- top-level forms of a Clojure file -------------------------------------------------------------------------------
+
+def top_level_forms(text):
+    """{key: form text} for each top-level form. The key is the defined name for def-like forms, else the form text's
+    hash. Strings, comments, character literals and regexes are skipped while counting brackets."""
+    forms, depth, start, i, n = {}, 0, None, 0, len(text)
+    while i < n:
+        c = text[i]
+        if c == ";":
+            j = text.find("\n", i); i = n if j < 0 else j; continue
+        if c == "\\" and i + 1 < n:
+            i += 2
+            while i < n and text[i].isalnum(): i += 1
+            continue
+        if c == '"':
+            i += 1
+            while i < n and text[i] != '"':
+                i += 2 if text[i] == "\\" else 1
+            i += 1; continue
+        if c in "([{":
+            if depth == 0: start = i
+            depth += 1
+        elif c in ")]}":
+            depth -= 1
+            if depth == 0 and start is not None:
+                form = text[start:i + 1]
+                definer = r"\(\s*(?:\S*/)?(def\S*|ns)\s+(?:\^\S+\s+)*([^\s()\[\]{}]+)(\s+[^\s()\[\]{}]+)?"
+                if text[max(0, start - 3):start].endswith(("#?", "#?@")):
+                    # a reader conditional: key it by the definition inside, (defn f ...) in #?(:clj (defn f ...))
+                    form = text[text.rfind("#", 0, start):i + 1]
+                    m = re.search(definer, form[form.index("(") + 1:])
+                else:
+                    m = re.match(definer, form)
+                if m and m.group(1) == "defmethod":     # one key per method: the dispatch value too
+                    key = f"defmethod {m.group(2)}{m.group(3) or ''}"
+                elif m:
+                    key = f"{m.group(1)} {m.group(2)}"
+                else:
+                    key = "form " + hashlib.sha1(form.encode()).hexdigest()[:10]
+                k, i2 = key, 2
+                while key in forms: key, i2 = f"{k} #{i2}", i2 + 1
+                forms[key] = form
+                start = None
+        i += 1
+    return forms
+
+
+def ts_top_level_forms(texts):
+    """[{key: statement text}] for each (path, text) in TEXTS, from ts-forms.mjs and the project's TypeScript."""
+    runner = shutil.which("node") or shutil.which("bun")
+    if not runner:
+        fail("counting the forms of a TypeScript file needs node or bun on the PATH.")
+    res = subprocess.run([runner, os.path.join(HERE, "ts-forms.mjs"), "--root", root()], capture_output=True, text=True,
+                         input=json.dumps([{"path": p, "text": t} for p, t in texts]))
+    if res.returncode != 0:
+        fail("ts-forms.mjs failed:\n" + res.stderr[-1500:])
+    return json.loads(res.stdout)
+
+
+# Test files, by the names the common runners look for (bun, jest, vitest, node --test, clojure.test): a.test.ts,
+# a.spec.tsx, a_test.mjs, src/__tests__/a.ts, a_test.clj.
+TEST_FILE = re.compile(r"(^|/)__tests__/|[._](test|spec)\.(" + "|".join(e[1:] for e in TS_EXT) + r")$|_test\.cljc?$")
+
+
+def is_test_file(path):
+    return bool(TEST_FILE.search(path))
+
+
+def changed_forms(paths):
+    """Top-level forms the working tree changed against HEAD, in Clojure, TypeScript and JavaScript files under
+    PATHS. Test files do not count: a category 2 move commits the test that proves it, beside the source or not."""
+    files = [f for f in git("diff", "--name-only", "HEAD", "--", *paths).splitlines()
+             + git("ls-files", "--others", "--exclude-standard", "--", *paths).splitlines()
+             if f.endswith(CLOJURE_EXT + TS_EXT) and not is_test_file(f)]
+    out, ts_files = [], []
+    for f in sorted(set(files)):
+        old = sh("git", "show", f"HEAD:{f}", cwd=root()).stdout if sh("git", "cat-file", "-e", f"HEAD:{f}", cwd=root()).returncode == 0 else ""
+        p = os.path.join(root(), f)
+        new = open(p).read() if os.path.exists(p) else ""
+        if f.endswith(TS_EXT):
+            ts_files.append((f, old, new)); continue
+        a, b = top_level_forms(old), top_level_forms(new)
+        out += [f"{f}: {k}" for k in sorted(set(a) | set(b)) if a.get(k) != b.get(k)]
+    if ts_files:
+        forms = ts_top_level_forms([(f, t) for f, old, new in ts_files for t in (old, new)])
+        for i, (f, _, _) in enumerate(ts_files):
+            a, b = forms[2 * i], forms[2 * i + 1]
+            out += [f"{f}: {k}" for k in sorted(set(a) | set(b)) if a.get(k) != b.get(k)]
+    return out
+
+
+# --- commands ------------------------------------------------------------------------------------------------------
+
+SPEC_TEMPLATE = TEMPLATE_MARK + """ (references/verification.md, "The recorded oracle").
+(ns oracle.spec
+  (:require [clojure.test.check.generators :as gen]
+            [contract.recording :refer [attempt]]))
+
+;; cases: a generator of one case, as plain data.
+(def cases (gen/return {}))
+
+;; observe: run the code on one case; return everything a caller can observe, as data.
+(defn observe [case]
+  {:result (attempt (fn [] nil))})
+"""
+
+TS_SPEC_TEMPLATE = TS_TEMPLATE_MARK + """ (references/verification.md, "The recorded oracle").
+import fc from "fast-check";
+
+type Attempt = (f: () => unknown, options?: { messages?: boolean }) => Promise<unknown>;
+
+// cases: a fast-check arbitrary of one case, as plain data.
+export const cases = fc.constant({});
+
+// fixed (optional): hand-chosen cases, recorded before the generated ones.
+export const fixed: unknown[] = [];
+
+// observe: run the code on one case; return everything a caller can observe, as data.
+export async function observe(c: unknown, { attempt }: { attempt: Attempt }) {
+  return { result: await attempt(() => undefined) };
+}
+"""
+
+HOOK = """#!/bin/sh
+# Installed by legacy-refactoring's `refactor init`; removed by `refactor finish`.
+exec python3 "{self}" hook {name} "$@"
+"""
+
+EXCLUDES = {"clojure": ("run.log", ".agent-records/", ".cpcache/", ".clj-kondo/.cache/", ".lsp/.cache/"),
+            "typescript": ("run.log", ".agent-records/", ".eslintcache", "*.tsbuildinfo")}
+
+
+def cmd_init(*args):
+    r = root()
+    st = load() or {}
+    opts = dict(zip(args[::2], args[1::2]))
+    if set(opts) - {"--lang", "--src"} or len(args) % 2:
+        fail('usage: refactor init [--lang clojure|typescript] [--src "PATHS"]', 2)
+    if opts.get("--lang", "clojure") not in ("clojure", "typescript"):
+        fail("--lang is clojure or typescript", 2)
+    hooks = git_path("hooks")
+    os.makedirs(hooks, exist_ok=True)
+    for name in ("pre-commit", "post-commit"):
+        p = os.path.join(hooks, name)
+        if os.path.exists(p) and "legacy-refactoring" not in open(p).read():
+            os.rename(p, p + ".before-refactor")
+        open(p, "w").write(HOOK.format(self=SELF, name=name)); os.chmod(p, 0o755)
+    if st.get("finished"):
+        # proofs are keyed by the spec's hash, so they still hold for an unchanged spec; the entity check is off
+        # until `refactor entity` switches it on again
+        st = {"breaks": st.get("breaks", [])}
+        write_entities({"entities": {}})
+        retire_gate_check()   # in case the finished run's stored check is still in place
+    st.setdefault("lang", opts.get("--lang") or detect_lang(r))
+    if "--src" in opts:
+        st["src"] = opts["--src"].split()
+    elif lang(st) == "typescript":
+        st.setdefault("src", ts_default_src(r))
+    if "src" in st:
+        st["stage"] = st["src"] + [p for p in ("test",) if p not in st["src"] and (lang(st) == "clojure"
+                                                                                    or os.path.isdir(os.path.join(r, p)))]
+    exclude = git_path("info/exclude")
+    os.makedirs(os.path.dirname(exclude), exist_ok=True)
+    have = open(exclude).read().splitlines() if os.path.exists(exclude) else []
+    with open(exclude, "a") as f:
+        for line in EXCLUDES[lang(st)]:
+            if line not in have: f.write(line + "\n")
+    write_template(st)
+    st.setdefault("setup_base", git("rev-parse", "HEAD"))
+    st.setdefault("breaks", []); st.setdefault("gated", []); st.setdefault("full_replay_at", 0)
+    st.setdefault("entities", {})
+    st["lint_errors"], st["lint_warnings"] = lint_counts(st)
+    save(st)
+    if lang(st) == "typescript":
+        how = "; ".join(f"`{cmd}`" for _, cmd in ts_lint_commands(r, st)) or "no tsc or eslint found"
+        print(f"initialized for TypeScript: hooks installed, setup base {st['setup_base'][:8]}, source paths "
+              f"{' '.join(src_paths(st))}, the gate stages {' '.join(stage_paths(st))}. {st['lint_errors']} tsc and "
+              f"eslint errors and {st['lint_warnings']} eslint warnings now (neither may go up), counted by {how}.")
+    else:
+        print(f"initialized: hooks installed, setup base {st['setup_base'][:8]}, {st['lint_errors']} lint errors and "
+              f"{st['lint_warnings']} warnings now (neither may go up).")
+    cmd_next()
+
+
+def write_template(st):
+    """Writes the spec template unless the spec exists. A TypeScript template waits until fast-check is installed and
+    committed: an untracked oracle/ would stop the gate from committing fast-check."""
+    spec = spec_file(st)
+    if os.path.exists(spec) or (lang(st) == "typescript" and not has_fast_check(root())):
+        return
+    os.makedirs(os.path.dirname(spec), exist_ok=True)
+    open(spec, "w").write(TS_SPEC_TEMPLATE if lang(st) == "typescript" else SPEC_TEMPLATE)
+
+
+def has_fast_check(r):
+    """Whether fast-check is installed and declared in the committed package.json."""
+    try:
+        deps = json.loads(sh("git", "show", "HEAD:package.json", cwd=r).stdout or "{}")
+    except ValueError:
+        deps = {}
+    declared = any("fast-check" in (deps.get(k) or {}) for k in ("dependencies", "devDependencies"))
+    d = r
+    while True:
+        if os.path.exists(os.path.join(d, "node_modules", "fast-check", "package.json")):
+            return declared
+        if os.path.dirname(d) == d:
+            return False
+        d = os.path.dirname(d)
+
+
+def ts_check_hint(r):
+    """The gate's check for a TypeScript project: its format check and its tests, from package.json's scripts where it
+    has them. The tests run through the project's test script (`bun run test`, not bun's own `bun test`), so the gate
+    runs every test the project runs. tsc and eslint stay out: check-move counts their errors and warnings against the
+    baseline."""
+    pm, _ = package_manager(r)
+    scripts = package_json(r).get("scripts") or {}
+    parts = [f"{pm} run {name}" for name, cmd in scripts.items()
+             if re.match(r"^\s*(prettier|oxfmt|biome)\b", cmd) and "check" in cmd and not re.search(r"&&|;|\|", cmd)][:1]
+    parts.append(f"{pm} run test" if "test" in scripts else "<the project's tests>")
+    return " && ".join(parts)
+
+
+def gate_check():
+    return git_path("gate-check")
+
+
+def retire_gate_check():
+    """Moves the stored check aside: it belongs to one run. Its commands name this skill's scripts by path, and the
+    skill can move between runs. `refactor next` shows it when it asks for the next run's check."""
+    if os.path.exists(gate_check()):
+        os.replace(gate_check(), gate_check() + ".previous")
+
+
+def previous_check_text():
+    p = gate_check() + ".previous"
+    return (f" The previous run's check was `{open(p).read().strip()}`; its paths may be out of date."
+            if os.path.exists(p) else "")
+
+
+def setup_step(st):
+    """The first unmet setup step, as (done?, message)."""
+    r = root()
+    G = os.path.join(HERE, "gated-commit.sh"); O = os.path.join(HERE, "oracle.sh")
+    if not active(st):
+        return f"run `{SELF} init`"
+    ts = lang(st) == "typescript"
+    if ts and not has_fast_check(r):
+        pm, lock = package_manager(r)
+        add = {"bun": "bun add -d", "pnpm": "pnpm add -D", "yarn": "yarn add -D"}.get(pm, "npm install -D")
+        return (f"the oracle's generators need fast-check: `{add} fast-check`, then commit it through the gate: "
+                f'`{G} -p "package.json {lock}" true "test: add fast-check for the oracle"`.')
+    spec = spec_file(st)
+    if ts and (not os.path.exists(spec) or TS_TEMPLATE_MARK in open(spec).read()):
+        return ("write oracle/spec.ts: `cases` (a fast-check arbitrary of one case), `observe` (run the code, return "
+                "what a caller can observe) and, optionally, `fixed`. The template is there; references/verification.md "
+                "has an example.")
+    if not os.path.exists(spec) or TEMPLATE_MARK in open(spec).read():
+        return ("write oracle/spec.clj: `cases` (a generator of one case) and `observe` (run the code, return what a "
+                "caller can observe). The template is there; references/verification.md has an example.")
+    rec, sha = os.path.join(r, recording_file(st)), os.path.join(r, "oracle", "spec.sha256")
+    if not os.path.exists(rec) or not os.path.exists(sha) or open(sha).read().strip() != sha256(spec):
+        base = sh(O, "base", cwd=r)
+        head = git("rev-parse", "--short", "HEAD")
+        source = ("" if base.returncode != 0 else
+                  f" It records from {base.stdout.strip()}, HEAD." if base.stdout.strip() == head else
+                  f" It records from {base.stdout.strip()}, the commit of the recording this run made, not HEAD "
+                  f"({head}); `-b HEAD` records from HEAD.")
+        return (f"record the oracle from the original code: `{O} record -n 1000`.{source} When one case takes seconds, "
+                f"use a small -n, such as -n 20: the spec's fixed cases are recorded first, whatever N.")
+    if len(current_breaks(st)) < MIN_BREAKS:
+        return (f"prove the oracle can fail ({len(current_breaks(st))} of {MIN_BREAKS} breaks against this spec): make one deliberate break "
+                f"in {' or '.join(p + '/' for p in src_paths(st))} (an operator, a boundary, a dropped effect), then run `{SELF} prove-break` (`{SELF} prove-break -f`"
+                f" to replay only the fixed cases, when each case is slow). It undoes the break.")
+    if not os.path.exists(gate_check()) and ts:
+        return (f'store the gate\'s check: `{G} -c "{ts_check_hint(r)} && {O} replay -n 50"` (`{O} replay -f` when '
+                f'the spec has fixed cases because each case is slow). tsc and eslint are checked apart: their errors '
+                f'and warnings may not go up from the count at init.' + previous_check_text())
+    if not os.path.exists(gate_check()):
+        cljs = any(f.endswith((".cljs", ".cljc")) for f in git("ls-files", "--", "src").splitlines())
+        return (f'store the gate\'s check: `{G} -c "<the project\'s tests>'
+                + (" && <the project's ClojureScript tests>" if cljs else "")
+                + f' && {O} replay -n 50"` (`{O} replay -f` when the spec has fixed cases because each case is slow). '
+                f'Lint is checked apart: errors and warnings may not go up from the count at init.'
+                + (" This project has .cljc or .cljs files: the oracle runs only the Clojure side, so the ClojureScript "
+                   "tests are the per-move check of the rest (references/verification.md, \"ClojureScript\")." if cljs else "")
+                + previous_check_text())
+    if os.path.exists(os.path.join(r, "oracle", "perf.clj")) and not os.path.exists(os.path.join(r, "oracle", "perf.edn")):
+        return (f"record the performance oracle from the original code: `{O} perf record`. It times each shape in "
+                f"oracle/perf.clj against a fixed reference, on the commit the recording came from.")
+    if sh("git", "ls-files", "--error-unmatch", recording_file(st), cwd=r).returncode != 0 or (
+            git("status", "--porcelain", "--", "oracle") and not pending_change(st)):
+        return f'commit the oracle through the gate: `{G} -p oracle "test: record the oracle from the original code"`'
+    return None
+
+
+def replay_due(st):
+    since = len(st["gated"]) - st.get("full_replay_at", 0)
+    if since >= FULL_REPLAY_EVERY:
+        return (f"{since} gated commits since the last full replay: run `{SELF} replayed` (every recorded case, fresh "
+                f"{'process' if lang(st) == 'typescript' else 'JVM'}). On a failure, bisect the commits since then.")
+
+
+def cmd_due():
+    """Called by the gate after each commit: print what is due, if anything."""
+    st = load()
+    if active(st) and replay_due(st):
+        print("due: " + replay_due(st))
+
+
+def cmd_next():
+    st = load()
+    if active(st):
+        write_template(st)
+    step = setup_step(st)
+    if step:
+        print("next: " + step); return
+    if replay_due(st):
+        print("next: " + replay_due(st)); return
+    for decl in st.get("entities", {}):
+        rep = read_report(decl)
+        if rep and rep["status"][:1] == ["diverged"]:
+            print(f"next: {decl}: " + blind_text(rep)); return
+        if rep and rep["status"][:1] == ["failed"]:
+            print(f"next: {decl}: " + failed_text(rep)); return
+        if rep and rep["use"]:
+            print(f"next: {len(rep['use'])} outside uses of {rep['entity']} remain (as of the last check). Move one "
+                  f"behind an operation of the owner that answers what the caller asks, in one move: "
+                  f"{use_text(rep['use'][0])}. A getter per key, such as (line-status line), only moves the use. When "
+                  f"a key is part of what the entity is for its callers, declare it in :open-keys with the reason.")
+            return
+    print(f'ready: make one move, then `{os.path.join(HERE, "gated-commit.sh")} "Category N: <move> (<tool> | by hand)"`. '
+          f"When the next improvement is a behavior change or a design decision, run `{SELF} finish`.")
+
+
+def cmd_ignore(*paths):
+    """Adds PATHS to this worktree's list of paths the gate ignores (git's info/exclude is shared by every worktree)."""
+    if not paths: fail("usage: refactor ignore PATH...", 2)
+    f = git_path("refactor/ignore")
+    os.makedirs(os.path.dirname(f), exist_ok=True)
+    have = open(f).read().splitlines() if os.path.exists(f) else []
+    for p in paths:
+        p = os.path.relpath(os.path.abspath(p), root()).rstrip("/")
+        guarded = stage_paths(load()) + ["oracle"]
+        if p.startswith("..") or in_paths(p, guarded):
+            fail(f"{p}: the gate may ignore only paths outside {', '.join(q + '/' for q in guarded[:-1])} and oracle/, "
+                 f"inside the worktree.")
+        if p not in have: have.append(p)
+    open(f, "w").write("".join(p + "\n" for p in have))
+    print("the gate ignores, in this worktree: " + ", ".join(have))
+
+
+def cmd_prove_break(*args):
+    if args not in ((), ("-f",)): fail("usage: refactor prove-break [-f]", 2)
+    st = load()
+    if not active(st): fail(f"run `{SELF} init` first")
+    r = root()
+    src = src_paths(st)
+    diff = sh("git", "diff", "--", *src, cwd=r).stdout
+    if not diff:
+        fail(f"no change in {' or '.join(p + '/' for p in src)}: make one deliberate break first (an operator, a "
+             f"boundary, a dropped effect)")
+    res = sh(os.path.join(HERE, "oracle.sh"), "replay", *args, cwd=r)
+    sh("git", "checkout", "--", *src, cwd=r)
+    if res.returncode == 0:
+        fail("the oracle did NOT catch this break (the break is undone). Strengthen the generators, usually at a "
+             "boundary value, record again, and repeat.")
+    if "ORACLE-DIVERGED" not in res.stdout:
+        fail("the replay failed without a divergence, so this proves nothing about the oracle (the break is undone). "
+             "Its output:\n" + (res.stdout + res.stderr)[-1500:])
+    print(next(l for l in res.stdout.splitlines() if "ORACLE-DIVERGED" in l))
+    h = hashlib.sha256(diff.encode()).hexdigest() + ":" + sha256(spec_file(st))
+    if h not in st["breaks"]: st["breaks"].append(h)
+    save(st)
+    print(f"caught, and undone: {len(current_breaks(st))} of {MIN_BREAKS} distinct breaks proven against this spec.")
+    cmd_next()
+
+
+# A rename of a top-level name: clojure-lsp has the operation, and it touches every call site.
+VAR_RENAME = re.compile(r"\brename\s+(?:(?:private|public)\s+)?(var|fn|function|defn|macro|namespace|ns|protocol)\b", re.I)
+# The same for TypeScript: the language service renames a declaration and every reference to it.
+TS_RENAME = re.compile(r"\brename\s+(?:(?:private|public|exported)\s+)?(function|class|type|interface|enum|const|"
+                       r"variable|export|method|property|namespace|module)\b", re.I)
+
+# Up to two labels come first: one the task asks for ("refactor: ", "docs: ", "chore(billing): "), and "batch: ".
+SUBJECT = re.compile(r"^(?P<label>(?:[a-z][a-z-]*(?:\([^)]*\))?!?:\s*){0,2})Category (?P<n>[123]): (?P<move>.+)"
+                     r"\((?P<tool>by hand[^)]*|[^)]+)\)\s*$")
+CATEGORY_NAMES = {"1": "safe anywhere", "2": "safe in this context", "3": "behavior change"}
+
+
+def commit_message(message):
+    """The message the gate commits: the move alone as the subject, and the category and the tool as trailers, so that
+    the one-line history reads by substance. A message not in the gate's form is kept as it is."""
+    lines = message.splitlines() or [""]
+    m = SUBJECT.match(lines[0])
+    if not m: return message
+    body = "\n".join(lines[1:]).strip("\n")
+    trailers = (f"Move: {CATEGORY_NAMES[m['n']]} (category {m['n']})\n"
+                f"Made-with: {m['tool'].strip()}")
+    ch = pending_change(load()) if m["n"] == "3" else None
+    if ch:
+        trailers += f"\nOracle: re-recorded from this commit's code; {ch['changed']} of {ch['cases']} recorded cases changed"
+    return f"{m['label'] or ''}{m['move'].strip()}\n\n" + (body + "\n\n" if body else "") + trailers
+
+
+def cmd_message(message):
+    """Prints the message the gate commits for MESSAGE (see commit_message)."""
+    print(commit_message(message))
+
+
+def cmd_check_move(message, *paths):
+    """Structural checks of a move before the gate runs the slow ones. Prints every problem; exits 1 on any."""
+    st = load()
+    if not active(st): fail(f"run `{SELF} init` first")
+    clear_reports()   # the gate's check writes fresh ones; check-entity reads only those
+    step = setup_step(st)
+    paths = paths or tuple(stage_paths(st))
+    in_src = [p for p in paths if in_paths(p, src_paths(st))]
+    touches_src = bool(in_src) and bool(git("status", "--porcelain", "--", *in_src))
+    ts = lang(st) == "typescript"
+    rename = TS_RENAME if ts else VAR_RENAME
+    problems = []
+    if step and touches_src:
+        problems.append("setup is not finished, so no move can be committed yet. next: " + step)
+    subject = message.splitlines()[0] if message else ""
+    if touches_src:
+        if not SUBJECT.match(subject):
+            problems.append('the subject must read "Category N: <move> (<tool>)" or "... (by hand)", optionally '
+                            'after a label such as "refactor: ", "docs: " or "docs: batch: ". Example: "Category 1: extract line-tax (by hand)".')
+        if rename.search(subject) and re.search(r"by hand", subject) \
+                and not re.search(r"refus", subject):
+            if ts:
+                problems.append(f"a rename of a declaration has a tool: `node {os.path.join(HERE, 'ts-refactor.mjs')} "
+                                f"rename FILE LINE:COL NEW-NAME`, the TypeScript language service's rename. Use it, or "
+                                f"say in the parentheses why it refused (\"by hand; ts-refactor refused: ...\").")
+            else:
+                problems.append("a var or namespace rename has a tool: `clojure-lsp rename --from ns/old --to ns/new "
+                                "--project-root .`. Use it, or say in the parentheses why it refused (\"by hand; clojure-lsp "
+                                "refused: ...\").")
+        if any(p == "oracle" or p.startswith("oracle/") for p in paths) and git("status", "--porcelain", "--",
+                                                                                recording_file(st)):
+            m = SUBJECT.match(subject)
+            if not (m and m["n"] == "3" and pending_change(st)):
+                problems.append(f"this commit changes the code and the oracle's recording together, which only an "
+                                f"approved behavior change does: make the change in "
+                                f"{' or '.join(p + '/' for p in src_paths(st))}, run `{SELF} change`, and commit "
+                                f"both as \"Category 3: <the change> (<tool>)\" with "
+                                f"-p \"{' '.join(stage_paths(st))} oracle\".")
+        forms = changed_forms(in_src)
+        broad = rename.search(subject) or re.search(r"\b(batch|move\b.*\b(to|into)\b|replace .* cop(y|ies))",
+                                                        subject, re.I)
+        limit = 3 if re.search(r"\bextract\b", subject, re.I) else 2
+        if len(forms) > limit and not broad:
+            problems.append(f"this commit changes {len(forms)} top-level forms; one move changes at most {limit} "
+                            f"unless the subject names a batch of one kind of move (\"batch: ...\"), a rename, a move "
+                            f"between namespaces, or replacing copies. Split it, or name the batch:\n    "
+                            + "\n    ".join(forms))
+    r = root()
+    spec, sha = spec_file(st), os.path.join(r, "oracle", "spec.sha256")
+    if os.path.exists(sha) and os.path.exists(spec) and open(sha).read().strip() != sha256(spec):
+        problems.append(f"{os.path.relpath(spec, r)} changed since it was recorded: run "
+                        f"`{os.path.join(HERE, 'oracle.sh')} record`.")
+    if touches_src:
+        errors, warnings = lint_counts(st)
+        tool = ("tsc and eslint", "eslint") if ts else ("clj-kondo", "clj-kondo")
+        if errors > st.get("lint_errors", errors):
+            problems.append(f"{tool[0]} errors went up from {st['lint_errors']} to {errors}: fix them in this move.")
+        if warnings > st["lint_warnings"]:
+            problems.append(f"{tool[1]} warnings went up from {st['lint_warnings']} to {warnings}: fix them in this move.")
+    if problems:
+        print("The gate refuses this commit:\n- " + "\n- ".join(problems), file=sys.stderr); sys.exit(1)
+
+
+def touches(paths, top):
+    sel = [p for p in paths if p == top or p.startswith(top + "/")]
+    return bool(sel) and bool(git("status", "--porcelain", "--", *sel))
+
+
+def cmd_check_entity(message, *paths):
+    """The ratchet, called by the gate after its checks pass: a move may not raise an entity's outside uses."""
+    st = load()
+    ents = (st or {}).get("entities") or {}
+    if not ents: return
+    paths = paths or tuple(stage_paths(st))
+    moves_code = any(touches(paths, p) for p in src_paths(st))
+    problems = []
+    for decl, info in ents.items():
+        rep = read_report(decl)
+        if rep is None:
+            problems.append(f"the gate's check did not run the entity check for {decl}: the stored check must run "
+                            f"`{os.path.join(HERE, 'oracle.sh')} replay`, which runs it.")
+        elif rep["status"][:1] == ["diverged"]:
+            problems.append(f"{decl}: " + blind_text(rep) + " Undo the move, or make it without that code.")
+        elif rep["status"][:1] == ["failed"]:
+            problems.append(f"{decl}: " + failed_text(rep))
+        else:
+            n, base = len(rep["use"]), info["baseline"]
+            if moves_code and n > base:
+                before = {tuple(u[:3]) for u in info.get("uses", [])}
+                new = [u for u in rep["use"] if tuple(u[:3]) not in before] or rep["use"]
+                problems.append(f"outside uses of {rep['entity']} went up from {base} to {n}. Callers outside the owner "
+                                f"use its operations, not its keys:\n    " + "\n    ".join(map(use_text, new)))
+            info["pending"] = {"baseline": min(base, n) if moves_code else n, "uses": [u[:3] for u in rep["use"]]}
+            print(f"entity {rep['entity']}: {n} outside uses (was {base}) over {rep['cases']} cases")
+    if problems:
+        print("The gate refuses this commit:\n- " + "\n- ".join(problems), file=sys.stderr); sys.exit(1)
+    save(st)
+
+
+def cmd_entity(decl=None):
+    """Switches on the entity check for one declaration and records its baseline."""
+    st = load()
+    if not active(st): fail(f"run `{SELF} init` first")
+    if decl is None: fail("usage: refactor entity design/entities/<name>.clj", 2)
+    if lang(st) == "typescript":
+        fail("the entity check runs inside the Clojure oracle (entity.clj); it has no TypeScript version. Count a "
+             "TypeScript entity's outside uses by reading, and say so in the run record.")
+    step = setup_step(st)
+    if step: fail("finish the setup first. next: " + step)
+    r = root()
+    rel = os.path.relpath(os.path.abspath(decl), r)
+    if not os.path.isfile(os.path.join(r, rel)) or rel.startswith(".."):
+        fail(f"{decl}: no such declaration in this worktree (references/entities.md has the format).")
+    if " " in rel: fail(f"{rel}: a declaration path may not contain spaces.")
+    check = open(git_path("gate-check")).read().strip()
+    ents = st.setdefault("entities", {})
+    ents[rel] = {"baseline": None}
+    write_entities(st); clear_reports()
+    res = subprocess.run(["sh", "-c", check], cwd=r, capture_output=True, text=True)
+    rep = read_report(rel)
+    bad = None
+    if rep and rep["status"][:1] == ["failed"]:
+        bad = failed_text(rep) + "\n" + (res.stdout + res.stderr)[-3000:]
+    elif res.returncode != 0:
+        bad = "the gate's check fails with the entity check on:\n" + (res.stdout + res.stderr)[-3000:]
+    elif rep is None:
+        bad = f"the gate's check did not run the entity check: it must run `{os.path.join(HERE, 'oracle.sh')} replay`."
+    elif rep["status"][:1] == ["diverged"]:
+        bad = (blind_text(rep) + " The ratchet cannot work for this entity until that code changes; list its uses "
+               "from the static report instead (references/entities.md).")
+    if bad:
+        del ents[rel]; write_entities(st); save(st)
+        name = os.path.basename(rel)[:-len(".clj")]
+        src, kept = os.path.join(report_dir(), name + ".tsv"), git_path(f"refactor/entity-refused/{name}.tsv")
+        if os.path.exists(src):
+            # the next gate run clears the reports; the static rows are what is left to read
+            os.makedirs(os.path.dirname(kept), exist_ok=True); shutil.copy(src, kept)
+            bad += f"\nThe check's report, with its static rows, is kept in {kept}."
+        fail(bad)
+    ents[rel] = {"baseline": len(rep["use"]), "uses": [u[:3] for u in rep["use"]]}
+    save(st)
+    out = res.stdout
+    print(out[out.find("ENTITY "):out.find("ORACLE-PASSED")].rstrip() if "ENTITY " in out else "")
+    commit = (f' Commit the declaration: `{os.path.join(HERE, "gated-commit.sh")} -p {os.path.dirname(rel) or "."} '
+              f'"test: declare {rep["entity"]}"`.') if git("status", "--porcelain", "--", rel) else ""
+    print(f"\nentity check on for {rep['entity']}: baseline {len(rep['use'])} outside uses over {rep['cases']} cases. "
+          f"The gate now refuses a move that raises the number, and `finish` refuses while any remains." + commit)
+    cmd_next()
+
+
+def cmd_token():
+    """Called by the gate after its checks pass and the move is staged: allow exactly this tree to be committed."""
+    st = load()
+    open(git_path("refactor/token"), "w").write(git("write-tree"))
+    if any(os.path.exists(os.path.join(root(), p)) for p in src_paths(st)):
+        errors, warnings = lint_counts(st)
+        st["lint_errors"] = min(st.get("lint_errors", errors), errors)
+        st["lint_warnings"] = min(st["lint_warnings"], warnings)
+    for info in st.get("entities", {}).values():
+        if "pending" in info:
+            info["baseline"], info["uses"] = info["pending"]["baseline"], info["pending"]["uses"]
+            del info["pending"]
+    save(st)
+
+
+def cmd_change():
+    """An approved behavior change that the oracle sees: prove the recording fails on it, re-record the same cases from
+    the changed code, and count the cases whose observation changed."""
+    st = load()
+    if not active(st): fail(f"run `{SELF} init` first")
+    step = setup_step(st)
+    if step: fail("setup is not finished. next: " + step)
+    r, O = root(), os.path.join(HERE, "oracle.sh")
+    rec = os.path.join(r, recording_file(st))
+    rec_name = recording_file(st)
+    src = " or ".join(p + "/" for p in src_paths(st))
+    if not git("status", "--porcelain", "--", *src_paths(st)):
+        fail(f"nothing changed in {src}: make the approved behavior change first, then run this.")
+    if git("status", "--porcelain", "--", "oracle"):
+        fail(f"oracle/ differs from the last commit. Restore it (`git restore --staged --worktree -- oracle`), "
+             f"then run `{SELF} change` again: it re-records from the recording that is committed.")
+    old = open(rec).read().splitlines()
+    res = sh(O, "replay", cwd=r)
+    if res.returncode == 0 and "ORACLE-PASSED" in res.stdout:
+        print("the committed recording passes on the changed code: the oracle does not see this change, so it needs no "
+              "new recording. Commit it through the gate as \"Category 3: <the change> (<tool>)\". If callers can see "
+              "the change, the spec's observe misses it: say so in the run record.")
+        return
+    if "ORACLE-DIVERGED" not in res.stdout:
+        print((res.stdout + res.stderr)[-2000:]); fail("the replay did not run to a divergence: fix what stops it first.")
+    rr = sh(O, "record", "-w", cwd=r)
+    if rr.returncode != 0:
+        print((rr.stdout + rr.stderr)[-2000:]); fail("re-recording failed; nothing changed in oracle/ is kept.")
+    new = open(rec).read().splitlines()
+    changed = [i for i, (a, b) in enumerate(zip(old[1:], new[1:])) if a != b]
+    st["change"] = {"code": worktree_hash(*stage_paths(st)), "recording": sha256(rec),
+                    "changed": len(changed), "cases": len(new) - 1}
+    save(st)
+    stage = stage_paths(st)
+    print(f"{len(changed)} of {len(new) - 1} recorded cases changed (the first at row {changed[0] + 1 if changed else '-'}"
+          f" of {rec_name}). Read a few in `git diff -- {rec_name}` and check each is the approved "
+          f"change. Then commit code and recording together:\n"
+          f'    {os.path.join(HERE, "gated-commit.sh")} -p "{" ".join(stage)} oracle" "Category 3: <the change> (<tool>)"\n'
+          f"A further edit to {', '.join(p + '/' for p in stage)} or the recording before that commit needs "
+          f"`{SELF} change` again.")
+
+
+def perf_check():
+    """With a performance oracle (oracle/perf.clj), its check on the working tree: None when it passes, else why not."""
+    if not os.path.exists(os.path.join(root(), "oracle", "perf.clj")): return None
+    res = sh(os.path.join(HERE, "oracle.sh"), "perf", "check", cwd=root())
+    if res.returncode == 0 and "PERF-PASSED" in res.stdout: return None
+    return ("the performance oracle fails: a shape is slower than at the original commit beyond the tolerance. Bisect "
+            "the commits since the last full replay, with `oracle.sh perf check` at each:\n"
+            + (res.stdout + res.stderr)[-1500:])
+
+
+def cmd_replayed():
+    st = load()
+    res = sh(os.path.join(HERE, "oracle.sh"), "replay", cwd=root())
+    if res.returncode != 0:
+        print(res.stdout[-2000:]); fail("the full replay failed: bisect the commits since the last full replay.")
+    perf = perf_check()
+    if perf: fail(perf)
+    st["full_replay_at"] = len(st["gated"]); save(st)
+    print(res.stdout.strip().splitlines()[-1] if res.stdout.strip() else "full replay passed")
+
+
+def cmd_hook(name, *args):
+    if not active(load()):
+        # no run in this worktree: the hooks are shared by all worktrees, so pass on to the project's own hook
+        saved = os.path.join(git_path("hooks"), name + ".before-refactor")
+        sys.exit(subprocess.run([saved, *args]).returncode if os.path.exists(saved) else 0)
+    if name == "pre-commit":
+        tok = git_path("refactor/token")
+        ok = os.path.exists(tok) and open(tok).read().strip() == git("write-tree")
+        if os.path.exists(tok): os.remove(tok)
+        if ok:
+            open(git_path("refactor/approved"), "w").write(git("write-tree"))
+        if not ok:
+            fail(f'Commit through the gate: {os.path.join(HERE, "gated-commit.sh")} "<subject>". It runs the checks '
+                 f"and then commits; a plain `git commit` is refused during a legacy-refactoring run.")
+        saved = os.path.join(git_path("hooks"), "pre-commit.before-refactor")
+        if os.path.exists(saved): sys.exit(subprocess.run([saved, *args]).returncode)
+    elif name == "post-commit":
+        # Only a commit the pre-commit hook approved counts as gated: --no-verify skips pre-commit, not post-commit.
+        st, ap = load(), git_path("refactor/approved")
+        approved = os.path.exists(ap) and open(ap).read().strip() == git("rev-parse", "HEAD^{tree}")
+        if os.path.exists(ap): os.remove(ap)
+        if st is not None and approved:
+            st["gated"].append(git("rev-parse", "HEAD")); st.pop("change", None); save(st)
+        saved = os.path.join(git_path("hooks"), "post-commit.before-refactor")
+        if os.path.exists(saved): subprocess.run([saved, *args])
+
+
+def other_runs():
+    """Worktrees other than this one with a run in progress."""
+    here, out = os.path.realpath(root()), []
+    for line in git("worktree", "list", "--porcelain").splitlines():
+        if line.startswith("worktree ") and os.path.realpath(line[9:]) != here:
+            wt = line[9:]
+            f = sh("git", "-C", wt, "rev-parse", "--path-format=absolute", "--git-path", "refactor/state.json").stdout.strip()
+            try:
+                if active(json.load(open(f))): out.append(wt)
+            except (OSError, ValueError):
+                pass
+    return out
+
+
+def cmd_finish(*args):
+    st = load()
+    if not active(st): fail("no run to finish: `refactor init` was never run here.")
+    args = list(args)
+    audit = "--audit" in args
+    if audit: args.remove("--audit")
+    record = args[1] if len(args) == 2 and args[0] == "--record" else None
+    if args and not record: fail("usage: refactor finish [--record PATH] [--audit]", 2)
+    r = root(); problems = []
+    ents = st.get("entities", {})
+    decl_dirs = sorted({os.path.dirname(d) or "." for d in ents})
+    stage = stage_paths(st)
+    dirty = git("status", "--porcelain", "--", *stage, "oracle", *decl_dirs)
+    if dirty:
+        fail(f"Not finished: {', '.join(p + '/' for p in stage)}, oracle/ or a declaration has uncommitted changes. "
+             f"Commit them through the gate, or revert them:\n" + dirty)
+    clear_reports()
+    commits = git("rev-list", "--reverse", f"{st['setup_base']}..HEAD").split()
+    ungated = [c for c in commits if c not in st["gated"]]
+    if ungated:
+        problems.append("these commits bypassed the gate (for example with --no-verify):\n    "
+                        + "\n    ".join(git("log", "-1", "--format=%h %s", c) for c in ungated))
+    res = sh(os.path.join(HERE, "oracle.sh"), "replay", cwd=r)
+    if res.returncode != 0:
+        problems.append("the full replay fails on HEAD:\n" + (res.stdout + res.stderr)[-1500:])
+    perf = perf_check()
+    if perf: problems.append(perf)
+    unexercised, untracked, far, remaining, left_out = [], [], {}, [], []
+    for decl in (ents if res.returncode == 0 else []):
+        rep = read_report(decl)
+        if rep is None:
+            problems.append(f"the full replay did not run the entity check for {decl}.")
+        elif rep["status"][:1] == ["diverged"]:
+            problems.append(f"{decl}: " + blind_text(rep))
+        elif rep["use"]:
+            report = os.path.join(report_dir(), os.path.basename(decl)[:-len(".clj")] + ".tsv")
+            shown = "\n    ".join(map(use_text, rep["use"][:20])) + (
+                f"\n    ... and {len(rep['use']) - 20} more" if len(rep["use"]) > 20 else "")
+            if audit:
+                remaining.append(f"{len(rep['use'])} outside uses of {rep['entity']} remain over the full replay "
+                                 f"(every one is in {report}):\n    " + shown)
+            else:
+                problems.append(f"{len(rep['use'])} outside uses of {rep['entity']} remain over the full replay. Move "
+                                f"each behind an operation of the owner, or declare its key in :open-keys with the "
+                                f"reason it is open (every one is in {report}; `--audit` ends a run that only "
+                                f"measured them):\n    " + shown)
+        if rep:
+            unexercised += [f"{u[0]}/{u[1]} reads {u[2]} (line {u[3]}"
+                            + (f", in a function passed to {u[4]})" if len(u) > 4 and u[4] else ", never ran)")
+                            for u in rep["unexercised"] if not is_far(u, 5)]
+            untracked += [f"{u[0]}/{u[1]} reads {u[2]} (line {u[3]})" for u in rep["untracked"] if not is_far(u, 4)]
+            left_out += [n for n in rep["note"] if "are left out" in n]
+            for u in [u for u in rep["unexercised"] if is_far(u, 5)] + [u for u in rep["untracked"] if is_far(u, 4)]:
+                far.setdefault(u[0], set()).add(u[1])
+    main_checkout = git("worktree", "list", "--porcelain").split("\n", 1)[0].removeprefix("worktree ")
+    recs = os.path.join(main_checkout, ".agent-records")
+    if record:
+        if not (os.path.isfile(record) and os.path.basename(record).startswith("legacy-refactoring-")):
+            problems.append(f"--record {record}: no such file named legacy-refactoring-<date>.md.")
+    elif not (os.path.isdir(recs) and any(f.startswith("legacy-refactoring-") for f in os.listdir(recs))):
+        problems.append("write the run's record to .agent-records/legacy-refactoring-<date>.md in the main checkout "
+                        "(SKILL.md, \"Ending a run\"), or give its path with --record, before finishing.")
+    if unexercised:
+        print("Not exercised by any case, so not checked (add a case that reaches each, or read it, and say which "
+              "in the record):\n    " + "\n    ".join(unexercised))
+    if untracked:
+        print("Ran, but no tracked value was seen, so not checked. A value may have bypassed the tracking (a cache, a "
+              "file read back: declare its function in :sources), or the map is not the entity's. Read each, and say "
+              "in the record which it is:\n    " + "\n    ".join(untracked))
+    for n in left_out: print("  " + n)
+    if far:
+        print("Far: reads of the entity's key names in namespaces that neither require the owner nor used the entity "
+              "in the run, so not checked: mostly other maps with the same key names. Look at each namespace once, and "
+              "say in the record whether any of them gets the entity's values (each read is in the report file):\n    "
+              + "\n    ".join(f"{ns}: {', '.join(sorted(units))}" for ns, units in sorted(far.items())))
+    if problems:
+        # on stdout, after the lists, so the order is the same in a terminal and in a file
+        print("Not finished:\n- " + "\n- ".join(problems)); sys.exit(1)
+    for r_ in remaining: print(r_)
+    st["finished"] = True; st["audit"] = audit; save(st)
+    retire_gate_check()
+    others = other_runs()
+    hooks = git_path("hooks")
+    for name in ("pre-commit", "post-commit"):
+        p = os.path.join(hooks, name)
+        if others: break   # another worktree's run still needs them; they pass here now that this run is finished
+        if os.path.exists(p) and "legacy-refactoring" in open(p).read(): os.remove(p)
+        if os.path.exists(p + ".before-refactor"): os.rename(p + ".before-refactor", p)
+    messages = [git("log", "-1", "--format=%B", c) for c in commits]
+    # a move's category and tool are trailers (commit_message), or are in the subject
+    moves = [m for m in messages if re.search(r"^Move: ", m, re.M) or "Category" in m.splitlines()[0]]
+    print(("finished as an audit (outside uses may remain): " if audit else "finished: ")
+          + f"{len(commits)} commits since setup, {len(moves)} moves "
+          f"({sum(bool(re.search(r'^Made-with: by hand', m, re.M)) or 'by hand' in m.splitlines()[0] for m in moves)} "
+          f"by hand), every one gated; full replay passes. "
+          + (f"Hooks kept for the run in {', '.join(others)}. " if others else "Hooks removed. ")
+          + "The gate's stored check is retired; a next run stores its own. "
+          + f"Delete run.log once everything in it is in the report, and propose to the owner what to do with oracle/.")
+
+
+def cmd_paths():
+    """Prints the paths the gate stages by default."""
+    print(" ".join(stage_paths(load())))
+
+
+def main():
+    if len(sys.argv) < 2: fail(__doc__, 2)
+    cmd, args = sys.argv[1], sys.argv[2:]
+    {"init": cmd_init, "next": cmd_next, "prove-break": cmd_prove_break, "finish": cmd_finish,
+     "check-move": cmd_check_move, "ignore": cmd_ignore, "check-entity": cmd_check_entity, "entity": cmd_entity, "token": cmd_token, "paths": cmd_paths, "message": cmd_message, "change": cmd_change, "replayed": cmd_replayed, "hook": cmd_hook,
+     "due": cmd_due}.get(
+        cmd, lambda *a: fail(__doc__, 2))(*args)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,10 @@
+{
+  "name": "legacy-refactoring-script-tests",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "fast-check": "^4.3.0",
+    "typescript": "^5.9.3"
+  }
+}

@@ -1,0 +1,179 @@
+{
+  "title": "<What the PR does>: review results",
+  "page_title": "<Two To Four Word Name>",
+  "subtitle": "One sentence on what the page gives the reader.",
+  "repo": "<owner>/<repo>",
+  "repo_dir": "worktrees/head",
+  "pr": 12345,
+  "ticket": {
+    "id": "ABC-123",
+    "url": "https://issues.example.com/ABC-123"
+  },
+  "reviewed_sha": "<full 40-character sha of the reviewed commit>",
+  "reviewed_label": "reviewed commit",
+  "tests_diff_against": "HEAD",
+  "report": "final-report.md",
+  "purpose": "feature",
+  "coverage": {
+    "reports": [
+      "reviews/[0-9]*.md"
+    ],
+    "ledger": "coverage.json"
+  },
+  "summaries": "summaries.json",
+  "diagrams": "diagrams.py",
+  "existing_tests": [],
+  "status_notes": {},
+  "howto_view": "method",
+  "copy_intro": "This text contains the full review of PR #12345 (commit abcdef12): the final report, the reviewer reports, the code of the failing tests, and the base-commit checks with their evidence files.",
+  "views": [
+    {
+      "key": "method",
+      "tab": "Methodology",
+      "title": "Methodology",
+      "placement": "before-report",
+      "intro": [
+        "How the review was done: the reviewers, the test writers, the checks, any follow-up round, and how the findings were rated."
+      ],
+      "items": [
+        {
+          "id": "method",
+          "nav": "Methodology",
+          "file": "page/docs/methodology.md",
+          "fold_sections": true,
+          "summary": "The reviewers and their perspectives, the test writers, the checks, and how the findings were rated."
+        }
+      ]
+    },
+    {
+      "key": "spec",
+      "tab": "Spec",
+      "title": "Specification rules",
+      "placement": "before-report",
+      "intro": [
+        "These documents quote the parts of the specification that the findings refer to."
+      ],
+      "items": [
+        {
+          "id": "resource",
+          "nav": "Resource parameter",
+          "file": "spec/resource.md",
+          "summary": "Clients must send the resource parameter in authorization and token requests."
+        }
+      ]
+    },
+    {
+      "key": "reviews",
+      "tab": "Reviews",
+      "title": "Reviewer reports",
+      "intro": [
+        "These are the reports of the reviewers. Each reviewer examined one perspective and ran code in a runtime of its own.",
+        "The box at the top of each report shows the final result of each finding from that report."
+      ],
+      "items": [
+        {
+          "id": "01",
+          "nav": "Security",
+          "file": "reviews/01-security.md",
+          "summary": "One paragraph, by the clear-communication skill.",
+          "evidence_dir": "reviews/evidence/01",
+          "evidence": [
+            "probe1.clj",
+            "probe1.out"
+          ],
+          "excluded": {}
+        }
+      ]
+    },
+    {
+      "key": "tests",
+      "tab": "Tests",
+      "title": "Test code",
+      "kind": "code",
+      "intro": [
+        "These pages contain the code of the tests that this review added. Each page is one test file and shows only the code that this review added.",
+        "Each test asserts the correct behavior and fails on the reviewed commit."
+      ],
+      "files": [
+        {
+          "id": "api",
+          "nav": "API tests",
+          "path": "test/my_app/some_module/api_test.clj"
+        }
+      ]
+    },
+    {
+      "key": "proposals",
+      "tab": "Proposals",
+      "title": "Proposed changes",
+      "kind": "proposal",
+      "intro": [
+        "These pages contain source changes that this review proposes and verified, but did not apply."
+      ],
+      "proposals": [
+        {
+          "id": "smaller",
+          "nav": "Smaller form",
+          "patch": "proposals/smaller-form.patch",
+          "summary": "One paragraph, by the clear-communication skill: what the patch changes and how the review verified it.",
+          "findings": [
+            "3.1"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "design",
+      "tab": "Alternate design",
+      "title": "Alternate design",
+      "copy": true,
+      "intro": [
+        "This tab is a proposal for discussion, not a finding."
+      ],
+      "items": [
+        {
+          "id": "alt",
+          "nav": "Design",
+          "file": "proposals/alt-design/ALT-DESIGN.md",
+          "diagrams": "proposals/alt-design/alt_design_diagrams.py",
+          "summary": "One paragraph, by the clear-communication skill. It says that the design is a proposal, not a finding.",
+          "evidence_dir": "page/evidence/proposals/alt-design/prototype",
+          "evidence": [
+            "surface.clj",
+            "check.out"
+          ],
+          "excluded": {}
+        }
+      ]
+    },
+    {
+      "key": "checks",
+      "tab": "Base checks",
+      "title": "Base-commit checks",
+      "intro": [
+        "These reports compare each proven finding with the base commit, before the PR. The Change of each such finding in the report comes from these results."
+      ],
+      "items": [
+        {
+          "id": "b1",
+          "nav": "Proven findings at the base commit",
+          "file": "checks/b1.md",
+          "summary": "One paragraph, by the clear-communication skill.",
+          "evidence_dir": "checks/evidence/b1",
+          "evidence": [],
+          "excluded": {
+            "parent-impl.clj": "git show <base sha>:<path>"
+          }
+        }
+      ]
+    }
+  ],
+  "forbidden": [
+    "/Users/",
+    "/home/",
+    "scratch/"
+  ],
+  "layout": "file",
+  "out": "review.html",
+  "out_dir": "site"
+}
