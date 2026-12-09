@@ -36,9 +36,9 @@ Before you start heavy processes, look at what is free and what already runs:
 - Linux: `free -g` and `pgrep -c java`.
 - macOS: `memory_pressure` and `pgrep java | wc -l`.
 
-The budget is the available memory less a reserve for the session, editors, and the user's other work; a quarter of
-the RAM is a safe reserve. Run at most budget ÷ (1.5 × the per-process cap) heavy processes at once, and queue the
-rest. Count processes too: a run that forks one process per item can reach hundreds.
+The budget is the available memory less a reserve for the session, editors, and the user's other work. Reserve a quarter
+of the RAM, but no more than 12 GB: min(12 GB, ¼ × RAM). Run at most budget ÷ (1.5 × the per-process cap) heavy
+processes at once, and queue the rest. Count processes too: a run that forks one process per item can reach hundreds.
 
 When you brief an agent that may run things in parallel (shards, `xargs -P`, a loop of `&`), put the numbers in the
 brief: "at most K JVMs at once, each with -Xmx4g". A parallelism taken from the number of cores (`xargs -P "$(nproc)"`,
@@ -49,13 +49,14 @@ a test runner that starts one worker per core) is not the number that fits in me
 Start the session under `bounded`, a script in this skill's folder:
 
 ```bash
-/path/to/machine-resources/bounded --mem 50% -- claude
+/path/to/machine-resources/bounded -- claude
 ```
 
 Every process that the session starts, at any depth, shares the one cap. When the processes together go over the cap,
 the largest dies.
 
-- `--mem` takes a number of bytes, a number with K, M, G, or T, or a percent of the RAM. The default is 50%.
+- `--mem` takes a number of bytes, a number with K, M, G, or T, or a percent of the RAM. The default is the RAM less
+  the reserve of part 2: RAM − min(12 GB, ¼ × RAM).
 - `--tasks N` caps the number of processes (on Linux with systemd only).
 
 **On Linux with systemd,** `bounded` runs the command in a transient user scope with these settings:

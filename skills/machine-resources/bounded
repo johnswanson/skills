@@ -5,7 +5,8 @@ instead of the session or the machine.
 
     bounded [--mem SIZE] [--tasks N] [--mode auto|systemd|watch] [--log FILE] -- COMMAND [ARG...]
 
-SIZE is a number of bytes, a number with K, M, G or T (powers of 1024), or a percent of the RAM ("50%", the default).
+SIZE is a number of bytes, a number with K, M, G or T (powers of 1024), or a percent of the RAM ("50%").
+The default is the RAM less a reserve for the user's other work: RAM - min(12G, RAM / 4).
 
 Modes:
   systemd  Linux with a systemd user manager that has the memory controller: the command runs in a transient scope
@@ -35,6 +36,12 @@ def ram_bytes():
         for line in f:
             if line.startswith("MemTotal:"): return int(line.split()[1]) * 1024
     raise RuntimeError("cannot read the size of the RAM")
+
+
+def default_cap(ram=None):
+    """The RAM less the reserve that the skill keeps for the session, editors and the user's other work."""
+    ram = ram or ram_bytes()
+    return ram - min(12 << 30, ram // 4)
 
 
 def parse_size(s, ram=None):
@@ -132,7 +139,7 @@ def run_watch(cmd, mem, poll, logfile):
 
 def main(argv):
     ap = argparse.ArgumentParser(prog="bounded", description=__doc__.split("\n\n")[0])
-    ap.add_argument("--mem", default="50%")
+    ap.add_argument("--mem")
     ap.add_argument("--tasks", type=int)
     ap.add_argument("--mode", choices=["auto", "systemd", "watch"], default="auto")
     ap.add_argument("--poll", type=float, default=0.5)
@@ -141,7 +148,7 @@ def main(argv):
     a = ap.parse_args(argv)
     cmd = a.cmd[1:] if a.cmd[:1] == ["--"] else a.cmd
     if not cmd: ap.error("no command")
-    mem = parse_size(a.mem)
+    mem = parse_size(a.mem) if a.mem else default_cap()
     mode = a.mode if a.mode != "auto" else ("systemd" if systemd_available() else "watch")
     if mode == "systemd": run_systemd(cmd, mem, a.tasks)
     return run_watch(cmd, mem, a.poll, a.log)

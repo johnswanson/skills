@@ -54,7 +54,7 @@ For agent number `k` in a review of PR `<pr>`:
 | Log | `scratch/review-<pr>-<sha>/agents/a<k>/runtime.log` |
 | Work folder | `scratch/review-<pr>-<sha>/agents/a<k>/` |
 
-`SKILL.md` ("Resources") says how many runtimes run at once. Never run more than 6.
+`SKILL.md` ("Resources") says how many runtimes run at once.
 
 ## Launch
 

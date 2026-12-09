@@ -264,7 +264,7 @@ When the author pushes new commits after a review, run `references/follow-up-rou
   `Code reading` (in a follow-up round, the grade UNVERIFIABLE). Write on the page that the claim was not run, and
   tell your superior.
 - **Resources.** Load the `machine-resources` skill before you start agents that run code, and before each batch compute
-  the budget that it defines, the number of runtimes that may run at once, never more than 6. Measure the available
+  the budget that it defines, the number of runtimes that may run at once. Measure the available
   memory (`memory_pressure` on macOS, `free -g` on Linux) and list the processes already running (for JVM runtimes,
   `pgrep -x java`); their memory is already out of the available memory, so do not subtract it twice. Start at most that
   many, and each of the rest when an earlier one has torn down. Agents that only read code do not count.

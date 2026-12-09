@@ -29,6 +29,11 @@ class Sizes(unittest.TestCase):
         self.assertEqual(b.parse_size("1000"), 1000)
         self.assertEqual(b.parse_size("25%", ram=1 << 40), 1 << 38)
 
+    def test_default_cap_is_the_ram_less_the_reserve(self):
+        self.assertEqual(b.default_cap(ram=16 << 30), 12 << 30)  # a quarter: 4G
+        self.assertEqual(b.default_cap(ram=48 << 30), 36 << 30)  # a quarter: exactly 12G
+        self.assertEqual(b.default_cap(ram=96 << 30), 84 << 30)  # capped at 12G
+
 
 class Watch(unittest.TestCase):
     def test_the_largest_process_dies_and_the_command_goes_on(self):
