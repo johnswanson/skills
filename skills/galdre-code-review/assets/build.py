@@ -1360,7 +1360,8 @@ def main(config_path):
     template = (ASSETS / "template.html").read_text()
     # The export script goes in before the data, so that no "/*EXPORT*/" in the data is replaced.
     html = (template.replace("{{PAGE_TITLE}}", cfg["page_title"])
-            .replace("/*EXPORT*/", (ASSETS / "export.js").read_text()).replace("/*DOCS*/", blob))
+            .replace("/*EXPORT*/", (ASSETS / "export.js").read_text())
+            .replace("/*ANNOTATE*/", (ASSETS / "annotate.js").read_text()).replace("/*DOCS*/", blob))
     # The finished page, before anything is written. Its data is also review.json and the patches beside the page.
     check_output("the built page", html, payload, forbidden)
     if layout == "folder":

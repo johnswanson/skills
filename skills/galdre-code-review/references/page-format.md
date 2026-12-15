@@ -252,3 +252,6 @@ See `assets/review.example.json`. Paths are relative to the config file.
   report: the line that names the review once, then each finding as its own Copy button gives it, with a sentence that
   names the reviewer report it summarizes and the evidence files it cites, then where the rest of the review is. One
   selected finding gives its own Copy text. The page does not store the selection.
+- **The reader's notes**: the To fix and Wontfix buttons of each finding, the Comment button that follows a
+  selection of text, and **Copy my notes for Claude**. `SKILL.md` ("The reader's notes") says what they store and how
+  to read the copied text. Nothing in `review.json` configures them.

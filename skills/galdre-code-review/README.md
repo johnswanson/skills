@@ -74,7 +74,7 @@ Invoke it by asking for a self-review of your own work, or with `/galdre-self-re
     superior wants an alternate design, or when a document carries diagrams of its own.
 - `assets/`: the page build (`build.py`), the rules of the suggested priority (`priority.json`), the generated status
   blocks (`status.py`), the coverage ledger (`coverage.py`), the attribution of findings to PRs
-  (`pr_attribution.py`), the page template, the Markdown export (`export.js`), the diagram library, and examples of a diagram module, a config, a config script (`make_config.example.py`) and a
+  (`pr_attribution.py`), the page template, the Markdown export (`export.js`), the reader's notes (`annotate.js`), the diagram library, and examples of a diagram module, a config, a config script (`make_config.example.py`) and a
   Methodology document (`methodology.example.md`).
 
 Build a review page: `python3 assets/status.py <workspace>/review.json`, then

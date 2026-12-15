@@ -241,6 +241,9 @@ Ask your superior nothing about ratings in this step: you ask at step 6's checkp
      private Artifact with each of its files in `files`. With the link, give the text forms for agents:
      `<link>review.md` and `<link>review.json`.
    - File layout: publish `review.html` alone as a private Artifact, with no `files`.
+   - When the page is an Artifact, give the Artifact the `db` capability (`{"db": {}}`), so that the page saves the
+     reader's notes where you can read them ("The reader's notes", below). Without it the page saves them in the
+     reader's browser alone.
 9. When the page is published, first check that the build wrote the test code as a patch beside the page. Then remove
    every worktree under `worktrees/` with `git worktree remove --force`, one call per worktree (git refuses to remove
    a worktree with unstaged changes, and the patch now holds them). Stop the runtimes and drop the databases that
@@ -251,6 +254,48 @@ Ask your superior nothing about ratings in this step: you ask at step 6's checkp
 link, in one message, ask about the ratings (`references/classification.md`, "Showing the ratings to your superior")
 and about any doubtful fix variant, and list the fix variants that you drew. When your superior answers, change the
 report, rebuild, and republish.
+
+## The reader's notes
+
+The page takes notes from its reader. Each finding has two buttons, **To fix** and **Wontfix**; a press sets that mark
+on the finding, and a second press clears it. The reader selects any text of the report or of a document in a tab and
+presses **Comment** to write a comment on that text. **Copy my notes for Claude**, at the bottom right of the page,
+copies every mark and every comment as text. Your superior asked for these in these words: "I would like to be able to
+highlight and make comments on parts of the review and I would also be like to be able to mark a finding as "to fix"
+or "wontfix". Then there should be a button that allows me to copy all of this in a way I can paste into claude."
+
+**How the notes reach you.** Your superior pastes the copied text to you. A page cannot wake your session, so nothing
+arrives unless your superior pastes it. Read the pasted text as your superior's words about this review:
+
+- The first line names the page and the reviewed commit. Check that it is the review that you have in hand.
+- Under `## Findings`, every finding of the report has one line, in the order of the report: its number, its mark in
+  square brackets, and its title. `[to fix]`: your superior wants this finding fixed. `[wontfix]`: your superior has
+  decided that this finding will not be fixed. `[undecided]`: your superior set no mark. An undecided finding is
+  neither accepted nor declined: leave it as it is, and say in your answer which findings are undecided.
+- A comment that belongs to a finding stands under that finding's line. Its first line quotes the text of the page
+  that the comment is anchored to; a long text is cut in the middle with `[...]`. The lines that begin with `>` are
+  your superior's comment on that text.
+- `## Comments outside the findings` holds each comment that belongs to no finding, with the place of its text: the
+  report and the heading above the text, or the tab and its document.
+
+Account for every comment in your answer, also a comment on a finding marked wontfix or left undecided. What to do
+about the marks and the comments is yours to judge from what your superior says with them. When you change the report
+because of them, rebuild and republish to the same place.
+
+**Reading the notes without a paste.** When the Artifact has the `db` capability, the page also saves the notes as the
+reader goes, in the Artifact's database: one document, `reviews/<the first 12 characters of the reviewed commit>`,
+`{v, sha, title, decisions, comments, updatedAt}`. `decisions` maps a finding's number to `fix` or `wontfix`, and a
+finding that it leaves out is undecided. Each of `comments` is `{id, scope, start, quote, num, where, text, at}`:
+`quote` is the anchored text in full, `num` the finding's number or null, `where` the place in words, `text` the
+comment. Read that document when your superior asks you to look at the notes and has pasted nothing.
+
+The notes are stored under the reviewed commit. A rebuilt page for the same commit shows them again; a comment whose
+text is no longer on the page stays in the list of comments and in the copied text. A page for another commit starts
+with no notes. The Read and Done boxes are separate from the marks, and the copied notes do not hold them.
+
+`assets/annotate.js` holds these controls, and `assets/test_annotate.mjs` checks them on a built page in a headless
+browser, with a stand-in for the database; its header gives the usage. Run it after a change to `annotate.js` or
+to `template.html`.
 
 ## Follow-up round
 

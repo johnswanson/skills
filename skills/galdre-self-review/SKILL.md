@@ -112,6 +112,9 @@ Give your superior the link, with the number of findings at each suggested prior
 line, and any security finding. Then stop. When your superior argues with a rating, change the report, rebuild, and
 publish again.
 
+When your superior pastes notes that the page copied (the To fix and Wontfix marks, and the comments), read them as
+`CR/SKILL.md` says ("The reader's notes").
+
 After the user pushes fixes, a second round follows `CR/references/follow-up-round.md`. In it, inform your superior of
 every change of a rating, or ask your superior about it.
 
