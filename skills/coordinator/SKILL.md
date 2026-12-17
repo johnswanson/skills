@@ -11,7 +11,7 @@ A few points on how to coordinate work:
 
 - Drive herdr-core with the `hc` CLI; run `hc --skill` first for its manual (and `herdr-app --skill` if you need to change the window layout).
 
-- Start agents through the `claude` shell function, e.g. `hc run --bg --name x --cwd /path bash -ic 'claude "$1"' _ "task"`; a bare `claude` skips the work/personal zone wrapper.
+- Start worker agents through the `worker` herdr-core template (`~/.config/herdr-core/templates/worker.md`), e.g. `hc run --bg --name x --cwd /path worker "task"`. Check `first_message.sent` on launch (if false, `hc read <t>` to resolve any startup prompt, then `hc send <t>`). Do not hardcode `claude` or `agy` unless I ask for a specific harness; if launching Claude directly, use `bash -ic 'claude "$1"' _ "task"` so the work/personal zone wrapper runs.
 
 - In general, when prompting new agents, I find that it's typically better to provide shorter prompts that tell the agent where to do its
 research rather than doing our own research first and then providing the agent with a longer prompt.
